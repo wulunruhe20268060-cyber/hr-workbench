@@ -998,7 +998,9 @@ function updateBatchDeleteBar() {
   const count = document.querySelectorAll('.row-checkbox:checked').length;
   document.querySelectorAll('.batch-delete-bar').forEach(bar => {
     if (count > 0) {
-      bar.style.display = '';
+      // 必须显式设为 flex：CSS 默认是 display:none，设为空字符串会回退到 none，导致勾选后批量栏仍隐藏
+      bar.style.display = 'flex';
+      bar.style.alignItems = 'center';
       bar.querySelector('.batch-count').textContent = count;
     } else {
       bar.style.display = 'none';
@@ -1876,9 +1878,9 @@ async function renderInterviews(interviews, positions) {
   const resultOptions = ['待面试','通过','待定','淘汰'];
   
   html += `<div class="search-filter-bar" style="flex-wrap:nowrap;gap:10px">
-    <input class="search-input" id="filtSearch" style="flex:2 1 0;min-width:0" placeholder="搜索姓名 / 学历 / 性别 / 岗位 / 电话 / 渠道 / 面试官 / 备注" oninput="filterInterviews()">
-    <select class="filter-select" id="filtResult" style="flex:1 1 0;min-width:0" onchange="filterInterviews()"><option value="">全部结果</option>${resultOptions.map(r => `<option>${escapeHtml(r)}</option>`).join('')}</select>
-    <select class="filter-select" id="filtPos" style="flex:1 1 0;min-width:0" onchange="filterInterviews()"><option value="">全部岗位</option>${positions.map(p => `<option>${escapeHtml(p.position)}</option>`).join('')}</select>
+    <input class="search-input" id="filtSearch" style="flex:2 1 0;min-width:0" placeholder="搜索姓名 / 学历 / 性别 / 岗位 / 电话 / 渠道 / 面试官 / 备注" oninput="filterInterviews(true)">
+    <select class="filter-select" id="filtResult" style="flex:1 1 0;min-width:0" onchange="filterInterviews(true)"><option value="">全部结果</option>${resultOptions.map(r => `<option>${escapeHtml(r)}</option>`).join('')}</select>
+    <select class="filter-select" id="filtPos" style="flex:1 1 0;min-width:0" onchange="filterInterviews(true)"><option value="">全部岗位</option>${positions.map(p => `<option>${escapeHtml(p.position)}</option>`).join('')}</select>
     <select class="filter-select" id="filtPageSize" style="flex:1 1 0;min-width:0" onchange="interviewPageSize=parseInt(this.value);interviewPage=1;filterInterviews()">
       <option value="10" ${interviewPageSize===10?'selected':''}>10条/页</option>
       <option value="20" ${interviewPageSize===20?'selected':''}>20条/页</option>
@@ -1898,10 +1900,13 @@ async function renderInterviews(interviews, positions) {
   setTimeout(() => { filterInterviews(); }, 10);
 }
 
-function filterInterviews() {
+function filterInterviews(resetPage) {
   const interviews = window._interviewData || [];
   const fr = document.getElementById('filtResult'), fp = document.getElementById('filtPos'), fs = document.getElementById('filtSearch');
   if (!fr) return;
+  // 搜索/筛选条件变化后必须回到第 1 页，否则翻到第 N 页再搜索会因页码越界导致「共 N 条但表格空白」。
+  // 翻页走的是 render() -> renderInterviews() -> filterInterviews()（不传 resetPage），此时不能重置页码。
+  if (resetPage) interviewPage = 1;
   let filtered = [...interviews];
   if (fr.value) filtered = filtered.filter(iv => iv.result === fr.value);
   if (fp.value) filtered = filtered.filter(iv => iv.position === fp.value);
