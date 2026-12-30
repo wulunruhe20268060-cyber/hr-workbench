@@ -547,6 +547,200 @@ label{display:block;font-size:13px;font-weight:500;color:var(--text2);margin-bot
 .hire-periods-header{display:flex;gap:8px;align-items:center;margin-bottom:12px}
 /* 规范五·4 数字列右对齐便于横向对比 */
 .user-table .num,.interview-table .num,.pos-table .num,.progress-table .num,.ai-table .num{text-align:right;font-variant-numeric:tabular-nums}
+/* ===== 人事管理工作台（参考图风格） ===== */
+:root{
+  --wb-blue:#3B82F6;--wb-blue2:#2563EB;--wb-purple:#8B5CF6;--wb-orange:#F59E0B;
+  --wb-green:#10B981;--wb-pink:#EC4899;--wb-cyan:#06B6D4;--wb-red:#EF4444;
+  --wb-ink:#1E293B;--wb-sub:#64748B;--wb-muted:#94A3B8;--wb-line:#E8EEF7;
+  --wb-bg1:#EDF3FC;--wb-bg2:#F5F7FD;--wb-shadow:0 3px 14px rgba(37,99,235,.06);
+}
+body.wb-mode{background:linear-gradient(135deg,#EAF1FC 0%,#F4F7FE 46%,#EEF0FD 100%) fixed}
+/* 顶栏：标题 + 搜索 + 通知 + 日期 + 用户 */
+.wb-header{padding:12px 24px;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid #E5ECF8;gap:16px}
+.wb-header h1{display:flex;align-items:center;gap:10px;border:none;padding:0;font-size:22px;line-height:1.3;color:var(--wb-ink)}
+.wb-header h1 .gradient-title{font-size:22px;font-weight:800;letter-spacing:.5px}
+.wb-logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#5B8CFF,#8B5CF6);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(91,140,255,.32);flex-shrink:0}
+.wb-subtitle{font-size:12px;color:var(--wb-sub);margin-top:2px;letter-spacing:.2px}
+.wb-search{position:relative;flex:1;max-width:360px;min-width:180px}
+.wb-search input{height:36px;padding:6px 12px 6px 36px;font-size:13px;border-radius:20px;background:#F4F7FC;border:1px solid #E4ECF7;color:var(--wb-ink)}
+.wb-search input:focus{background:#fff;border-color:#93C5FD;box-shadow:0 0 0 3px rgba(59,130,246,.1)}
+.wb-search svg{position:absolute;left:12px;top:9px;color:#94A3B8}
+.wb-header-right{display:flex;align-items:center;gap:14px;position:relative}
+.wb-notice{position:relative;width:34px;height:34px;border:none;background:transparent;cursor:pointer;color:#475569;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.wb-notice:hover{background:#F1F5F9}
+.wb-notice .wb-red-dot{position:absolute;top:2px;right:2px;min-width:15px;height:15px;padding:0 3px;background:#EF4444;color:#fff;font-size:10px;font-weight:700;border-radius:9px;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.wb-date{font-size:12px;color:var(--wb-sub);text-align:right;line-height:1.45;white-space:nowrap}
+.wb-date b{color:var(--wb-ink);font-weight:600}
+.wb-user{display:flex;align-items:center;gap:7px;cursor:pointer;padding:4px 6px;border-radius:20px;background:#F8FAFD;border:1px solid #E9EFF8}
+.wb-user:hover{background:#EEF4FF}
+.wb-user-avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#FDBA74,#F472B6);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.wb-user-name{font-size:13px;font-weight:600;color:var(--wb-ink);white-space:nowrap}
+.wb-header .user-badge{background:transparent;color:var(--wb-ink);padding:0;font-size:13px;font-weight:600}
+.wb-header .user-badge .role-tag{margin-left:6px}
+.wb-user-menu{position:absolute;right:0;top:48px;background:#fff;border:1px solid var(--wb-line);border-radius:10px;box-shadow:0 10px 30px rgba(30,64,175,.15);padding:6px;min-width:150px;z-index:150;display:none}
+.wb-user-menu.show{display:block}
+.wb-user-menu button{width:100%;border:none;background:transparent;padding:9px 12px;text-align:left;font-size:13px;color:var(--wb-ink);border-radius:6px;cursor:pointer;font-family:inherit}
+.wb-user-menu button:hover{background:#F1F5FF;color:var(--wb-blue2)}
+.wb-user-menu button.danger{color:#EF4444}
+/* 侧栏：品牌、分组、底部标语 */
+.sidebar{width:206px}
+.sidebar-brand{display:flex;gap:10px;align-items:center;padding:6px 4px 14px}
+.sidebar-brand .wb-mini-logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#5B8CFF,#8B5CF6);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 10px rgba(91,140,255,.28)}
+.sidebar-brand .wb-mini-title{font-size:14px;font-weight:700;color:var(--wb-ink);line-height:1.25}
+.sidebar-brand .wb-mini-sub{font-size:10px;color:var(--wb-muted);line-height:1.3;margin-top:2px}
+.sidebar-menu{border-radius:14px;box-shadow:var(--wb-shadow);border:1px solid rgba(64,158,255,.12);padding:6px 0}
+.sidebar-item{padding:10px 14px;border-radius:8px;border-left:none;margin:2px 6px;width:calc(100% - 12px);font-size:13px;gap:10px;color:#475569}
+.sidebar-item svg{color:#7C8BA1}
+.sidebar-item:hover{background:#F4F8FF;color:var(--wb-blue2)}
+.sidebar-item.active{background:linear-gradient(90deg,#3B82F6,#5B8CFF);color:#fff;border-left:none;box-shadow:0 4px 12px rgba(59,130,246,.28)}
+.sidebar-item.active svg{color:#fff}
+.sidebar-group-label{font-size:10px;font-weight:700;color:#A3B1C6;letter-spacing:1px;padding:12px 18px 4px}
+.sidebar-footer{margin-top:14px;padding:14px;background:linear-gradient(160deg,#EEF4FF,#F3EEFF);border-radius:14px;position:relative;overflow:hidden;border:1px solid rgba(123,142,240,.18)}
+.sidebar-footer .wb-foot-txt{font-size:12px;font-weight:700;color:#3B5998;line-height:1.55}
+.sidebar-footer .wb-foot-sub{font-size:10px;color:#7C8DB5;margin-top:5px}
+/* 招聘管理大模块子导航 */
+.wb-subnav{display:flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--wb-line);border-radius:12px;padding:5px;margin-bottom:14px;box-shadow:var(--wb-shadow);flex-wrap:wrap}
+.wb-subnav-label{font-size:12px;font-weight:700;color:var(--wb-sub);padding:0 12px 0 10px;border-right:1px solid var(--wb-line);margin-right:4px}
+.wb-subnav button{border:none;background:transparent;padding:7px 15px;border-radius:8px;font-size:13px;font-weight:500;color:var(--wb-sub);cursor:pointer;font-family:inherit}
+.wb-subnav button:hover{background:#F1F6FF;color:var(--wb-blue2)}
+.wb-subnav button.active{background:linear-gradient(90deg,#E8F1FF,#F0EDFF);color:var(--wb-blue2);font-weight:700}
+/* 首页容器 */
+.wb-dash{padding:18px 22px 26px;max-width:1580px;margin:0 auto}
+.wb-kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.wb-kpi{background:#fff;border:1px solid rgba(232,238,247,.9);border-radius:14px;padding:16px 18px;display:flex;align-items:center;gap:14px;box-shadow:var(--wb-shadow);transition:transform .16s,box-shadow .16s}
+.wb-kpi:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(37,99,235,.1)}
+.wb-kpi-ico{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff}
+.wb-kpi-ico.b{background:linear-gradient(135deg,#60A5FA,#3B82F6)}
+.wb-kpi-ico.p{background:linear-gradient(135deg,#A78BFA,#7C3AED)}
+.wb-kpi-ico.o{background:linear-gradient(135deg,#FBBF24,#F59E0B)}
+.wb-kpi-ico.g{background:linear-gradient(135deg,#A78BFA,#8B5CF6)}
+.wb-kpi-label{font-size:13px;color:var(--wb-sub);font-weight:500}
+.wb-kpi-val{font-size:28px;font-weight:800;color:var(--wb-ink);line-height:1.25;margin:2px 0;font-variant-numeric:tabular-nums}
+.wb-kpi-val small{font-size:13px;font-weight:500;color:var(--wb-sub);margin-left:3px}
+.wb-kpi-trend{font-size:11px;color:var(--wb-sub);display:flex;align-items:center;gap:4px}
+.wb-kpi-trend .up{color:#EF4444;font-weight:700}
+.wb-kpi-trend .down{color:#10B981;font-weight:700}
+.wb-panel{background:#fff;border:1px solid rgba(232,238,247,.9);border-radius:14px;padding:16px 18px;box-shadow:var(--wb-shadow);margin-bottom:14px}
+.wb-panel-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.wb-panel-title{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--wb-ink)}
+.wb-panel-title::before{content:"";width:4px;height:16px;border-radius:3px;background:linear-gradient(180deg,#3B82F6,#8B5CF6)}
+.wb-panel-more{font-size:12px;color:var(--wb-sub);cursor:pointer;display:flex;align-items:center;gap:4px;background:none;border:none;font-family:inherit;padding:2px 4px}
+.wb-panel-more:hover{color:var(--wb-blue2)}
+.wb-panel-tag{font-size:10px;color:#94A3B8;background:#F1F5F9;border-radius:10px;padding:2px 8px;font-weight:500}
+.wb-seg{display:inline-flex;gap:3px;background:#F2F6FC;padding:3px;border-radius:9px}
+.wb-seg button{border:none;background:transparent;padding:4px 11px;border-radius:7px;font-size:11px;color:var(--wb-sub);cursor:pointer;font-family:inherit;white-space:nowrap}
+.wb-seg button.active{background:#fff;color:var(--wb-blue2);font-weight:700;box-shadow:0 1px 4px rgba(30,64,175,.1)}
+.wb-grid-3{display:grid;grid-template-columns:1.15fr 1.05fr .95fr;gap:14px;margin-bottom:14px}
+.wb-grid-mid{display:grid;grid-template-columns:1.65fr 1fr;gap:14px;margin-bottom:14px}
+.wb-grid-bot{display:grid;grid-template-columns:1.65fr 1fr;gap:14px;margin-bottom:14px}
+.wb-grid-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+/* 环形图 + 图例 */
+.wb-donut-wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.wb-donut-box{position:relative;width:150px;height:150px;flex-shrink:0}
+.wb-donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.wb-donut-center b{font-size:22px;font-weight:800;color:var(--wb-ink);line-height:1.2}
+.wb-donut-center span{font-size:11px;color:var(--wb-muted)}
+.wb-legend{flex:1;min-width:130px;display:flex;flex-direction:column;gap:7px}
+.wb-legend-row{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--wb-sub)}
+.wb-legend-dot{width:8px;height:8px;border-radius:3px;flex-shrink:0}
+.wb-legend-name{flex:1;color:var(--wb-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-legend-val{font-weight:700;color:var(--wb-ink);font-variant-numeric:tabular-nums}
+.wb-legend-pct{color:var(--wb-muted);font-size:11px;min-width:36px;text-align:right}
+/* 柱状图 / 司龄条 */
+.wb-chart-svg{width:100%;height:174px;display:block}
+.wb-chart-legend{display:flex;justify-content:center;gap:18px;font-size:11px;color:var(--wb-sub);margin-top:4px}
+.wb-chart-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.wb-sen-list{display:flex;flex-direction:column;gap:13px;padding-top:4px}
+.wb-sen-row{display:flex;align-items:center;gap:9px;font-size:12px}
+.wb-sen-label{width:62px;color:var(--wb-sub);flex-shrink:0;text-align:right}
+.wb-sen-track{flex:1;height:11px;background:#F1F5F9;border-radius:6px;overflow:hidden}
+.wb-sen-fill{height:100%;border-radius:6px;transition:width .4s}
+.wb-sen-val{width:56px;text-align:right;font-weight:700;color:var(--wb-ink);font-variant-numeric:tabular-nums}
+.wb-sen-pct{width:38px;text-align:right;color:var(--wb-muted);font-size:11px}
+/* 待办表格 */
+.wb-table{width:100%;border-collapse:collapse;font-size:12px}
+.wb-table th{background:#F7F9FD;color:#64748B;font-weight:600;text-align:left;padding:8px 7px;border:none;font-size:12px;white-space:nowrap}
+.wb-table td{padding:8px 7px;border-bottom:1px solid #F1F5F9;color:var(--wb-ink);vertical-align:middle}
+.wb-table tbody tr:hover{background:#F8FBFF}
+.wb-table .wb-check{width:14px;height:14px;accent-color:var(--wb-blue);cursor:pointer;margin:0}
+.wb-prio{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700}
+.wb-prio.high{background:#FFECE8;color:#EF4444}
+.wb-prio.mid{background:#FFF4E5;color:#F59E0B}
+.wb-prio.low{background:#E8F8F0;color:#10B981}
+.wb-status{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;white-space:nowrap}
+.wb-status.doing{background:#E8F3FF;color:#2563EB}
+.wb-status.wait{background:#FFF4E5;color:#D97706}
+.wb-status.publish{background:#F3E8FF;color:#7C3AED}
+.wb-status.new{background:#F1F5F9;color:#64748B}
+.wb-status.done{background:#E8F8F0;color:#059669}
+.wb-op{background:none;border:none;color:#94A3B8;cursor:pointer;font-size:15px;line-height:1;padding:2px 6px}
+.wb-op:hover{color:var(--wb-blue2)}
+/* 到期提醒 */
+.wb-remind-list{display:flex;flex-direction:column;gap:8px}
+.wb-remind{display:flex;align-items:center;gap:10px;padding:9px 10px;background:#F8FAFD;border-radius:10px;border:1px solid #EEF3FA;cursor:pointer;transition:background .15s}
+.wb-remind:hover{background:#EEF4FF}
+.wb-remind-ico{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#FFF3E8;color:#F59E0B}
+.wb-remind-ico.c1{background:#FFF3E8;color:#F59E0B}
+.wb-remind-ico.c2{background:#FFECE8;color:#EF4444}
+.wb-remind-ico.c3{background:#E8F3FF;color:#3B82F6}
+.wb-remind-ico.c4{background:#E8F8F0;color:#10B981}
+.wb-remind-ico.c5{background:#F3E8FF;color:#8B5CF6}
+.wb-remind-body{flex:1;min-width:0}
+.wb-remind-title{font-size:12px;font-weight:600;color:var(--wb-ink)}
+.wb-remind-sub{font-size:11px;color:var(--wb-muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-days{font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;background:#FFF0ED;color:#EF4444;white-space:nowrap}
+.wb-days.ok{background:#E8F8F0;color:#10B981}
+/* 招聘漏斗 */
+.wb-funnel{display:flex;align-items:stretch;gap:4px;margin-bottom:12px}
+.wb-funnel-step{flex:1;background:#F8FAFD;border:1px solid #EEF3FA;border-radius:11px;padding:11px 10px;position:relative;min-width:0;cursor:pointer}
+.wb-funnel-step:hover{background:#EEF4FF;border-color:#D5E5FF}
+.wb-funnel-step .wb-fs-ico{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;margin-bottom:7px;color:#fff}
+.wb-funnel-step .wb-fs-name{font-size:11px;color:var(--wb-sub)}
+.wb-funnel-step .wb-fs-num{font-size:22px;font-weight:800;color:var(--wb-ink);line-height:1.25;font-variant-numeric:tabular-nums}
+.wb-funnel-step .wb-fs-trend{font-size:10px;color:var(--wb-muted);margin-top:2px}
+.wb-funnel-step .wb-fs-trend .up{color:#EF4444;font-weight:700}
+.wb-funnel-step .wb-fs-trend .down{color:#10B981;font-weight:700}
+.wb-funnel-arrow{display:flex;align-items:center;color:#CBD5E1;font-size:15px;flex-shrink:0}
+/* 生日 / 头像 */
+.wb-birth-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 6px}
+.wb-birth-item{text-align:center;cursor:pointer;padding:4px 2px;border-radius:8px}
+.wb-birth-item:hover{background:#F5F9FF}
+.wb-avatar{width:40px;height:40px;border-radius:50%;margin:0 auto 5px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700;border:2px solid #fff;box-shadow:0 2px 6px rgba(30,64,175,.14)}
+.wb-birth-name{font-size:12px;font-weight:600;color:var(--wb-ink)}
+.wb-birth-date{font-size:11px;color:var(--wb-muted);margin-top:1px}
+.wb-rank{display:inline-flex;width:18px;height:18px;border-radius:5px;align-items:center;justify-content:center;font-size:11px;font-weight:800;background:#E8F3FF;color:#2563EB}
+.wb-rank.r1{background:#FEF3C7;color:#D97706}
+.wb-rank.r2{background:#E2E8F0;color:#475569}
+.wb-rank.r3{background:#FFEDD5;color:#C2410C}
+.wb-score{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:800;background:#E8F8F0;color:#059669}
+.wb-mini-avatar{width:24px;height:24px;border-radius:50%;color:#fff;font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-right:5px;vertical-align:middle}
+.wb-demo-note{font-size:11px;color:var(--wb-muted);background:#F8FAFD;border:1px dashed #DCE5F2;border-radius:8px;padding:7px 10px;margin-top:8px}
+/* 场景菜单页 */
+.wb-scene-hero{background:linear-gradient(120deg,#EEF4FF,#F5F0FF);border:1px solid #E0E9FA;border-radius:14px;padding:18px 20px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.wb-scene-hero h2{font-size:18px;font-weight:800;color:var(--wb-ink)}
+.wb-scene-hero p{font-size:12px;color:var(--wb-sub);margin-top:4px}
+.wb-scene-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.wb-scene-stat{background:#F8FAFD;border-radius:11px;padding:14px;border:1px solid #EEF3FA}
+.wb-scene-stat .s-label{font-size:12px;color:var(--wb-sub)}
+.wb-scene-stat .s-val{font-size:22px;font-weight:800;color:var(--wb-ink);margin:4px 0}
+.wb-scene-stat .s-sub{font-size:11px;color:var(--wb-muted)}
+.wb-alert{background:#FFF7ED;border:1px solid #FED7AA;color:#9A3412;border-radius:10px;padding:10px 14px;font-size:12px;margin-bottom:14px}
+@media(max-width:1200px){
+  .wb-grid-3{grid-template-columns:1fr 1fr}
+  .wb-grid-3>.wb-panel:last-child{grid-column:1/-1}
+  .wb-kpi-row{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:820px){
+  .wb-kpi-row,.wb-grid-mid,.wb-grid-bot,.wb-grid-pair,.wb-scene-grid{grid-template-columns:1fr}
+  .wb-grid-3{grid-template-columns:1fr}
+  .wb-dash{padding:12px}
+  .wb-header{padding:10px 12px}
+  .wb-date{display:none}
+}
+@media print{
+  body.wb-mode{background:#fff}
+  .wb-header,.sidebar,.right-sidebar,.wb-subnav{display:none!important}
+}
 </style>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </head>
@@ -587,26 +781,29 @@ label{display:block;font-size:13px;font-weight:500;color:var(--text2);margin-bot
 <div id="mainApp" style="display:none">
 
 <!-- Header -->
-<div class="header">
-  <h1>
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#165DFF" stroke-width="2" style="vertical-align:middle;margin-right:4px"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M12 12v3"/><circle cx="12" cy="16" r="1" fill="#165DFF"/></svg>
-    <span class="gradient-title">HR全流程工作台</span>
-  </h1>
-  <div class="header-actions">
-    <span class="user-badge" id="userBadge"></span>
-    <button class="btn btn-outline btn-sm" id="btnTeam" onclick="showTeamManage()" style="display:none">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      团队管理
-    </button>
-    <button class="btn btn-outline btn-sm" onclick="exportData()">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      导出
-    </button>
-    <button class="btn btn-outline btn-sm" onclick="importData()">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-      导入
-    </button>
-    <button class="btn btn-danger btn-sm" onclick="doLogout()">退出</button>
+<div class="header wb-header">
+  <div>
+    <h1><span class="wb-logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="gradient-title">人事管理工作台</span></h1>
+    <div class="wb-subtitle">用专业与温度，支持每一位员工的成长</div>
+  </div>
+  <div class="wb-search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" id="wbGlobalSearch" placeholder="搜索员工、岗位、申请或其他内容..." onkeydown="if(event.key==='Enter')wbGlobalSearchGo()">
+  </div>
+  <div class="wb-header-right">
+    <button class="wb-notice" onclick="wbShowNotice()" title="待办提醒"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="wb-red-dot" id="wbNoticeCount">0</span></button>
+    <div class="wb-date"><b id="wbDateStr"></b><br><span id="wbWeekStr"></span></div>
+    <div class="wb-user" onclick="wbToggleUserMenu(event)">
+      <span class="wb-user-avatar" id="wbAvatar">HR</span>
+      <span class="user-badge" id="userBadge"></span>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="wb-user-menu" id="wbUserMenu">
+      <button id="btnTeam" onclick="showTeamManage()" style="display:none">团队管理</button>
+      <button onclick="exportData()">导出数据</button>
+      <button onclick="importData()">导入数据</button>
+      <button class="danger" onclick="doLogout()">退出登录</button>
+    </div>
   </div>
 </div>
 
@@ -614,40 +811,61 @@ label{display:block;font-size:13px;font-weight:500;color:var(--text2);margin-bot
 
 <!-- Left Sidebar -->
 <div class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="wb-mini-logo"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg></div>
+    <div><div class="wb-mini-title">HR 工作台</div><div class="wb-mini-sub">专业 · 温度 · 效率</div></div>
+  </div>
   <div class="sidebar-menu">
-    <button class="sidebar-item active" data-role="admin" data-tab="0" onclick="switchTab(0)">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-      招聘看板
+    <button class="sidebar-item active" data-role="admin" data-tab="7" data-nav="dashboard" onclick="switchTab(7)">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>工作台
     </button>
-    <button class="sidebar-item" data-tab="1" onclick="switchTab(1)">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      面试管理
+    <button class="sidebar-item" data-role="admin" data-tab="8" data-nav="org" onclick="switchTab(8)">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="14" width="6" height="5" rx="1"/><rect x="16" y="14" width="6" height="5" rx="1"/><path d="M12 7v4M5 14v-3h14v3"/></svg>组织架构
     </button>
-    <button class="sidebar-item" data-tab="2" onclick="switchTab(2)">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-      待办事项
+    <button class="sidebar-item" data-role="admin" data-tab="9" data-nav="employee" onclick="switchTab(9)">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>员工管理
     </button>
-    <button class="sidebar-item" data-tab="3" onclick="switchTab(3)">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
-      新人随访
+    <button class="sidebar-item" data-role="admin" data-tab="10" data-nav="attendance" onclick="switchTab(10)">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>考勤管理
     </button>
-    <button class="sidebar-item" data-tab="4" onclick="switchTab(4)">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/><circle cx="14" cy="14" r="3" fill="currentColor"/></svg>
-      招聘进度
+    <button class="sidebar-item" data-role="admin" data-tab="11" data-nav="salary" onclick="switchTab(11)">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>薪酬管理
     </button>
-    <button class="sidebar-item contract-only" data-role="contract" data-tab="5" onclick="switchTab(5)">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-      合同台账
+    <button class="sidebar-item" data-tab="1" data-nav="recruit" onclick="switchTab(1)">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>招聘管理
     </button>
-    <button class="sidebar-item" data-role="all" data-tab="6" onclick="switchTab(6)">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v1a3 3 0 0 0-3 3 3 3 0 0 0 0 6 3 3 0 0 0 3 3v1a3 3 0 0 0 3 3 3 3 0 0 0 3-3v-1a3 3 0 0 0 3-3 3 3 0 0 0 0-6 3 3 0 0 0-3-3V5a3 3 0 0 0-3-3z"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
-      AI招聘助手
+    <button class="sidebar-item" data-role="admin" data-tab="12" data-nav="training" onclick="switchTab(12)">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>培训发展
     </button>
+    <button class="sidebar-item" data-role="admin" data-tab="13" data-nav="performance" onclick="switchTab(13)">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg>绩效管理
+    </button>
+    <button class="sidebar-item" data-role="admin" data-tab="14" data-nav="reports" onclick="switchTab(14)">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>数据报表
+    </button>
+    <button class="sidebar-item" data-role="admin" data-tab="15" data-nav="settings" onclick="switchTab(15)">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>系统设置
+    </button>
+    <div class="sidebar-group-label">日常事务</div>
+    <button class="sidebar-item" data-tab="2" data-nav="todos" onclick="switchTab(2)">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>待办事项
+    </button>
+    <button class="sidebar-item" data-tab="3" data-nav="hires" onclick="switchTab(3)">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>新人随访
+    </button>
+    <button class="sidebar-item contract-only" data-role="contract" data-tab="5" data-nav="contracts" onclick="switchTab(5)">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>合同台账
+    </button>
+  </div>
+  <div class="sidebar-footer">
+    <div class="wb-foot-txt">让优秀的人<br>在这里相遇</div>
+    <div class="wb-foot-sub">HR 智能工作台 · 一站式协作</div>
   </div>
 </div>
 
 <!-- Center Content Area -->
 <div class="center-content" id="centerContent">
+  <div id="wbSubNav"></div>
   <div id="teamOverview"></div>
   <div id="moduleContent"></div>
 </div>
@@ -661,13 +879,13 @@ label{display:block;font-size:13px;font-weight:500;color:var(--text2);margin-bot
 
 <!-- Mobile Bottom Tabs -->
 <div class="tabs-mobile" id="mobileTabs">
-  <button class="tab-btn-mobile active" data-tab="0">
+  <button class="tab-btn-mobile active" data-tab="7">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-    招聘
+    工作台
   </button>
   <button class="tab-btn-mobile" data-tab="1">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-    面试
+    招聘
   </button>
   <button class="tab-btn-mobile" data-tab="2">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
@@ -838,7 +1056,13 @@ async function doLogin() {
     } catch(e) {}
     document.getElementById('loginOverlay').style.display = 'none';
     document.getElementById('mainApp').style.display = '';
+    currentTab = isAdmin() ? 7 : 1;
     updateHeader();
+    document.querySelectorAll('.sidebar-item,.tab-btn-mobile').forEach(b => b.classList.remove('active'));
+    const _nav = isAdmin() ? 'dashboard' : 'recruit';
+    const _sb = document.querySelector(`.sidebar-item[data-nav="${_nav}"]`);
+    if (_sb) _sb.classList.add('active');
+    document.querySelectorAll(`.tab-btn-mobile[data-tab="${currentTab}"]`).forEach(b => b.classList.add('active'));
     await render();
     // Check for old localStorage data
     checkLocalStorageMigration();
@@ -862,10 +1086,55 @@ function showLogin() {
 function updateHeader() {
   const badge = document.getElementById('userBadge');
   const roleLabel = auth.role === 'admin' ? '管理员' : auth.role === 'contract_admin' ? '合同管理员' : '成员';
-  badge.innerHTML = `${auth.displayName} <span class="role-tag ${auth.role}">${roleLabel}</span>`;
+  badge.innerHTML = `${escapeHtml(auth.displayName || '用户')} <span class="role-tag ${auth.role}">${roleLabel}</span>`;
   badge.className = 'user-badge' + (isAdmin() ? ' admin' : '');
+  const av = document.getElementById('wbAvatar');
+  if (av) av.textContent = (auth.displayName || 'HR').slice(0, 1);
+  const d = new Date();
+  const wd = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][d.getDay()];
+  const ds = document.getElementById('wbDateStr'), ws = document.getElementById('wbWeekStr');
+  if (ds) ds.textContent = `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`;
+  if (ws) ws.textContent = wd;
   document.getElementById('btnTeam').style.display = isAdmin() ? '' : 'none';
   applyRoleGating();
+}
+function wbToggleUserMenu(e) {
+  e.stopPropagation();
+  const m = document.getElementById('wbUserMenu');
+  m.classList.toggle('show');
+}
+document.addEventListener('click', () => {
+  const m = document.getElementById('wbUserMenu');
+  if (m) m.classList.remove('show');
+});
+function wbShowNotice() {
+  const n = parseInt(document.getElementById('wbNoticeCount').textContent, 10) || 0;
+  showToast(n > 0 ? `当前有 ${n} 项待办/待审批事项，可在「今日待办事项」查看` : '暂无待办提醒');
+  if (isAdmin()) switchTab(7); else switchTab(2);
+}
+function wbGlobalSearchGo() {
+  const q = (document.getElementById('wbGlobalSearch').value || '').trim();
+  if (!q) { showToast('请输入员工姓名、岗位或待办关键词'); return; }
+  const box = document.getElementById('wbGlobalSearch');
+  const il = (window._dashData || {});
+  const hit = (arr, key) => (arr || []).find(x => String(x[key] || '').includes(q));
+  const emp = hit(il.contracts, 'name');
+  if (emp) {
+    switchTab(9);
+    setTimeout(() => { const t = document.getElementById('filtEmployee'); if (t) { t.value = q; t.dispatchEvent(new Event('input')); } }, 200);
+    showToast(`已定位员工：${emp.name}（${emp.dept || '未分配部门'}）`);
+    return;
+  }
+  const pos = hit(il.positions, 'position');
+  if (pos) {
+    switchTab(1);
+    setTimeout(() => { const t = document.getElementById('searchInput'); if (t) { t.value = q; t.dispatchEvent(new Event('input')); } }, 200);
+    showToast(`已定位岗位：${pos.position}`);
+    return;
+  }
+  const td = hit(il.todos, 'title');
+  if (td) { switchTab(2); showToast(`已定位待办：${td.title}`); return; }
+  showToast(`未找到「${q}」相关员工、岗位或待办，可在「招聘管理」进一步检索`);
 }
 
 // Enforce permission matrix:
@@ -1068,11 +1337,50 @@ function formatSignUnit(text) {
 }
 
 // ==================== Tab Switching ====================
-let currentTab = 0;
+let currentTab = 7;
+const WB_RECRUIT_TABS = [0, 1, 4, 6];
+function wbNavGroupOf(idx) {
+  return WB_RECRUIT_TABS.includes(idx) ? 'recruit' : 'tab' + idx;
+}
+function renderWbSubNav() {
+  const box = document.getElementById('wbSubNav');
+  if (!box) return;
+  let items = null, label = '';
+  if (WB_RECRUIT_TABS.includes(currentTab)) {
+    label = '招聘管理';
+    items = [
+      { tab: 0, name: '招聘看板', admin: true },
+      { tab: 1, name: '面试管理' },
+      { tab: 4, name: '招聘进度' },
+      { tab: 6, name: 'AI招聘助手' }
+    ];
+  } else if (currentTab === 9) {
+    label = '员工管理';
+    items = [
+      { tab: 9, name: '员工花名册' },
+      { tab: 3, name: '新人随访' },
+      { tab: 5, name: '合同台账', contract: true }
+    ];
+  }
+  if (!items) { box.innerHTML = ''; return; }
+  const visible = items.filter(x => (!x.admin || isAdmin()) && (!x.contract || isAdmin() || auth.role === 'contract_admin'));
+  box.innerHTML = `<div class="wb-subnav"><span class="wb-subnav-label">${label}</span>` +
+    visible.map(x => `<button class="${currentTab === x.tab ? 'active' : ''}" onclick="switchTab(${x.tab})">${x.name}</button>`).join('') +
+    `</div>`;
+}
 function switchTab(idx) {
+  if (idx === 0 && !isAdmin()) idx = 1;
+  if (idx === 7 && !isAdmin()) idx = 1;
   currentTab = idx;
+  const nav = wbNavGroupOf(idx);
   document.querySelectorAll('.sidebar-item,.tab-btn-mobile').forEach(b => b.classList.remove('active'));
-  document.querySelectorAll(`[data-tab="${idx}"]`).forEach(b => b.classList.add('active'));
+  const sideBtn = document.querySelector(`.sidebar-item[data-nav="${nav}"]`);
+  if (sideBtn) sideBtn.classList.add('active');
+  document.querySelectorAll(`.tab-btn-mobile[data-tab="${idx}"]`).forEach(b => b.classList.add('active'));
+  renderWbSubNav();
+  document.body.classList.toggle('wb-mode', idx === 7);
+  const rs = document.getElementById('rightSidebar');
+  if (rs) rs.style.display = (idx === 7) ? 'none' : '';
   render();
 }
 
@@ -4010,6 +4318,547 @@ function showModal(html) {
 }
 function closeModal() { if (modalOverlay) { modalOverlay.remove(); modalOverlay=null; } }
 
+// ==================== Dashboard（人事管理工作台首页） ====================
+const WB_PALETTE = ['#3B82F6','#8B5CF6','#EC4899','#F59E0B','#10B981','#06B6D4','#6366F1','#F97316','#14B8A6','#84CC16'];
+const WB_AVATAR = ['#60A5FA','#A78BFA','#F472B6','#FBBF24','#34D399','#FB7185','#38BDF8','#818CF8'];
+let _dashMode = 'demo', _dashStructDim = 'dept', _dashFlowMonths = 6, _dashCtx = null;
+
+function wbNormDate(s) {
+  s = String(s || '').trim().replace(/\//g, '-');
+  if (!s) return '';
+  const p = s.split('-');
+  if (p.length === 3) {
+    let y = parseInt(p[0], 10); if (y < 100) y += 2000;
+    const m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+    if (!y || !m || m > 12) return '';
+    return `${y}-${String(m).padStart(2,'0')}-${String(d >= 1 && d <= 31 ? d : 1).padStart(2,'0')}`;
+  }
+  if (p.length === 2) {
+    const y = parseInt(p[0], 10), m = parseInt(p[1], 10);
+    if (y > 1900 && y < 2100 && m >= 1 && m <= 12) return `${y}-${String(m).padStart(2,'0')}-01`;
+  }
+  return '';
+}
+function wbEntryYear(s) { const d = wbNormDate(s); return d ? parseInt(d.slice(0, 4), 10) : 0; }
+function wbUniqueContracts(contracts) {
+  const map = {};
+  (contracts || []).forEach(c => {
+    const n = String(c.name || '').trim(); if (!n) return;
+    const ed = wbNormDate(c.entryDate);
+    if (!map[n] || ed > (map[n]._ed || '')) map[n] = { ...c, _ed: ed };
+  });
+  return Object.values(map);
+}
+function wbDonutSvg(items, centerNum, centerLabel) {
+  const total = items.reduce((s, x) => s + x.value, 0) || 1;
+  const R = 58, C = 2 * Math.PI * R;
+  let off = 0;
+  const circles = items.map((it, idx) => {
+    const len = Math.max(0, it.value / total * C);
+    const seg = `<circle cx="75" cy="75" r="${R}" fill="none" stroke="${WB_PALETTE[idx % WB_PALETTE.length]}" stroke-width="20" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 75 75)"/>`;
+    off += len; return seg;
+  }).join('');
+  return `<div class="wb-donut-box"><svg viewBox="0 0 150 150" width="150" height="150"><circle cx="75" cy="75" r="${R}" fill="none" stroke="#F1F5F9" stroke-width="20"/>${circles}</svg><div class="wb-donut-center"><b>${centerNum}</b><span>${centerLabel}</span></div></div>`;
+}
+function wbBarSvg(rows) {
+  const maxV = Math.max(10, ...rows.flatMap(r => [r.inVal, r.outVal]));
+  const top = Math.ceil(maxV / 4 / 5) * 5 * 4 || 20;
+  const W = 330, H = 172, left = 26, right = 6, bottom = 24, topPad = 10;
+  const plotW = W - left - right, plotH = H - bottom - topPad;
+  const xStep = plotW / Math.max(1, rows.length);
+  let g = '';
+  for (let i = 0; i <= 4; i++) {
+    const y = topPad + plotH - (i / 4) * plotH;
+    g += `<line x1="${left}" y1="${y}" x2="${W - right}" y2="${y}" stroke="#EEF3FA" stroke-width="1"/><text x="${left - 5}" y="${y + 4}" text-anchor="end" font-size="10" fill="#94A3B8">${Math.round(top * i / 4)}</text>`;
+  }
+  rows.forEach((r, i) => {
+    const cx = left + xStep * (i + 0.5), bw = Math.min(12, xStep * 0.24);
+    const h1 = r.inVal / top * plotH, h2 = r.outVal / top * plotH;
+    g += `<rect x="${cx - bw - 2}" y="${topPad + plotH - h1}" width="${bw}" height="${Math.max(0, h1)}" rx="3" fill="#3B82F6"/>`;
+    g += `<rect x="${cx + 2}" y="${topPad + plotH - h2}" width="${bw}" height="${Math.max(0, h2)}" rx="3" fill="#F472B6"/>`;
+    g += `<text x="${cx}" y="${H - 6}" text-anchor="middle" font-size="10" fill="#64748B">${r.label}</text>`;
+  });
+  return `<svg class="wb-chart-svg" viewBox="0 0 ${W} ${H}">${g}</svg>`;
+}
+function wbRealFlow(interviews, count) {
+  const months = [], now = new Date();
+  for (let i = count - 1; i >= 0; i--) {
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    months.push(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`);
+  }
+  return months.map(m => {
+    let inV = 0, outV = 0;
+    (interviews || []).forEach(iv => {
+      if (bMonthOf(iv.secondInterviewDate) === m && bIsOnboarded(iv)) inV++;
+      if (bMonthOf(iv.departureDate) === m) outV++;
+    });
+    return { label: parseInt(m.slice(5), 10) + '月', month: m, inVal: inV, outVal: outV };
+  });
+}
+function wbRealFunnel(interviews, month) {
+  const arr = (interviews || []).filter(iv => bMonthOf(iv.firstInterviewDate) === month || bMonthOf(iv.secondInterviewDate) === month);
+  return {
+    resume: arr.length,
+    first: arr.filter(iv => iv.firstInterviewDate).length,
+    second: arr.filter(iv => iv.secondInterviewDate).length,
+    offer: arr.filter(iv => iv.secondInterviewDate && ['通过', 'Offer', '已入职'].includes(String(iv.result || ''))).length,
+    onboard: arr.filter(iv => bIsOnboarded(iv) && bMonthOf(iv.secondInterviewDate) === month).length
+  };
+}
+function wbSeniorityBuckets(employees) {
+  const y = new Date().getFullYear();
+  const b = [
+    { label: '1年以内', min: y, max: 9999, color: '#3B82F6' },
+    { label: '1-3年', min: y - 3, max: y - 1, color: '#8B5CF6' },
+    { label: '3-5年', min: y - 5, max: y - 4, color: '#F59E0B' },
+    { label: '5-10年', min: y - 10, max: y - 6, color: '#10B981' },
+    { label: '10年以上', min: 0, max: y - 11, color: '#94A3B8' }
+  ];
+  b.forEach(x => x.value = 0);
+  (employees || []).forEach(e => {
+    const ey = wbEntryYear(e.entryDate);
+    if (!ey || ey > y) return;
+    const hit = b.find(x => ey >= x.min && ey <= x.max);
+    if (hit) hit.value++;
+  });
+  return b;
+}
+// 场景演示数据：贴合公司真实部门与 148 人规模，仅用于展示模块应用场景（顶部可一键切换真实数据）
+function wbDemoPack() {
+  return {
+    kpi: [
+      { label: '本月入职', val: 18, pct: '+38%', dir: 'up' },
+      { label: '本月离职', val: 6, pct: '-25%', dir: 'down' },
+      { label: '待审批流程', val: 12, pct: '-8%', dir: 'down' }
+    ],
+    struct: {
+      position: [
+        { name: '会计 / 做账员', value: 58 }, { name: '财税顾问', value: 24 },
+        { name: '软件研发', value: 22 }, { name: '项目申报', value: 14 },
+        { name: '销售顾问', value: 18 }, { name: '职能支持', value: 12 }
+      ],
+      education: [
+        { name: '本科', value: 62 }, { name: '专科', value: 48 },
+        { name: '硕士', value: 18 }, { name: '大专以下', value: 12 }, { name: '博士', value: 8 }
+      ],
+      age: [
+        { name: '25岁以下', value: 18 }, { name: '25-30岁', value: 56 },
+        { name: '31-35岁', value: 42 }, { name: '36-40岁', value: 20 }, { name: '40岁以上', value: 12 }
+      ]
+    },
+    flow: [
+      { label: '7月', inVal: 20, outVal: 8 }, { label: '8月', inVal: 24, outVal: 10 },
+      { label: '9月', inVal: 21, outVal: 7 }, { label: '10月', inVal: 28, outVal: 12 },
+      { label: '11月', inVal: 32, outVal: 14 }, { label: '12月', inVal: 35, outVal: 11 }
+    ],
+    funnel: [
+      { name: '简历', num: 120, pct: '+20%', dir: 'up', color: '#3B82F6', ico: '简', tab: 1 },
+      { name: '初试', num: 68, pct: '+12%', dir: 'up', color: '#8B5CF6', ico: '初', tab: 1 },
+      { name: '复试', num: 36, pct: '-10%', dir: 'down', color: '#F59E0B', ico: '复', tab: 1 },
+      { name: 'Offer', num: 18, pct: '+38%', dir: 'up', color: '#EC4899', ico: 'O', tab: 4 },
+      { name: '已入职', num: 12, pct: '+50%', dir: 'up', color: '#10B981', ico: '入', tab: 4 }
+    ],
+    todos: [
+      { title: '新员工入职资料审核', type: '入职办理', prio: '高', who: '王燕', due: '今天 10:00', status: '进行中', st: 'doing', tab: 3 },
+      { title: '员工转正评估', type: '人事审批', prio: '高', who: '施骏', due: '今天 11:30', status: '待处理', st: 'wait', tab: 13 },
+      { title: '考勤异常核对', type: '考勤管理', prio: '中', who: '王燕', due: '今天 14:00', status: '待处理', st: 'wait', tab: 10 },
+      { title: '社保与工资表数据核对', type: '薪酬福利', prio: '中', who: '张丽雯', due: '今天 15:00', status: '进行中', st: 'doing', tab: 11 },
+      { title: '岗位 JD 发布', type: '招聘管理', prio: '中', who: '施骏', due: '今天 16:30', status: '待发布', st: 'publish', tab: 1 },
+      { title: '月度培训通知下发', type: '培训发展', prio: '低', who: '张丽雯', due: '今天 17:00', status: '未开始', st: 'new', tab: 12 },
+      { title: '部门月度人力报表', type: '数据统计', prio: '高', who: '王燕', due: '今天 18:00', status: '未开始', st: 'new', tab: 14 },
+      { title: '员工生日礼准备', type: '员工关怀', prio: '低', who: '施骏', due: '明天 10:00', status: '未开始', st: 'new', tab: 9 }
+    ],
+    reminds: [
+      { title: '劳动合同到期', sub: '张永 · 技术部', days: '3天', cls: 'c1', tab: 5 },
+      { title: '试用期结束', sub: '蔡小蝶 · 会计部', days: '7天', cls: 'c2', tab: 3 },
+      { title: '证件有效期', sub: '王磊 · 技术部', days: '10天', cls: 'c3', tab: 9 },
+      { title: '年度体检安排', sub: '市场部（12人）', days: '15天', cls: 'c4', tab: 9 },
+      { title: '培训证书到期', sub: '陈静 · 运营部', days: '20天', cls: 'c5', tab: 12 }
+    ],
+    birthdays: [
+      { name: '张小明', date: '12-16' }, { name: '李娜', date: '12-18' },
+      { name: '王磊', date: '12-20' }, { name: '陈静', date: '12-22' },
+      { name: '刘洋', date: '12-28' }, { name: '周婷', date: '12-30' }
+    ],
+    top5: [
+      { name: '王小明', dept: '技术部', score: 95, core: '完成核心项目上线', tab: 13 },
+      { name: '李小华', dept: '会计部', score: 92, core: '优化做账流程，效率提升30%', tab: 13 },
+      { name: '张丽', dept: '项目申报事业部', score: 90, core: '新增客户12家', tab: 13 },
+      { name: '陈阳', dept: '新媒体部', score: 88, core: '完成品牌视觉升级', tab: 13 },
+      { name: '刘芳', dept: '销售部', score: 86, core: '活动转化率提升20%', tab: 13 }
+    ]
+  };
+}
+function wbRenderStructCard(employees, positions, demo) {
+  let items = [], total = employees.length;
+  if (_dashStructDim === 'dept') {
+    const m = {};
+    employees.forEach(e => { const d = e.dept || '未分配'; m[d] = (m[d] || 0) + 1; });
+    items = Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([name, value]) => ({ name, value }));
+  } else if (_dashStructDim === 'position') {
+    items = (demo.struct.position || []).map(x => ({ ...x }));
+    total = items.reduce((s, x) => s + x.value, 0);
+  } else if (_dashStructDim === 'education') {
+    items = demo.struct.education.map(x => ({ ...x }));
+    total = items.reduce((s, x) => s + x.value, 0);
+  } else {
+    items = demo.struct.age.map(x => ({ ...x }));
+    total = items.reduce((s, x) => s + x.value, 0);
+  }
+  const dims = [['dept', '按部门'], ['position', '按岗位'], ['education', '按学历'], ['age', '按年龄']];
+  const legend = items.map((it, idx) => `<div class="wb-legend-row"><span class="wb-legend-dot" style="background:${WB_PALETTE[idx % WB_PALETTE.length]}"></span><span class="wb-legend-name">${escapeHtml(it.name)}</span><span class="wb-legend-val">${it.value}</span><span class="wb-legend-pct">(${Math.round(it.value / (total || 1) * 100)}%)</span></div>`).join('');
+  return `<div class="wb-panel">
+    <div class="wb-panel-h">
+      <div class="wb-panel-title">人员结构分析</div>
+      <div class="wb-seg">${dims.map(([k, n]) => `<button class="${_dashStructDim === k ? 'active' : ''}" onclick="wbDashStructDim('${k}')">${n}</button>`).join('')}</div>
+    </div>
+    <div class="wb-donut-wrap">${wbDonutSvg(items, total, '在职员工')}<div class="wb-legend">${legend}</div></div>
+    ${_dashStructDim !== 'dept' ? '<div class="wb-demo-note">岗位 / 学历 / 年龄暂无完整档案，当前为场景示例；切「真实数据」仍按部门真实统计。</div>' : ''}
+  </div>`;
+}
+function wbRenderSeniorityCard(employees, demo) {
+  const buckets = wbSeniorityBuckets(employees);
+  const isDemo = _dashMode === 'demo';
+  const rows = isDemo ? [
+    { label: '1年以内', value: 86, color: '#3B82F6', pct: '30%' },
+    { label: '1-3年', value: 92, color: '#8B5CF6', pct: '32%' },
+    { label: '3-5年', value: 56, color: '#F59E0B', pct: '20%' },
+    { label: '5-10年', value: 36, color: '#10B981', pct: '13%' },
+    { label: '10年以上', value: 16, color: '#94A3B8', pct: '5%' }
+  ] : buckets.map((b, i) => ({ label: b.label, value: b.value, color: b.color, pct: Math.round(b.value / (employees.length || 1) * 100) + '%' }));
+  const maxV = Math.max(1, ...rows.map(r => r.value));
+  return `<div class="wb-panel">
+    <div class="wb-panel-h"><div class="wb-panel-title">司龄分布</div><button class="wb-panel-more" onclick="switchTab(9)">查看详情 ›</button></div>
+    <div class="wb-sen-list">${rows.map(r => `<div class="wb-sen-row"><span class="wb-sen-label">${r.label}</span><div class="wb-sen-track"><div class="wb-sen-fill" style="width:${Math.max(4, r.value / maxV * 100)}%;background:${r.color}"></div></div><span class="wb-sen-val">${r.value}</span><span class="wb-sen-pct">${r.pct}</span></div>`).join('')}</div>
+    ${isDemo ? '<div class="wb-demo-note">司龄场景示例（可切「真实数据」按合同入职日期计算）</div>' : '<div class="wb-demo-note">按劳动合同入职日期统计，共 ' + employees.length + ' 人</div>'}
+  </div>`;
+}
+async function renderDashboard(ctx) {
+  const { positions, interviews, todos, hires, contracts, progress, trend } = ctx;
+  const demo = wbDemoPack(), isDemo = _dashMode === 'demo';
+  const employees = wbUniqueContracts(contracts);
+  const empCount = employees.length;
+  const trendM = trend && trend.metrics ? trend.metrics : null;
+  // 真实 KPI：在职=合同去重人数；本月入职/离职=招聘进度+面试表口径；待审批=未完成待办
+  const realOnboard = trendM && trendM.onboard ? trendM.onboard.value : 0;
+  const realAttrition = trendM && trendM.attrition ? trendM.attrition.value : 0;
+  const realPending = (todos || []).filter(t => !t.completed).length;
+  const kpi = [
+    { label: '在职员工', val: empCount, unit: '人', ico: '人', cls: 'b', pct: '+5%', dir: 'up', real: true },
+    { label: '本月入职', val: isDemo ? demo.kpi[0].val : realOnboard, unit: '人', ico: '入', cls: 'p', pct: isDemo ? demo.kpi[0].pct : (trendM && trendM.onboard ? (trendM.onboard.dir === 'up' ? '+' : '') + trendM.onboard.pct + '%' : '—'), dir: isDemo ? 'up' : (trendM && trendM.onboard ? trendM.onboard.dir : 'flat') },
+    { label: '本月离职', val: isDemo ? demo.kpi[1].val : realAttrition, unit: '人', ico: '离', cls: 'o', pct: isDemo ? demo.kpi[1].pct : (trendM && trendM.attrition ? (trendM.attrition.dir === 'up' ? '+' : '') + trendM.attrition.pct + '%' : '—'), dir: isDemo ? 'down' : (trendM && trendM.attrition ? trendM.attrition.dir : 'flat') },
+    { label: '待审批流程', val: isDemo ? demo.kpi[2].val : realPending, unit: '项', ico: '审', cls: 'g', pct: isDemo ? demo.kpi[2].pct : '—', dir: isDemo ? 'down' : 'flat' }
+  ];
+  const kpiHtml = `<div class="wb-kpi-row">${kpi.map(k => `<div class="wb-kpi">
+    <div class="wb-kpi-ico ${k.cls}">${k.ico}</div>
+    <div><div class="wb-kpi-label">${k.label}</div><div class="wb-kpi-val">${k.val}<small>${k.unit}</small></div>
+    <div class="wb-kpi-trend">较上月 <span class="${k.dir === 'up' ? 'up' : k.dir === 'down' ? 'down' : ''}">${k.pct}</span> ${k.dir === 'up' ? '↑' : k.dir === 'down' ? '↓' : ''}</div></div>
+  </div>`).join('')}</div>`;
+  // 流动趋势
+  const flowRows = isDemo ? demo.flow : wbRealFlow(interviews, _dashFlowMonths);
+  const flowCard = `<div class="wb-panel">
+    <div class="wb-panel-h"><div class="wb-panel-title">员工流动趋势</div>
+      <div class="wb-seg"><button class="${_dashFlowMonths === 6 ? 'active' : ''}" onclick="wbDashFlowRange(6)">近6个月</button><button class="${_dashFlowMonths === 12 ? 'active' : ''}" onclick="wbDashFlowRange(12)">近12个月</button></div>
+    </div>${wbBarSvg(flowRows)}
+    <div class="wb-chart-legend"><span><i style="background:#3B82F6"></i>入职人数</span><span><i style="background:#F472B6"></i>离职人数</span></div>
+    ${!isDemo ? '<div class="wb-demo-note">按面试表入职/离职日期实时统计</div>' : ''}
+  </div>`;
+  // 今日待办：真实未完成待办优先，演示模式补齐到 8 条场景
+  let todoRows = [];
+  if (isDemo) {
+    todoRows = demo.todos.map((t, i) => ({ ...t, idx: i + 1, demo: true }));
+    (todos || []).filter(t => !t.completed).forEach(t => {
+      todoRows.unshift({ title: t.title, type: '待办事项', prio: t.priority || '中', who: auth.displayName || '我', due: t.dueDate || '待定', status: '待处理', st: 'wait', tab: 2, demo: false });
+    });
+    todoRows = todoRows.slice(0, 8).map((t, i) => ({ ...t, idx: i + 1 }));
+  } else {
+    todoRows = (todos || []).filter(t => !t.completed).slice(0, 10).map((t, i) => ({
+      idx: i + 1, title: t.title, type: '待办事项', prio: t.priority || '中',
+      who: auth.displayName || '我', due: t.dueDate || '待定', status: '待处理', st: 'wait', tab: 2, id: t.id
+    }));
+  }
+  const prioCls = p => p === '高' || p === 'P0' ? 'high' : (p === '中' || p === 'P1' ? 'mid' : 'low');
+  const todoCard = `<div class="wb-panel">
+    <div class="wb-panel-h"><div class="wb-panel-title">今日待办事项 <span style="font-size:12px;color:var(--wb-blue2);font-weight:700">(${todoRows.length})</span></div>
+      <button class="wb-panel-more" onclick="switchTab(2)">查看全部 ›</button></div>
+    ${todoRows.length ? `<table class="wb-table"><thead><tr><th style="width:30px">#</th><th>事项内容</th><th>类型</th><th>优先级</th><th>负责人</th><th>截止时间</th><th>状态</th><th style="width:36px">操作</th></tr></thead><tbody>
+      ${todoRows.map(t => `<tr><td>${t.idx}</td><td style="font-weight:500">${escapeHtml(t.title)}</td><td>${escapeHtml(t.type)}</td><td><span class="wb-prio ${prioCls(t.prio)}">${escapeHtml(t.prio)}</span></td><td>${escapeHtml(t.who)}</td><td>${escapeHtml(t.due)}</td><td><span class="wb-status ${t.st}">${escapeHtml(t.status)}</span></td><td><button class="wb-op" title="进入模块" onclick="switchTab(${t.tab})">···</button></td></tr>`).join('')}
+    </tbody></table>` : '<div style="text-align:center;color:var(--wb-muted);padding:26px;font-size:13px">当前没有未完成待办，可在「待办事项」新增</div>'}
+    ${isDemo ? '<div class="wb-demo-note">含 HR 应用场景示例；真实未完成待办已自动排在前面</div>' : ''}
+  </div>`;
+  // 即将到期提醒：真实取最近到期合同；演示模式补齐 5 类场景
+  const sortedContract = (contracts || []).filter(c => c.endDate).map(c => ({ ...c, _end: wbNormDate(c.endDate) })).filter(c => c._end).sort((a, b) => a._end.localeCompare(b._end));
+  const upcoming = isDemo ? demo.reminds.map((r, i) => (i === 0 && sortedContract[0] ? {
+    ...r, sub: `${sortedContract[0].name} · ${sortedContract[0].dept || ''}`,
+    days: Math.max(0, Math.ceil((new Date(sortedContract[0]._end) - new Date(today())) / 86400000)) + '天'
+  } : { ...r })) : sortedContract.slice(0, 6).map(c => ({
+    title: '劳动合同到期', sub: `${c.name} · ${c.dept || ''}（${c._end}）`,
+    days: Math.max(0, Math.ceil((new Date(c._end) - new Date(today())) / 86400000)) + '天', cls: 'c1', tab: 5
+  }));
+  const remindIcons = {
+    '劳动合同到期': '<rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/>',
+    '试用期结束': '<path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8"/><circle cx="12" cy="12" r="5"/>',
+    '证件有效期': '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M14 10h4M14 14h4"/>',
+    '年度体检安排': '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+    '培训证书到期': '<circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/>'
+  };
+  const remindCard = `<div class="wb-panel">
+    <div class="wb-panel-h"><div class="wb-panel-title">即将到期提醒 <span style="font-size:12px;color:var(--wb-blue2);font-weight:700">(${upcoming.length})</span></div><button class="wb-panel-more" onclick="switchTab(5)">查看全部 ›</button></div>
+    <div class="wb-remind-list">${upcoming.map(r => `<div class="wb-remind" onclick="switchTab(${r.tab || 5})">
+      <div class="wb-remind-ico ${r.cls}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${remindIcons[r.title] || '<circle cx="12" cy="12" r="9"/>'}</svg></div>
+      <div class="wb-remind-body"><div class="wb-remind-title">${escapeHtml(r.title)}</div><div class="wb-remind-sub">${escapeHtml(r.sub)}</div></div>
+      <span class="wb-days">${escapeHtml(r.days)}</span>
+    </div>`).join('')}</div>
+    ${isDemo ? '<div class="wb-demo-note">第 1 条取真实最近到期合同，其余为提醒场景示例</div>' : '<div class="wb-demo-note">按劳动合同到期日升序排列</div>'}
+  </div>`;
+  // 招聘进度概览：真实模式按最近有面试记录的月份统计
+  let funnel = demo.funnel, funnelMonth = '';
+  if (!isDemo) {
+    const months = [...new Set((interviews || []).map(iv => bMonthOf(iv.firstInterviewDate) || bMonthOf(iv.secondInterviewDate)).filter(Boolean))].sort().reverse();
+    funnelMonth = months[0] || progressMonthStr();
+    const f = wbRealFunnel(interviews, funnelMonth);
+    funnel = [
+      { name: '简历', num: f.resume, pct: '—', dir: 'flat', color: '#3B82F6', ico: '简', tab: 1 },
+      { name: '初试', num: f.first, pct: '—', dir: 'flat', color: '#8B5CF6', ico: '初', tab: 1 },
+      { name: '复试', num: f.second, pct: '—', dir: 'flat', color: '#F59E0B', ico: '复', tab: 1 },
+      { name: 'Offer', num: f.offer, pct: '—', dir: 'flat', color: '#EC4899', ico: 'O', tab: 4 },
+      { name: '已入职', num: f.onboard, pct: '—', dir: 'flat', color: '#10B981', ico: '入', tab: 4 }
+    ];
+  }
+  const funnelCard = `<div class="wb-panel">
+    <div class="wb-panel-h"><div class="wb-panel-title">招聘进度概览</div><div style="display:flex;align-items:center;gap:8px"><span style="font-size:11px;color:var(--wb-muted)">${isDemo ? '本月' : (funnelMonth || '本月')}</span><button class="wb-panel-more" onclick="switchTab(1)">查看详情 ›</button></div></div>
+    <div class="wb-funnel">${funnel.map((s, i) => `${i > 0 ? '<span class="wb-funnel-arrow">›</span>' : ''}<div class="wb-funnel-step" onclick="switchTab(${s.tab})">
+      <div class="wb-fs-ico" style="background:${s.color}">${s.ico}</div>
+      <div class="wb-fs-name">${s.name}</div><div class="wb-fs-num">${s.num}</div>
+      <div class="wb-fs-trend">较上月 <span class="${s.dir === 'up' ? 'up' : s.dir === 'down' ? 'down' : ''}">${s.pct}</span></div>
+    </div>`).join('')}</div>
+    ${isDemo ? '<div class="wb-demo-note">招聘漏斗场景示例；点击任一步骤可直达「招聘管理」对应子模块</div>' : '<div class="wb-demo-note">按面试表最近有记录月份统计，点击可进入招聘管理核对</div>'}
+  </div>`;
+  // 本月生日员工
+  const birthCard = `<div class="wb-panel">
+    <div class="wb-panel-h"><div class="wb-panel-title">🎉 本月生日员工 <span style="font-size:12px;color:var(--wb-blue2);font-weight:700">(${demo.birthdays.length})</span></div><button class="wb-panel-more" onclick="switchTab(9)">查看全部 ›</button></div>
+    <div class="wb-birth-grid">${demo.birthdays.map((b, i) => `<div class="wb-birth-item" onclick="showToast('员工生日关怀：${escapeHtml(b.name)}（${b.date}）')">
+      <div class="wb-avatar" style="background:${WB_AVATAR[i % WB_AVATAR.length]}">${escapeHtml(b.name.slice(0, 1))}</div>
+      <div class="wb-birth-name">${escapeHtml(b.name)}</div><div class="wb-birth-date">${b.date}</div>
+    </div>`).join('')}</div>
+    <div class="wb-demo-note">员工档案暂无生日字段，当前为员工关怀场景示例</div>
+  </div>`;
+  // 员工绩效 TOP5
+  const top5Card = `<div class="wb-panel">
+    <div class="wb-panel-h"><div class="wb-panel-title">员工绩效 TOP5</div><button class="wb-panel-more" onclick="switchTab(13)">查看全部 ›</button></div>
+    <table class="wb-table"><thead><tr><th style="width:30px">#</th><th>姓名</th><th>部门</th><th>绩效评分</th><th>核心成绩</th><th>操作</th></tr></thead><tbody>
+      ${demo.top5.map((p, i) => `<tr><td><span class="wb-rank ${i === 0 ? 'r1' : i === 1 ? 'r2' : i === 2 ? 'r3' : ''}">${i + 1}</span></td>
+        <td style="font-weight:600"><span class="wb-mini-avatar" style="background:${WB_AVATAR[(i + 2) % WB_AVATAR.length]}">${escapeHtml(p.name.slice(0, 1))}</span>${escapeHtml(p.name)}</td>
+        <td>${escapeHtml(p.dept)}</td><td><span class="wb-score">${p.score}</span></td><td>${escapeHtml(p.core)}</td><td><button class="wb-panel-more" onclick="switchTab(${p.tab})">查看</button></td></tr>`).join('')}
+    </tbody></table>
+    <div class="wb-demo-note">绩效考核场景示例（可在「绩效管理」查看考核办法）</div>
+  </div>`;
+  // 最近入职员工：真实取合同台账最近入职日期
+  const recent = [...employees].filter(e => e._ed).sort((a, b) => b._ed.localeCompare(a._ed)).slice(0, 5);
+  const recentCard = `<div class="wb-panel">
+    <div class="wb-panel-h"><div class="wb-panel-title">最近入职员工</div><button class="wb-panel-more" onclick="switchTab(9)">查看全部 ›</button></div>
+    ${recent.length ? `<table class="wb-table"><thead><tr><th>姓名</th><th>部门</th><th>入职日期</th><th>状态</th></tr></thead><tbody>
+      ${recent.map((e, i) => `<tr><td style="font-weight:600"><span class="wb-mini-avatar" style="background:${WB_AVATAR[i % WB_AVATAR.length]}">${escapeHtml(String(e.name || '').slice(0, 1))}</span>${escapeHtml(e.name)}</td>
+        <td>${escapeHtml(e.dept || '-')}</td><td>${e._ed}</td><td><span class="wb-status doing">${wbNormDate(e.endDate) >= today() ? '在岗' : '待确认'}</span></td></tr>`).join('')}
+    </tbody></table>` : '<div style="text-align:center;color:var(--wb-muted);padding:26px;font-size:13px">暂无入职日期记录</div>'}
+    <div class="wb-demo-note">取自劳动合同台账入职日期（实时）</div>
+  </div>`;
+  // 顶部模式说明条
+  const modeBar = `<div class="wb-scene-hero" style="padding:10px 16px">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span class="wb-demo-note" style="margin:0;border:none;background:${isDemo ? '#EEF4FF' : '#E8F8F0'};color:${isDemo ? '#2563EB' : '#059669'}">${isDemo ? '场景演示模式：在职人数、部门结构、司龄、合同到期、最近入职为真实数据；其余按 HR 应用场景示例填充' : '真实数据模式：全部模块按当前数据库实时统计'}</span>
+    </div>
+    <div class="wb-seg"><button class="${isDemo ? 'active' : ''}" onclick="wbDashSetMode('demo')">场景演示</button><button class="${!isDemo ? 'active' : ''}" onclick="wbDashSetMode('real')">真实数据</button></div>
+  </div>`;
+  document.getElementById('moduleContent').innerHTML = `<div class="wb-dash">
+    ${modeBar}${kpiHtml}
+    <div class="wb-grid-3">${wbRenderStructCard(employees, positions, demo)}${flowCard}${wbRenderSeniorityCard(employees, demo)}</div>
+    <div class="wb-grid-mid">${todoCard}${remindCard}</div>
+    <div class="wb-grid-bot">${funnelCard}${birthCard}</div>
+    <div class="wb-grid-pair">${top5Card}${recentCard}</div>
+  </div>`;
+  const nc = document.getElementById('wbNoticeCount');
+  if (nc) nc.textContent = String(realPending + (isDemo ? 8 : 0));
+}
+function wbDashSetMode(m) { _dashMode = m; if (_dashCtx) renderDashboard(_dashCtx); }
+function wbDashStructDim(d) { _dashStructDim = d; if (_dashCtx) renderDashboard(_dashCtx); }
+function wbDashFlowRange(n) { _dashFlowMonths = n; if (_dashCtx) renderDashboard(_dashCtx); }
+
+// ==================== 场景菜单页（组织架构 / 员工管理 / 考勤 / 薪酬 / 培训 / 绩效 / 报表 / 设置） ====================
+let _wbEmpPage = 1;
+function wbSceneHead(title, desc, tag, extra) {
+  return `<div class="wb-scene-hero"><div><h2>${title}</h2><p>${desc}</p></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">${extra || ''}<span class="wb-panel-tag">${tag}</span></div></div>`;
+}
+function wbSceneStats(list) {
+  return `<div class="wb-scene-grid" style="margin-bottom:14px">${list.map(s => `<div class="wb-scene-stat"><div class="s-label">${s.label}</div><div class="s-val">${s.val}</div><div class="s-sub">${s.sub}</div></div>`).join('')}</div>`;
+}
+function wbEmployeeRows(q) {
+  const emps = wbUniqueContracts((window._dashData || {}).contracts);
+  const kw = String(q || '').trim().toLowerCase();
+  const list = emps.filter(e => !kw || [e.name, e.dept, e.signUnit, e.notes].some(v => String(v || '').toLowerCase().includes(kw)))
+    .sort((a, b) => (b._ed || '').localeCompare(a._ed || ''));
+  const size = 30, pages = Math.max(1, Math.ceil(list.length / size));
+  _wbEmpPage = Math.min(Math.max(1, _wbEmpPage), pages);
+  const slice = list.slice((_wbEmpPage - 1) * size, _wbEmpPage * size);
+  return {
+    count: list.length, pages, page: _wbEmpPage,
+    html: slice.map((e, i) => `<tr><td>${(i + 1) + (_wbEmpPage - 1) * size}</td>
+      <td style="font-weight:600"><span class="wb-mini-avatar" style="background:${WB_AVATAR[i % WB_AVATAR.length]}">${escapeHtml(String(e.name || '').slice(0, 1))}</span>${escapeHtml(e.name)}</td>
+      <td>${escapeHtml(e.dept || '-')}</td><td>${escapeHtml(e.signUnit || '-')}</td>
+      <td>${e._ed || wbNormDate(e.entryDate) || '-'}</td><td>${wbNormDate(e.endDate) || '-'}</td>
+      <td><span class="wb-status ${wbNormDate(e.endDate) >= today() ? 'done' : 'wait'}">${wbNormDate(e.endDate) >= today() ? '合同有效' : '待续签'}</span></td>
+      <td><button class="wb-panel-more" onclick="switchTab(5)">查看合同</button></td></tr>`).join('')
+  };
+}
+function wbRenderEmployeeTable() {
+  const q = (document.getElementById('filtEmployee') || {}).value || '';
+  const body = document.getElementById('wbEmpTableBody');
+  const info = document.getElementById('wbEmpPageInfo');
+  if (!body) return;
+  const r = wbEmployeeRows(q);
+  body.innerHTML = r.html || '<tr><td colspan="8" style="text-align:center;color:var(--wb-muted);padding:24px">未找到匹配员工</td></tr>';
+  if (info) info.textContent = `共 ${r.count} 人 · 第 ${r.page} / ${r.pages} 页`;
+}
+function wbEmpSetPage(p) { _wbEmpPage = p; wbRenderEmployeeTable(); }
+function renderScenePage(idx, ctx) {
+  const { positions, interviews, todos, hires, contracts } = ctx || {};
+  const employees = wbUniqueContracts(contracts);
+  const demo = wbDemoPack();
+  const box = document.getElementById('moduleContent');
+  if (idx === 8) {
+    const deptMap = {};
+    employees.forEach(e => { const d = e.dept || '未分配'; deptMap[d] = (deptMap[d] || 0) + 1; });
+    const depts = Object.entries(deptMap).sort((a, b) => b[1] - a[1]);
+    const hc = (positions || []).reduce((s, p) => s + (parseInt(p.headcount, 10) || 0), 0);
+    box.innerHTML = `<div class="wb-dash">${wbSceneHead('组织架构', '部门编制、岗位归属与在岗人数一图掌握', '真实数据')}
+      ${wbSceneStats([
+        { label: '部门数量', val: depts.length, sub: '按劳动合同部门字段统计' },
+        { label: '在职员工', val: employees.length, sub: '合同台账按姓名去重' },
+        { label: '在招岗位', val: (positions || []).length, sub: '招聘看板岗位表' },
+        { label: '招聘需求合计', val: hc, sub: '岗位需求人数合计' }
+      ])}
+      <div class="wb-grid-pair">
+        <div class="wb-panel"><div class="wb-panel-h"><div class="wb-panel-title">部门人员分布</div><span class="wb-panel-tag">实时</span></div>
+          <table class="wb-table"><thead><tr><th>部门</th><th>在职人数</th><th>占比</th><th>负责人</th></tr></thead><tbody>
+            ${depts.map((d, i) => `<tr><td style="font-weight:600">${escapeHtml(d[0])}</td><td>${d[1]}</td><td>${Math.round(d[1] / (employees.length || 1) * 100)}%</td><td>${['宋倩倩','罗晴','张玲玲','王燕','张丽雯'][i % 5]} <span class="wb-panel-tag">示例</span></td></tr>`).join('')}
+          </tbody></table></div>
+        <div class="wb-panel"><div class="wb-panel-h"><div class="wb-panel-title">招聘编制与到岗</div><button class="wb-panel-more" onclick="switchTab(4)">招聘进度 ›</button></div>
+          <table class="wb-table"><thead><tr><th>岗位</th><th>部门</th><th>需求</th><th>状态</th></tr></thead><tbody>
+            ${(positions || []).map(p => `<tr><td style="font-weight:600">${escapeHtml(p.position)}</td><td>${escapeHtml(p.dept || '-')}</td><td>${p.headcount || 0}</td><td><span class="wb-status doing">招聘中</span></td></tr>`).join('')}
+          </tbody></table></div>
+      </div></div>`;
+  } else if (idx === 9) {
+    _wbEmpPage = 1;
+    const init = wbEmployeeRows('');
+    box.innerHTML = `<div class="wb-dash">${wbSceneHead('员工管理', '员工花名册、入职档案与合同状态统一查询', '真实数据',
+      `<div class="wb-search" style="max-width:260px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input id="filtEmployee" placeholder="搜索姓名 / 部门 / 签订单位" oninput="wbRenderEmployeeTable()"></div>`)}
+      ${wbSceneStats([
+        { label: '在册员工', val: employees.length, sub: '合同台账按姓名去重' },
+        { label: '覆盖部门', val: new Set(employees.map(e => e.dept || '未分配')).size, sub: '真实部门字段' },
+        { label: '签约主体', val: new Set(employees.map(e => e.signUnit || '').filter(Boolean)).size, sub: '满辰科技 / 亿企查等' },
+        { label: '跟进中新人', val: (hires || []).length, sub: '新人随访模块' }
+      ])}
+      <div class="wb-panel"><div class="wb-panel-h"><div class="wb-panel-title">员工花名册</div><span id="wbEmpPageInfo" style="font-size:12px;color:var(--wb-muted)">共 ${init.count} 人 · 第 1 / ${init.pages} 页</span></div>
+        <table class="wb-table" id="wbEmpTable"><thead><tr><th style="width:32px">#</th><th>姓名</th><th>部门</th><th>签订单位</th><th>入职日期</th><th>合同到期</th><th>状态</th><th>操作</th></tr></thead><tbody id="wbEmpTableBody">${init.html}</tbody></table>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px"><button class="btn btn-outline btn-sm" onclick="wbEmpSetPage(_wbEmpPage-1)">上一页</button><button class="btn btn-outline btn-sm" onclick="wbEmpSetPage(_wbEmpPage+1)">下一页</button></div>
+      </div></div>`;
+  } else if (idx === 10) {
+    box.innerHTML = `<div class="wb-dash">${wbSceneHead('考勤管理', '打卡工时、异常核对与政策合规跟踪', '场景示例')}
+      ${wbSceneStats([
+        { label: '本月出勤率', val: '96.2%', sub: '场景示例' },
+        { label: '迟到 / 早退', val: '8 人次', sub: '场景示例' },
+        { label: '请假审批', val: '12 人次', sub: '场景示例' },
+        { label: '加班工时', val: '46 小时', sub: '场景示例' }
+      ])}
+      <div class="wb-grid-pair">
+        <div class="wb-panel"><div class="wb-panel-h"><div class="wb-panel-title">考勤异常待核对</div><span class="wb-panel-tag">场景示例</span></div>
+          <table class="wb-table"><thead><tr><th>姓名</th><th>部门</th><th>日期</th><th>异常类型</th><th>处理状态</th></tr></thead><tbody>
+            ${[['蔡小蝶','会计部','12-18','缺卡 1 次','待确认'],['王磊','技术部','12-21','迟到 18 分钟','已补卡'],['刘洋','销售部','12-24','外勤未打卡','待确认'],['陈静','运营部','12-26','加班超时','待审批']].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><span class="wb-status ${r[4] === '待确认' ? 'wait' : 'done'}">${r[4]}</span></td></tr>`).join('')}
+          </tbody></table></div>
+        <div class="wb-panel"><div class="wb-panel-h"><div class="wb-panel-title">工时与政策合规</div><span class="wb-panel-tag">场景示例</span></div>
+          <div class="wb-remind-list">
+            ${[['月度工时核对', '核对打卡记录与排班表差异，避免加班费争议', '进行中'],['考勤制度宣贯', '外勤 / 弹性打卡审批口径统一', '待安排'],['社保基数联动', '考勤与薪酬、社保基数数据同源', '已同步']].map(r => `<div class="wb-remind"><div class="wb-remind-ico c3">✓</div><div class="wb-remind-body"><div class="wb-remind-title">${r[0]}</div><div class="wb-remind-sub">${r[1]}</div></div><span class="wb-days ok">${r[2]}</span></div>`).join('')}
+          </div><div class="wb-demo-note">考勤明细未接入打卡系统，当前为 HR 场景示例</div></div>
+      </div></div>`;
+  } else if (idx === 11) {
+    box.innerHTML = `<div class="wb-dash">${wbSceneHead('薪酬管理', '工资表进度、社保夯实率与穿透诊断', '场景示例')}
+      ${wbSceneStats([
+        { label: '本月工资表', val: '待复核', sub: '场景示例' },
+        { label: '社保夯实率', val: '92.5%', sub: '基数与实缴一致性' },
+        { label: '待核对人员', val: '11 人', sub: '穿透诊断异常' },
+        { label: '发薪日', val: '每月 15 日', sub: '场景示例' }
+      ])}
+      <div class="wb-grid-pair">
+        <div class="wb-panel"><div class="wb-panel-h"><div class="wb-panel-title">薪酬发放流程</div><span class="wb-panel-tag">场景示例</span></div>
+          <table class="wb-table"><thead><tr><th>环节</th><th>负责人</th><th>截止</th><th>状态</th></tr></thead><tbody>
+            ${[['考勤与加班汇总','王燕','12-02','已完成'],['绩效系数确认','施骏','12-05','已完成'],['社保公积金明细核对','张丽雯','12-08','进行中'],['工资表复核与审批','张丽雯','12-12','待处理'],['银行代发与条单推送','王燕','12-15','未开始']].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><span class="wb-status ${r[3] === '已完成' ? 'done' : r[3] === '进行中' ? 'doing' : 'wait'}">${r[3]}</span></td></tr>`).join('')}
+          </tbody></table></div>
+        <div class="wb-panel"><div class="wb-panel-h"><div class="wb-panel-title">社保穿透诊断</div><span class="wb-panel-tag">场景示例</span></div>
+          <div class="wb-sen-list">
+            ${[['基数匹配', '92.5%', '#10B981'],['险种齐全', '96.0%', '#3B82F6'],['参保及时', '98.2%', '#8B5CF6'],['异地代缴', '3 人', '#F59E0B']].map(r => `<div class="wb-sen-row"><span class="wb-sen-label">${r[0]}</span><div class="wb-sen-track"><div class="wb-sen-fill" style="width:${r[1].includes('%') ? parseInt(r[1], 10) : 20}%;background:${r[2]}"></div></div><span class="wb-sen-val">${r[1]}</span></div>`).join('')}
+          </div><div class="wb-demo-note">社保明细需对接外部台账，当前展示诊断应用场景</div></div>
+      </div></div>`;
+  } else if (idx === 12) {
+    box.innerHTML = `<div class="wb-dash">${wbSceneHead('培训发展', '新员工带教、月度培训计划与证书到期跟踪', '场景示例')}
+      ${wbSceneStats([{ label: '本月培训场次', val: 4, sub: '场景示例' }, { label: '参训人次', val: 38, sub: '场景示例' }, { label: '带教新人', val: (hires || []).length, sub: '真实随访人数' }, { label: '证书即将到期', val: 3, sub: '场景示例' }])}
+      <div class="wb-panel"><div class="wb-panel-h"><div class="wb-panel-title">培训计划与执行</div><span class="wb-panel-tag">场景示例</span></div>
+        <table class="wb-table"><thead><tr><th>课程 / 主题</th><th>对象</th><th>讲师</th><th>时间</th><th>状态</th></tr></thead><tbody>
+          ${[['新员工入职引导','本月新人','张丽雯','12-10','已完成'],['财税合规与开票规范','会计部','宋倩倩','12-18','已完成'],['销售沟通与回款管理','销售部','罗晴','12-26','进行中'],['劳动合同与用工风险','全体主管','王燕','01-08','待安排']].map(r => `<tr><td style="font-weight:600">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><span class="wb-status ${r[4] === '已完成' ? 'done' : r[4] === '进行中' ? 'doing' : 'new'}">${r[4]}</span></td></tr>`).join('')}
+        </tbody></table><div class="wb-demo-note">培训记录尚未建档，当前为培训发展应用场景示例；新人带教可进入「新人随访」查看真实记录</div></div></div>`;
+  } else if (idx === 13) {
+    const dist = [
+      { name: 'S（卓越）', value: 8 }, { name: 'A（优秀）', value: 26 },
+      { name: 'B（达标）', value: 84 }, { name: 'C（待改进）', value: 22 }, { name: 'D（不达标）', value: 8 }
+    ];
+    box.innerHTML = `<div class="wb-dash">${wbSceneHead('绩效管理', '考核分布、核心成绩与改进追踪', '场景示例')}
+      <div class="wb-grid-pair">
+        <div class="wb-panel"><div class="wb-panel-h"><div class="wb-panel-title">绩效等级分布</div><span class="wb-panel-tag">场景示例</span></div>
+          <div class="wb-donut-wrap">${wbDonutSvg(dist, 148, '参评人数')}<div class="wb-legend">${dist.map((d, i) => `<div class="wb-legend-row"><span class="wb-legend-dot" style="background:${WB_PALETTE[i]}"></span><span class="wb-legend-name">${d.name}</span><span class="wb-legend-val">${d.value}</span></div>`).join('')}</div></div></div>
+        <div class="wb-panel"><div class="wb-panel-h"><div class="wb-panel-title">员工绩效 TOP5</div><span class="wb-panel-tag">场景示例</span></div>
+          <table class="wb-table"><thead><tr><th>#</th><th>姓名</th><th>部门</th><th>评分</th><th>核心成绩</th></tr></thead><tbody>
+            ${demo.top5.map((p, i) => `<tr><td><span class="wb-rank ${i === 0 ? 'r1' : i === 1 ? 'r2' : i === 2 ? 'r3' : ''}">${i + 1}</span></td><td style="font-weight:600">${p.name}</td><td>${p.dept}</td><td><span class="wb-score">${p.score}</span></td><td>${p.core}</td></tr>`).join('')}
+          </tbody></table></div>
+      </div></div>`;
+  } else if (idx === 14) {
+    const emps = employees.length, ivs = (interviews || []).length;
+    box.innerHTML = `<div class="wb-dash">${wbSceneHead('数据报表', '人力、招聘与流动数据汇总，一键导出核对', '真实数据',
+      `<button class="btn btn-primary btn-sm" onclick="exportData()">导出全量数据</button>`)}
+      ${wbSceneStats([
+        { label: '在册员工', val: emps, sub: '合同台账去重' },
+        { label: '面试记录', val: ivs, sub: '面试管理全量' },
+        { label: '招聘进度行', val: (ctx.progress || []).length, sub: '当月前招聘进度' },
+        { label: '跟进中新人', val: (hires || []).length, sub: '新人随访全量' }
+      ])}
+      <div class="wb-grid-pair">
+        <div class="wb-panel"><div class="wb-panel-h"><div class="wb-panel-title">各部门人力分布</div><button class="wb-panel-more" onclick="switchTab(8)">组织架构 ›</button></div>
+          <table class="wb-table"><thead><tr><th>部门</th><th>人数</th><th>占比</th></tr></thead><tbody>
+            ${Object.entries(employees.reduce((m, e) => { const d = e.dept || '未分配'; m[d] = (m[d] || 0) + 1; return m; }, {})).sort((a, b) => b[1] - a[1]).slice(0, 8).map(r => `<tr><td>${escapeHtml(r[0])}</td><td>${r[1]}</td><td>${Math.round(r[1] / (emps || 1) * 100)}%</td></tr>`).join('')}
+          </tbody></table></div>
+        <div class="wb-panel"><div class="wb-panel-h"><div class="wb-panel-title">常用报表入口</div></div>
+          <div class="wb-remind-list">
+            ${[['招聘看板与岗位汇总', '按岗位查看简历 / 初面 / 入职', 0], ['面试明细导出', '导出当月或全量面试记录', 1], ['劳动合同台账', '合同到期、签订单位查询', 5], ['待办事项清单', '查看已完成与待处理事项', 2]].map(r => `<div class="wb-remind" onclick="switchTab(${r[2]})"><div class="wb-remind-ico c1">▤</div><div class="wb-remind-body"><div class="wb-remind-title">${r[0]}</div><div class="wb-remind-sub">${r[1]}</div></div><span class="wb-days ok">进入 ›</span></div>`).join('')}
+          </div></div>
+      </div></div>`;
+  } else if (idx === 15) {
+    box.innerHTML = `<div class="wb-dash">${wbSceneHead('系统设置', '团队成员、数据备份与恢复、口径说明', '管理入口')}
+      <div class="wb-grid-pair">
+        <div class="wb-panel"><div class="wb-panel-h"><div class="wb-panel-title">团队与权限</div></div>
+          <div class="wb-remind-list">
+            <div class="wb-remind" onclick="showTeamManage()"><div class="wb-remind-ico c3">⚙</div><div class="wb-remind-body"><div class="wb-remind-title">团队成员管理</div><div class="wb-remind-sub">新增成员、调整角色（管理员 / 成员 / 合同管理员）</div></div><span class="wb-days ok">管理 ›</span></div>
+            <div class="wb-remind" onclick="exportData()"><div class="wb-remind-ico c1">↓</div><div class="wb-remind-body"><div class="wb-remind-title">导出全量数据</div><div class="wb-remind-sub">导出 JSON 备份文件</div></div><span class="wb-days ok">导出 ›</span></div>
+            <div class="wb-remind" onclick="importData()"><div class="wb-remind-ico c4">↑</div><div class="wb-remind-body"><div class="wb-remind-title">导入数据</div><div class="wb-remind-sub">从 JSON 备份恢复</div></div><span class="wb-days ok">导入 ›</span></div>
+          </div></div>
+        <div class="wb-panel"><div class="wb-panel-h"><div class="wb-panel-title">数据备份与快照</div></div>
+          <div class="wb-remind-list">
+            <div class="wb-remind" onclick="makeDataSnapshot()"><div class="wb-remind-ico c5">⛁</div><div class="wb-remind-body"><div class="wb-remind-title">立即生成快照</div><div class="wb-remind-sub">启动自动快照保留最近 8 份</div></div><span class="wb-days ok">生成 ›</span></div>
+            <div class="wb-remind" onclick="document.getElementById('wbBackupImport').click()"><div class="wb-remind-ico c2">↺</div><div class="wb-remind-body"><div class="wb-remind-title">从备份文件恢复</div><div class="wb-remind-sub">发现数据异常时按全库备份回退</div></div><span class="wb-days ok">恢复 ›</span></div>
+          </div>
+          <input type="file" id="wbBackupImport" accept=".json" style="display:none" onchange="restoreAllData(this)">
+          <div class="wb-demo-note">口径：本月入职与招聘进度同步；面试日期统一 YYYY-MM-DD；所有写操作落盘成功后才响应。</div></div>
+      </div></div>`;
+  }
+}
+
 // ==================== Render ====================
 async function render() {
   try {
@@ -4051,6 +4900,10 @@ async function render() {
     } catch(e) { window._boardMonthly = {}; }
     let contracts = [];
     try { contracts = await apiGet('/api/contracts'); } catch(e) {}
+    let trend = null;
+    if (currentTab === 7) { try { trend = await apiGet('/api/kpi-trend?month=' + progressMonthStr()); } catch(e) {} }
+    window._dashData = { positions, interviews, todos, hires, contracts, progress, trend };
+    _dashCtx = window._dashData;
     
     const todayItems = getTodayItems(todos, interviews, hires, positions, contracts);
     renderCalendar(todos, interviews, todayItems);
@@ -4064,6 +4917,8 @@ async function render() {
       case 4: renderProgress(progress); break;
       case 5: renderContracts(contracts); break;
       case 6: await renderRecruitAI(); break;
+      case 7: await renderDashboard(_dashCtx); break;
+      default: renderScenePage(currentTab, _dashCtx); break;
     }
   } catch(e) {
     console.error('Render error:', e);
