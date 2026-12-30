@@ -389,7 +389,7 @@ label{display:block;font-size:13px;font-weight:500;color:var(--text2);margin-bot
 .todo-item.done .todo-title{text-decoration:line-through}
 .todo-check{width:22px;height:22px;border:2px solid var(--border);border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;min-width:22px;transition:all .15s}
 .todo-check:hover{border-color:var(--primary)}
-.todo-check.checked{background:var(--success);border-color:var(--success)}
+.todo-check.checked{background:#E8F8F0;border-color:#12B76A}
 .todo-info{flex:1;min-width:0}
 .todo-title{font-size:14px;font-weight:500}
 .todo-meta{font-size:12px;color:var(--text2);margin-top:2px}
@@ -2832,7 +2832,7 @@ async function renderTodos(todos) {
     doneTodos.sort((a,b)=>(b.completedAt||'').localeCompare(a.completedAt||''));
     doneTodos.slice(0,10).forEach(t=>{
       html += `<div class="todo-item done">
-        <div class="todo-check checked"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="todo-check checked"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1E293B" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
         <div class="todo-info"><div class="todo-title">${escapeHtml(t.title)}</div><div class="todo-meta">完成于 ${t.completedAt||'-'}</div></div>
         <button class="btn btn-outline btn-xs" onclick="toggleTodo('${t.id}')">撤销</button>
         <button class="btn btn-danger btn-xs" onclick="deleteTodo('${t.id}')">删除</button>
