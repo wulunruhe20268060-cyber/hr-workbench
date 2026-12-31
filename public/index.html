@@ -208,7 +208,7 @@ body{
 .container{width:100%;padding:16px}
 /* Layout：通栏满屏，不设最大宽度，随大屏自适应铺满 */
 html,body{width:100%;min-width:100%;margin:0;padding:0}
-.layout-wrapper{display:flex;gap:16px;padding:16px;width:100%;max-width:none;margin:0;align-items:flex-start}
+.layout-wrapper{display:flex;gap:14px;padding:10px 16px 12px;width:100%;max-width:none;margin:0;align-items:flex-start}
 .sidebar{width:220px;flex-shrink:0;position:sticky;top:76px;align-self:flex-start}
 .sidebar-menu{background:linear-gradient(180deg,#fff 0%,#FAFBFF 100%);border-radius:10px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 12px 32px -18px rgba(16,24,40,.18);overflow:hidden;border:1px solid #E4E7EC;padding:6px 0}
 .sidebar-item{display:flex;align-items:center;gap:10px;padding:12px 16px;border:none;background:transparent;width:100%;cursor:pointer;font-size:14px;font-weight:500;color:#344054;font-family:inherit;text-align:left;transition:all .15s;border-left:3px solid transparent}
@@ -619,191 +619,229 @@ body.wb-mode{background:url('bg-v4.png?v=4') center/cover no-repeat fixed;backgr
 .wb-status-line{display:flex;align-items:center;gap:6px;margin-top:10px;padding-top:9px;border-top:1px solid #EFF1F5;font-size:10px;color:#667085}
 .wb-status-dot{width:7px;height:7px;border-radius:50%;background:#12B76A;flex-shrink:0}
 /* 面包屑 + 页面操作区（线框规范③） */
-.wb-crumb{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:32px;margin-bottom:16px;font-size:12px;color:#98A2B3}
+.wb-crumb{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:26px;margin-bottom:10px;font-size:12px;color:#98A2B3}
 .wb-crumb b{color:#101828;font-weight:700}
 .wb-crumb .wb-crumb-sep{margin:0 8px;color:#98A2B3}
 .wb-crumb-right{display:flex;align-items:center;gap:8px}
 .wb-crumb-btn{border:1px solid #E4E7EC;background:#fff;border-radius:6px;padding:4px 10px;font-size:12px;color:#344054;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:5px}
 .wb-crumb-btn:hover{background:#F2F6FF}
 .wb-crumb-btn svg{color:#1E293B}
-/* 欢迎横幅 Banner（线框规范②） */
-.wb-banner{position:relative;overflow:hidden;min-height:104px;border-radius:10px;border:1px solid #DBE7FB;background:linear-gradient(110deg,#EDF4FF 0%,#F4F8FF 55%,#E9F0FF 100%);padding:20px 24px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.wb-banner h2{font-size:20px;font-weight:700;color:#101828;letter-spacing:-.2px}
-.wb-banner p{font-size:12px;color:#475467;margin-top:6px}
-.wb-banner-art{position:absolute;right:0;top:0;bottom:0;width:42%;opacity:.22;pointer-events:none}
-.wb-banner-tag{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#1D4ED8;background:#fff;border:1px solid #DCE8FB;border-radius:16px;padding:5px 11px;white-space:nowrap}
+/* 欢迎横幅 Banner（紧凑单行，和模式切换合并） */
+.wb-banner{position:relative;overflow:hidden;border-radius:12px;border:1px solid #DBE7FB;background:linear-gradient(110deg,#EDF4FF 0%,#F4F8FF 55%,#E9F0FF 100%);padding:11px 18px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.wb-banner h2{font-size:17px;font-weight:700;color:#101828;letter-spacing:-.2px;line-height:1.35}
+.wb-banner p{font-size:12px;color:#475467;margin-top:2px}
+.wb-banner-art{position:absolute;right:0;top:0;bottom:0;width:38%;opacity:.16;pointer-events:none}
+.wb-banner-right{position:relative;z-index:1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wb-banner-tag{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#1D4ED8;background:#fff;border:1px solid #DCE8FB;border-radius:16px;padding:4px 10px;white-space:nowrap}
 .wb-banner-tag svg{color:#1E293B}
+.wb-banner-note{font-size:11px;color:#475467;background:rgba(255,255,255,.7);border-radius:12px;padding:4px 9px;white-space:nowrap}
 /* 招聘管理大模块子导航 */
 .wb-subnav{display:flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--wb-line);border-radius:12px;padding:5px;margin-bottom:14px;box-shadow:var(--wb-shadow);flex-wrap:wrap}
 .wb-subnav-label{font-size:12px;font-weight:700;color:var(--wb-sub);padding:0 12px 0 10px;border-right:1px solid var(--wb-line);margin-right:4px}
 .wb-subnav button{border:none;background:transparent;padding:7px 15px;border-radius:8px;font-size:13px;font-weight:500;color:var(--wb-sub);cursor:pointer;font-family:inherit}
 .wb-subnav button:hover{background:#F1F6FF;color:var(--wb-blue2)}
 .wb-subnav button.active{background:linear-gradient(90deg,#E8F1FF,#F0EDFF);color:var(--wb-blue2);font-weight:700}
-/* 首页容器：满屏通栏，卡片按规范 16px 栅格 */
-.wb-dash{padding:0 0 24px;width:100%;max-width:none;margin:0}
+/* 首页容器：满屏通栏、紧凑一屏密度；深色图标徽章 + 彩色字段 */
+.wb-dash{padding:0 0 4px;width:100%;max-width:none;margin:0}
 .wb-shadow{box-shadow:0 1px 2px rgba(16,24,40,.04),0 12px 32px -18px rgba(16,24,40,.18)}
-.wb-kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
-.wb-kpi{background:#fff;border:1px solid #E4E7EC;border-radius:10px;padding:20px;display:flex;align-items:center;gap:14px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 12px 32px -18px rgba(16,24,40,.18);min-height:112px;transition:box-shadow .16s}
-.wb-kpi:hover{box-shadow:0 6px 18px rgba(16,24,40,.1)}
-.wb-kpi-ico{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#1E293B;border:1px solid #E4E7EC}
-.wb-kpi-ico svg{color:#1E293B;stroke:#1E293B}
-.wb-kpi-ico.b{background:#EEF4FF}
-.wb-kpi-ico.p{background:#F2F0FF}
-.wb-kpi-ico.o{background:#FFF7ED}
-.wb-kpi-ico.g{background:#ECFDF3}
-.wb-kpi-label{font-size:12px;color:#475467;font-weight:500}
-.wb-kpi-val{font-size:28px;font-weight:700;color:#101828;line-height:1.25;margin:2px 0;font-variant-numeric:tabular-nums}
-.wb-kpi-val small{font-size:12px;font-weight:500;color:#475467;margin-left:3px}
-.wb-kpi-trend{font-size:12px;color:#667085;display:flex;align-items:center;gap:4px}
+/* 深色图标徽章通用：深色渐变底 + 白色线性图标 */
+.wb-kpi-ico svg,.wb-pt-ico svg,.wb-qi-ico svg,.wb-hero-ico svg,.wb-fv-ico svg,.wb-remind-ico svg,.s-ico svg,.wb-user-avatar svg{stroke:#fff!important;color:#fff!important}
+.wb-kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+.wb-kpi{background:#fff;border:1px solid #E4E7EC;border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:13px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 24px -16px rgba(16,24,40,.2);min-height:80px;transition:box-shadow .16s,transform .16s;position:relative;overflow:hidden}
+.wb-kpi::after{content:"";position:absolute;right:-18px;top:-18px;width:72px;height:72px;border-radius:50%;background:var(--kpi-soft,#EFF6FF);opacity:.75;pointer-events:none}
+.wb-kpi>*{position:relative;z-index:1}
+.wb-kpi:hover{box-shadow:0 8px 20px rgba(16,24,40,.12);transform:translateY(-1px)}
+.wb-kpi-ico{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;border:none;box-shadow:0 6px 14px rgba(16,24,40,.18)}
+.wb-kpi-ico.b{background:linear-gradient(135deg,#1D4ED8,#3B82F6);--kpi-soft:#DBEAFE}
+.wb-kpi-ico.p{background:linear-gradient(135deg,#6D28D9,#8B5CF6)}
+.wb-kpi-ico.o{background:linear-gradient(135deg,#C2410C,#F97316)}
+.wb-kpi-ico.g{background:linear-gradient(135deg,#047857,#10B981)}
+.wb-kpi-label{font-size:12px;color:#475467;font-weight:600;display:flex;align-items:center;gap:5px}
+.wb-kpi-val{font-size:25px;font-weight:800;color:#101828;line-height:1.2;margin:1px 0;font-variant-numeric:tabular-nums}
+.wb-kpi-val small{font-size:11px;font-weight:500;color:#667085;margin-left:3px}
+.wb-kpi-trend{font-size:11px;color:#667085;display:flex;align-items:center;gap:3px}
 .wb-kpi-trend .up{color:#F04438;font-weight:700}
 .wb-kpi-trend .down{color:#12B76A;font-weight:700}
-.wb-panel{background:#fff;border:1px solid #E4E7EC;border-radius:10px;padding:20px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 12px 32px -18px rgba(16,24,40,.18);margin-bottom:16px;height:100%}
-.wb-panel-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-.wb-panel-title{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#101828}
-.wb-panel-title::before{content:"";width:3px;height:14px;border-radius:2px;background:#2563EB}
-.wb-panel-title svg{color:#1E293B}
-.wb-panel-more{font-size:12px;color:#475467;cursor:pointer;display:flex;align-items:center;gap:4px;background:none;border:none;font-family:inherit;padding:2px 4px}
+.wb-panel{background:#fff;border:1px solid #E4E7EC;border-radius:12px;padding:12px 14px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 24px -16px rgba(16,24,40,.2);margin-bottom:0;height:100%;box-sizing:border-box;display:flex;flex-direction:column}
+.wb-dash>.wb-panel{margin-bottom:12px}
+.wb-panel-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.wb-panel-title{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#101828;line-height:1.3}
+.wb-pt-ico{width:22px;height:22px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;box-shadow:0 3px 8px rgba(16,24,40,.16)}
+.wb-panel-more{font-size:11px;color:#475467;cursor:pointer;display:flex;align-items:center;gap:4px;background:none;border:none;font-family:inherit;padding:2px 4px}
 .wb-panel-more:hover{color:#1D4ED8}
-.wb-panel-tag{font-size:10px;color:#667085;background:#F2F4F7;border-radius:4px;padding:2px 8px;font-weight:500}
-.wb-seg{display:inline-flex;gap:2px;background:#F2F4F7;padding:3px;border-radius:6px}
-.wb-seg button{border:none;background:transparent;padding:4px 10px;border-radius:4px;font-size:12px;color:#475467;cursor:pointer;font-family:inherit;white-space:nowrap}
+.wb-panel-tag{font-size:10px;color:#475467;background:#F2F4F7;border-radius:4px;padding:1px 7px;font-weight:500}
+.wb-seg{display:inline-flex;gap:2px;background:#F2F4F7;padding:2px;border-radius:6px}
+.wb-seg button{border:none;background:transparent;padding:3px 8px;border-radius:4px;font-size:11px;color:#475467;cursor:pointer;font-family:inherit;white-space:nowrap}
 .wb-seg button.active{background:#fff;color:#1D4ED8;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,.08)}
-/* 线框图三栏图表区 / 三栏底部区：等高对齐 */
-.wb-chart-row{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:16px;margin-bottom:16px;align-items:stretch}
-.wb-bottom-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px;align-items:stretch}
-.wb-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px;align-items:stretch}
-.wb-grid-mid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin-bottom:16px;align-items:stretch}
-.wb-grid-bot{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin-bottom:16px;align-items:stretch}
-.wb-grid-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;align-items:stretch}
+/* 紧凑三行网格：一屏可见全部模块 */
+.wb-row{display:grid;gap:12px;margin-bottom:12px;align-items:stretch}
+.wb-row:last-child{margin-bottom:0}
+.wb-row-a{grid-template-columns:1.35fr .95fr 1.2fr .9fr}
+.wb-row-b{grid-template-columns:1.15fr 1fr 1.15fr 1.15fr}
+.wb-row-c{grid-template-columns:1.45fr 1.1fr 1.05fr .95fr}
+.wb-chart-row{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:12px;margin-bottom:12px;align-items:stretch}
+.wb-bottom-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px;align-items:stretch}
+.wb-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px;align-items:stretch}
+.wb-grid-mid{display:grid;grid-template-columns:1.65fr 1fr;gap:12px;margin-bottom:12px;align-items:stretch}
+.wb-grid-bot{display:grid;grid-template-columns:1.65fr 1fr;gap:12px;margin-bottom:12px;align-items:stretch}
+.wb-grid-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;align-items:stretch}
 /* 业务趋势折线图 */
-.wb-line-svg{width:100%;height:250px;display:block}
+.wb-line-svg{width:100%;height:148px;display:block;flex:1;min-height:0}
 /* 系统公告列表 */
-.wb-notice-list{display:flex;flex-direction:column;min-height:250px}
-.wb-notice-row{display:flex;align-items:center;gap:8px;min-height:38px;padding:7px 4px;border-bottom:1px solid #EFF1F5;cursor:pointer;font-size:12px;color:#344054}
+.wb-notice-list{display:flex;flex-direction:column;min-height:0;flex:1}
+.wb-notice-row{display:flex;align-items:center;gap:7px;min-height:29px;padding:5px 3px;border-bottom:1px solid #EFF1F5;cursor:pointer;font-size:12px;color:#344054}
 .wb-notice-row:last-child{border-bottom:none}
 .wb-notice-row:hover{background:#F7F9FC}
 .wb-notice-dot{width:6px;height:6px;border-radius:50%;background:#2563EB;flex-shrink:0}
 .wb-notice-dot.read{background:#D0D5DD}
 .wb-notice-txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.wb-notice-date{color:#98A2B3;font-size:11px;white-space:nowrap;font-variant-numeric:tabular-nums}
-/* 快捷入口宫格 4×2 */
-.wb-quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.wb-quick-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px 4px;border:1px solid #E4E7EC;border-radius:8px;background:#FBFBFD;cursor:pointer;font-size:12px;color:#344054;transition:background .15s,border-color .15s}
-.wb-quick-item:hover{background:#F2F6FF;border-color:#B2CCFA}
-.wb-quick-item svg{color:#1E293B}
+.wb-notice-date{color:#98A2B3;font-size:10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* 快捷入口宫格 4×2：每项深色图标徽章 */
+.wb-quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;flex:1;align-content:center}
+.wb-quick-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:7px 2px;border:1px solid #EEF2F7;border-radius:10px;background:#F9FBFE;cursor:pointer;font-size:11px;color:#344054;transition:background .15s,border-color .15s,transform .15s}
+.wb-quick-item:hover{background:#EEF4FF;border-color:#B2CCFA;transform:translateY(-1px)}
+.wb-qi-ico{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 4px 10px rgba(16,24,40,.16)}
 /* 本月数据概览 + sparkline */
-.wb-mini-list{display:flex;flex-direction:column;gap:4px}
-.wb-mini-row{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid #EFF1F5}
+.wb-mini-list{display:flex;flex-direction:column;gap:2px;flex:1;justify-content:center}
+.wb-mini-row{display:flex;align-items:center;gap:10px;padding:7px 2px;border-bottom:1px solid #EFF1F5}
 .wb-mini-row:last-child{border-bottom:none}
 .wb-mini-info{flex:1;min-width:0}
-.wb-mini-val{font-size:20px;font-weight:700;color:#101828;line-height:1.25;font-variant-numeric:tabular-nums}
-.wb-mini-name{font-size:12px;color:#475467;margin-top:2px}
-.wb-spark{width:88px;height:32px;flex-shrink:0}
-.wb-table-wrap{width:100%;overflow-x:auto}
+.wb-mini-val{font-size:19px;font-weight:800;color:#101828;line-height:1.2;font-variant-numeric:tabular-nums}
+.wb-mini-name{font-size:11px;color:#475467;margin-top:1px}
+.wb-spark{width:80px;height:28px;flex-shrink:0}
+/* 本月数据概览：横向迷你条 */
+.wb-mini-strip{flex-direction:row!important;align-items:center;gap:16px;padding:9px 14px!important}
+.wb-mini-strip .wb-panel-h{margin-bottom:0!important;flex-direction:column;align-items:flex-start;gap:4px;min-width:112px}
+.wb-mini-inline{display:flex;flex:1;gap:0;min-width:0}
+.wb-mini-cell{flex:1;display:flex;align-items:center;gap:9px;padding:0 14px;border-left:1px solid #EFF1F5;min-width:0}
+.wb-mini-cell:first-child{border-left:none;padding-left:0}
+.wb-mini-cell .wb-mini-info{flex:1}
+.wb-table-wrap{width:100%;overflow-x:auto;flex:1}
 /* 环形图 + 图例 */
-.wb-donut-wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.wb-donut-box{position:relative;width:150px;height:150px;flex-shrink:0}
+.wb-donut-wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;flex:1}
+.wb-donut-box{position:relative;width:104px;height:104px;flex-shrink:0}
+.wb-donut-box svg{width:104px;height:104px;display:block}
 .wb-donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
-.wb-donut-center b{font-size:22px;font-weight:800;color:var(--wb-ink);line-height:1.2}
-.wb-donut-center span{font-size:11px;color:var(--wb-muted)}
-.wb-legend{flex:1;min-width:130px;display:flex;flex-direction:column;gap:7px}
-.wb-legend-row{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--wb-sub)}
+.wb-donut-center b{font-size:17px;font-weight:800;color:#101828;line-height:1.15}
+.wb-donut-center span{font-size:10px;color:#667085}
+.wb-legend{flex:1;min-width:96px;display:flex;flex-direction:column;gap:4px}
+.wb-legend-row{display:flex;align-items:center;gap:6px;font-size:11px;color:#475467}
 .wb-legend-dot{width:8px;height:8px;border-radius:3px;flex-shrink:0}
-.wb-legend-name{flex:1;color:var(--wb-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wb-legend-val{font-weight:700;color:var(--wb-ink);font-variant-numeric:tabular-nums}
-.wb-legend-pct{color:var(--wb-muted);font-size:11px;min-width:36px;text-align:right}
+.wb-legend-name{flex:1;color:#101828;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-legend-val{font-weight:700;color:#101828;font-variant-numeric:tabular-nums}
+.wb-legend-pct{color:#667085;font-size:10px;min-width:32px;text-align:right}
 /* 柱状图 / 司龄条 */
-.wb-chart-svg{width:100%;height:174px;display:block}
-.wb-chart-legend{display:flex;justify-content:center;gap:18px;font-size:11px;color:var(--wb-sub);margin-top:4px}
-.wb-chart-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
-.wb-sen-list{display:flex;flex-direction:column;gap:13px;padding-top:4px}
-.wb-sen-row{display:flex;align-items:center;gap:9px;font-size:12px}
-.wb-sen-label{width:62px;color:var(--wb-sub);flex-shrink:0;text-align:right}
-.wb-sen-track{flex:1;height:11px;background:#F1F5F9;border-radius:6px;overflow:hidden}
+.wb-chart-svg{width:100%;height:128px;display:block;flex:1;min-height:0}
+.wb-chart-legend{display:flex;justify-content:center;gap:14px;font-size:10px;color:#475467;margin-top:2px}
+.wb-chart-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+.wb-sen-list{display:flex;flex-direction:column;gap:9px;padding-top:2px;flex:1;justify-content:center}
+.wb-sen-row{display:flex;align-items:center;gap:8px;font-size:11px}
+.wb-sen-label{width:54px;color:#475467;flex-shrink:0;text-align:right}
+.wb-sen-track{flex:1;height:9px;background:#F1F5F9;border-radius:6px;overflow:hidden}
 .wb-sen-fill{height:100%;border-radius:6px;transition:width .4s}
-.wb-sen-val{width:56px;text-align:right;font-weight:700;color:var(--wb-ink);font-variant-numeric:tabular-nums}
-.wb-sen-pct{width:38px;text-align:right;color:var(--wb-muted);font-size:11px}
+.wb-sen-val{width:34px;text-align:right;font-weight:700;color:#101828;font-variant-numeric:tabular-nums}
+.wb-sen-pct{width:34px;text-align:right;color:#667085;font-size:10px}
 /* 待办表格 */
-.wb-table{width:100%;border-collapse:collapse;font-size:12px}
-.wb-table th{background:#F7F9FD;color:#64748B;font-weight:600;text-align:left;padding:8px 7px;border:none;font-size:12px;white-space:nowrap}
-.wb-table td{padding:8px 7px;border-bottom:1px solid #F1F5F9;color:var(--wb-ink);vertical-align:middle}
+.wb-table{width:100%;border-collapse:collapse;font-size:11px}
+.wb-table th{background:#F7F9FD;color:#475467;font-weight:600;text-align:left;padding:5px 6px;border:none;font-size:11px;white-space:nowrap}
+.wb-table td{padding:5px 6px;border-bottom:1px solid #F1F5F9;color:#101828;vertical-align:middle}
 .wb-table tbody tr:hover{background:#F8FBFF}
-.wb-table .wb-check{width:14px;height:14px;accent-color:var(--wb-blue);cursor:pointer;margin:0}
-.wb-prio{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700}
-.wb-prio.high{background:#FFECE8;color:#EF4444}
-.wb-prio.mid{background:#FFF4E5;color:#F59E0B}
-.wb-prio.low{background:#E8F8F0;color:#10B981}
-.wb-status{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;white-space:nowrap}
-.wb-status.doing{background:#E8F3FF;color:#2563EB}
-.wb-status.wait{background:#FFF4E5;color:#D97706}
-.wb-status.publish{background:#F3E8FF;color:#7C3AED}
-.wb-status.new{background:#F1F5F9;color:#64748B}
-.wb-status.done{background:#E8F8F0;color:#059669}
-.wb-op{background:none;border:none;color:#475467;cursor:pointer;font-size:15px;line-height:1;padding:2px 6px}
+.wb-table .wb-check{width:13px;height:13px;accent-color:#2563EB;cursor:pointer;margin:0}
+.wb-prio{display:inline-block;padding:1px 7px;border-radius:6px;font-size:10px;font-weight:700}
+.wb-prio.high{background:#FEE4E2;color:#D92D20}
+.wb-prio.mid{background:#FEF0C7;color:#B54708}
+.wb-prio.low{background:#D1FADF;color:#067647}
+.wb-status{display:inline-block;padding:1px 7px;border-radius:10px;font-size:10px;font-weight:600;white-space:nowrap}
+.wb-status.doing{background:#DBEAFE;color:#1D4ED8}
+.wb-status.wait{background:#FEF0C7;color:#B54708}
+.wb-status.publish{background:#EDE9FE;color:#5B21B6}
+.wb-status.new{background:#F1F5F9;color:#475467}
+.wb-status.done{background:#D1FADF;color:#067647}
+.wb-op{background:none;border:none;color:#475467;cursor:pointer;font-size:13px;line-height:1;padding:2px 5px}
 .wb-op:hover{color:#1D4ED8}
-/* 到期提醒：浅色底 + 深色图标 */
-.wb-remind-list{display:flex;flex-direction:column;gap:8px}
-.wb-remind{display:flex;align-items:center;gap:10px;padding:9px 10px;background:#F8FAFD;border-radius:8px;border:1px solid #E4E7EC;cursor:pointer;transition:background .15s}
-.wb-remind:hover{background:#EEF4FF}
-.wb-remind-ico{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#EEF4FF;color:#1E293B}
-.wb-remind-ico svg{color:#1E293B;stroke:#1E293B}
-.wb-remind-ico.c1{background:#EEF4FF}
-.wb-remind-ico.c2{background:#F2F4F7}
-.wb-remind-ico.c3{background:#ECFDF3}
-.wb-remind-ico.c4{background:#F2F0FF}
-.wb-remind-ico.c5{background:#FFF7ED}
+/* 到期提醒：深色圆形图标徽章 + 彩色字段 */
+.wb-remind-list{display:flex;flex-direction:column;gap:6px;flex:1}
+.wb-remind{display:flex;align-items:center;gap:9px;padding:6px 8px;background:#F9FBFE;border-radius:9px;border:1px solid #EEF2F7;cursor:pointer;transition:background .15s,border-color .15s}
+.wb-remind:hover{background:#EEF4FF;border-color:#CFE0FF}
+.wb-remind-ico{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;background:linear-gradient(135deg,#1D4ED8,#3B82F6);box-shadow:0 4px 10px rgba(16,24,40,.14)}
+.wb-remind-ico.c1{background:linear-gradient(135deg,#1D4ED8,#3B82F6)}
+.wb-remind-ico.c2{background:linear-gradient(135deg,#BE123C,#F43F5E)}
+.wb-remind-ico.c3{background:linear-gradient(135deg,#047857,#10B981)}
+.wb-remind-ico.c4{background:linear-gradient(135deg,#6D28D9,#8B5CF6)}
+.wb-remind-ico.c5{background:linear-gradient(135deg,#C2410C,#F97316)}
 .wb-remind-body{flex:1;min-width:0}
 .wb-remind-title{font-size:12px;font-weight:600;color:#101828}
-.wb-remind-sub{font-size:11px;color:#667085;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wb-days{font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;background:#FEF3F2;color:#F04438;white-space:nowrap}
-.wb-days.ok{background:#ECFDF3;color:#12B76A}
-/* 招聘漏斗：浅色图标底 + 深色图标 */
-.wb-funnel{display:flex;align-items:stretch;gap:4px;margin-bottom:12px}
-.wb-funnel-step{flex:1;background:#F8FAFD;border:1px solid #E4E7EC;border-radius:8px;padding:11px 10px;position:relative;min-width:0;cursor:pointer}
-.wb-funnel-step:hover{background:#EEF4FF;border-color:#B2CCFA}
-.wb-funnel-step .wb-fs-ico{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;margin-bottom:7px;color:#1E293B;background:#EEF4FF;border:1px solid #DCE8FB}
-.wb-funnel-step .wb-fs-ico svg{color:#1E293B;stroke:#1E293B}
-.wb-funnel-step .wb-fs-name{font-size:12px;color:#475467}
-.wb-funnel-step .wb-fs-num{font-size:22px;font-weight:700;color:#101828;line-height:1.25;font-variant-numeric:tabular-nums}
-.wb-funnel-step .wb-fs-trend{font-size:11px;color:#667085;margin-top:2px}
-.wb-funnel-step .wb-fs-trend .up{color:#F04438;font-weight:700}
-.wb-funnel-step .wb-fs-trend .down{color:#12B76A;font-weight:700}
-.wb-funnel-arrow{display:flex;align-items:center;color:#475467;font-size:15px;flex-shrink:0}
-/* 生日 / 头像：深色文字 + 浅色底 */
-.wb-birth-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 6px}
-.wb-birth-item{text-align:center;cursor:pointer;padding:4px 2px;border-radius:8px}
-.wb-birth-item:hover{background:#F5F9FF}
-.wb-avatar{width:40px;height:40px;border-radius:50%;margin:0 auto 5px;display:flex;align-items:center;justify-content:center;color:#1E293B;font-size:14px;font-weight:700;border:1px solid #DCE8FB;background:#EEF4FF}
-.wb-birth-name{font-size:12px;font-weight:600;color:#101828}
-.wb-birth-date{font-size:11px;color:#667085;margin-top:1px}
-.wb-rank{display:inline-flex;width:18px;height:18px;border-radius:5px;align-items:center;justify-content:center;font-size:11px;font-weight:800;background:#E8F3FF;color:#2563EB}
-.wb-rank.r1{background:#FEF3C7;color:#D97706}
-.wb-rank.r2{background:#E2E8F0;color:#475569}
-.wb-rank.r3{background:#FFEDD5;color:#C2410C}
-.wb-score{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:800;background:#E8F8F0;color:#059669}
-.wb-mini-avatar{width:24px;height:24px;border-radius:50%;color:#1E293B;font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-right:5px;vertical-align:middle;background:#EEF4FF;border:1px solid #DCE8FB}
-.wb-demo-note{font-size:11px;color:#667085;background:#F8FAFD;border:1px dashed #DCE5F2;border-radius:8px;padding:7px 10px;margin-top:8px}
+.wb-remind-sub{font-size:10px;color:#667085;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-days{font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;background:#FEE4E2;color:#D92D20;white-space:nowrap}
+.wb-days.ok{background:#D1FADF;color:#067647}
+/* 招聘漏斗：纵向进度条 + 深色图标徽章 */
+.wb-funnel{display:flex;flex-direction:column;gap:7px;flex:1;justify-content:center}
+.wb-fv-row{display:flex;align-items:center;gap:8px;cursor:pointer;padding:3px 4px;border-radius:7px}
+.wb-fv-row:hover{background:#F4F8FF}
+.wb-fv-ico{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;box-shadow:0 3px 8px rgba(16,24,40,.14)}
+.wb-fv-main{flex:1;min-width:0}
+.wb-fv-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:3px}
+.wb-fv-name{font-size:11px;color:#344054;font-weight:600}
+.wb-fv-num{font-size:13px;font-weight:800;color:#101828;font-variant-numeric:tabular-nums}
+.wb-fv-track{height:6px;border-radius:4px;background:#EEF2F7;overflow:hidden}
+.wb-fv-fill{height:100%;border-radius:4px}
+.wb-fv-pct{font-size:10px;color:#667085;width:44px;text-align:right;white-space:nowrap}
+.wb-fv-pct .up{color:#D92D20;font-weight:700}
+.wb-fv-pct .down{color:#067647;font-weight:700}
+/* 生日 / 头像：深色圆底 + 白字 */
+.wb-birth-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.wb-birth-item{text-align:center;cursor:pointer;padding:3px 2px;border-radius:8px}
+.wb-birth-item:hover{background:#F2F7FF}
+.wb-avatar{width:34px;height:34px;border-radius:50%;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;border:none;box-shadow:0 4px 10px rgba(16,24,40,.16)}
+.wb-birth-name{font-size:11px;font-weight:600;color:#101828}
+.wb-birth-date{font-size:10px;color:#667085;margin-top:1px}
+.wb-rank{display:inline-flex;width:18px;height:18px;border-radius:5px;align-items:center;justify-content:center;font-size:10px;font-weight:800;background:#DBEAFE;color:#1D4ED8}
+.wb-rank.r1{background:#FEF0C7;color:#B54708}
+.wb-rank.r2{background:#E2E8F0;color:#344054}
+.wb-rank.r3{background:#FFE4D5;color:#B93815}
+.wb-score{display:inline-block;padding:1px 7px;border-radius:6px;font-size:11px;font-weight:800;background:#D1FADF;color:#067647}
+.wb-mini-avatar{width:24px;height:24px;border-radius:50%;color:#fff;font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;margin-right:5px;vertical-align:middle;border:none;box-shadow:0 2px 6px rgba(16,24,40,.14);flex-shrink:0}
+.wb-demo-note{font-size:10px;color:#667085;background:#F8FAFD;border:1px dashed #DCE5F2;border-radius:6px;padding:4px 8px;margin-top:6px;line-height:1.4}
 /* 场景菜单页 */
-.wb-scene-hero{background:linear-gradient(120deg,#EEF4FF,#F5F0FF);border:1px solid #E4E7EC;border-radius:10px;padding:18px 20px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.wb-scene-hero h2{font-size:18px;font-weight:700;color:#101828}
-.wb-scene-hero p{font-size:12px;color:#475467;margin-top:4px}
-.wb-scene-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.wb-scene-stat{background:#F8FAFD;border-radius:10px;padding:16px;border:1px solid #E4E7EC}
-.wb-scene-stat .s-label{font-size:12px;color:#475467}
-.wb-scene-stat .s-val{font-size:22px;font-weight:700;color:#101828;margin:4px 0}
-.wb-scene-stat .s-sub{font-size:11px;color:#667085}
-.wb-alert{background:#FFF7ED;border:1px solid #FED7AA;color:#9A3412;border-radius:10px;padding:10px 14px;font-size:12px;margin-bottom:14px}
-/* 全局深色图标兜底：仅 UI 线性图标，排除图表与彩色状态点 */
-.wb-header svg,.sidebar svg,.wb-crumb svg,.wb-banner svg,.wb-panel-title svg,
-.wb-kpi-ico svg,.wb-remind-ico svg,.wb-fs-ico svg,.wb-quick-item svg,.wb-op svg{color:#1E293B}
+.wb-scene-hero{background:linear-gradient(110deg,#EAF2FF,#F3EEFF);border:1px solid #DCE7FB;border-radius:12px;padding:12px 16px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.wb-scene-hero .wb-hero-left{display:flex;align-items:center;gap:11px}
+.wb-hero-ico{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;box-shadow:0 6px 14px rgba(16,24,40,.18)}
+.wb-scene-hero h2{font-size:16px;font-weight:800;color:#101828;line-height:1.3}
+.wb-scene-hero p{font-size:11px;color:#475467;margin-top:2px}
+.wb-scene-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.wb-scene-stat{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:11px 14px;border:1px solid #E4E7EC;border-left:3px solid #2563EB;box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 20px -16px rgba(16,24,40,.2);position:relative}
+.wb-scene-stat .s-ico{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;box-shadow:0 6px 14px rgba(16,24,40,.16)}
+.wb-scene-stat .s-body{min-width:0}
+.wb-scene-stat .s-label{font-size:12px;color:#475467;font-weight:600}
+.wb-scene-stat .s-val{font-size:22px;font-weight:800;color:#101828;line-height:1.2;margin:1px 0}
+.wb-scene-stat .s-sub{font-size:10px;color:#667085;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-alert{background:#FFF7ED;border:1px solid #FED7AA;color:#9A3412;border-radius:10px;padding:8px 12px;font-size:12px;margin-bottom:12px}
+/* 全局深色图标兜底：仅普通 UI 线性图标（深色描边），深色徽章内的图标保持白色 */
+.wb-header svg,.sidebar svg,.wb-crumb svg,.wb-banner-tag svg,.wb-panel-more svg,.wb-op svg,.sidebar-collapse svg{color:#1E293B}
+/* 各业务模块卡片标题内的深色徽章对齐 */
+.card-header h2{display:inline-flex!important;align-items:center;gap:8px;flex-wrap:wrap}
+.card-header h2 .wb-pt-ico{vertical-align:middle}
+.wb-panel-title .wb-pt-ico,.card-header h2 .wb-pt-ico{box-shadow:0 3px 8px rgba(16,24,40,.18)}
+/* 小屏高度：进一步压缩纵向占用，保证一屏可见 */
+@media(max-height:820px){
+  .wb-header{padding:8px 20px}
+  .layout-wrapper{padding:8px 16px 8px}
+  .sidebar-item{padding:8px 14px;font-size:12px}
+  .sidebar-brand{padding:2px 34px 8px 4px}
+  .sidebar-group-label{padding:7px 18px 2px}
+  .sidebar-footer{padding:10px;margin-top:8px}
+  .wb-crumb{margin-bottom:6px;min-height:22px}
+  .team-overview{padding:10px!important;margin-bottom:10px!important;gap:8px!important}
+  .team-stat{padding:9px 10px!important}
+}
 @media(max-width:1280px){
-  .wb-chart-row{grid-template-columns:1fr 1fr}
-  .wb-chart-row>.wb-panel:last-child{grid-column:1/-1}
-  .wb-bottom-row{grid-template-columns:1fr 1fr}
-  .wb-bottom-row>.wb-panel:last-child{grid-column:1/-1}
+  .wb-row-a,.wb-row-b,.wb-row-c{grid-template-columns:1fr 1fr}
+  .wb-chart-row,.wb-bottom-row{grid-template-columns:1fr 1fr}
+  .wb-chart-row>.wb-panel:last-child,.wb-bottom-row>.wb-panel:last-child{grid-column:1/-1}
   .wb-grid-3{grid-template-columns:1fr 1fr}
   .wb-grid-3>.wb-panel:last-child{grid-column:1/-1}
   .wb-kpi-row{grid-template-columns:repeat(2,1fr)}
+  .wb-scene-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:1024px){
   .sidebar{width:64px}
@@ -813,14 +851,503 @@ body.wb-mode{background:url('bg-v4.png?v=4') center/cover no-repeat fixed;backgr
   .right-sidebar{display:none}
 }
 @media(max-width:820px){
-  .wb-kpi-row,.wb-chart-row,.wb-bottom-row,.wb-grid-3,.wb-grid-mid,.wb-grid-bot,.wb-grid-pair,.wb-scene-grid{grid-template-columns:1fr}
+  .wb-kpi-row,.wb-row-a,.wb-row-b,.wb-row-c,.wb-chart-row,.wb-bottom-row,.wb-grid-3,.wb-grid-mid,.wb-grid-bot,.wb-grid-pair,.wb-scene-grid{grid-template-columns:1fr}
   .wb-chart-row>.wb-panel:last-child,.wb-bottom-row>.wb-panel:last-child,.wb-grid-3>.wb-panel:last-child{grid-column:auto}
-  .wb-dash{padding:0 0 16px}
+  .wb-dash{padding:0 0 12px}
   .wb-header{padding:10px 12px}
   .wb-date{display:none}
   .wb-banner-art{display:none}
   .wb-quick-grid{grid-template-columns:repeat(4,1fr)}
 }
+@media print{
+  .sidebar,.header,.right-sidebar,.btn,.today-bar,.add-btn-row,.no-print{display:none!important}
+  body{background:#fff;font-family:"Microsoft YaHei","SimSun",serif;color:#000}
+  .main-content,.layout-wrapper,.container{max-width:100%!important;padding:0!important;margin:0!important}
+  .ai-card,.card{box-shadow:none;border:1px solid #E5E6EB;break-inside:avoid}
+}
+:root{
+  /* 一、品牌与状态色（规范三） */
+  --primary:#165DFF;--primary-hover:#0E42D2;--primary-light:#E8F3FF;
+  --success:#00B42A;--success-light:#E8FFEA;
+  --warning:#FF7D00;--warning-light:#FFF3E8;
+  --danger:#F53F3F;--danger-light:#FFECE8;
+  --disabled:#C9CDD4;
+  /* 文本色（规范三） */
+  --text:#333333;--text-2:#666666;--text-3:#999999;
+  /* 背景 / 边框 / 分割线（规范三） */
+  --bg:#F5F7FA;--card:#ffffff;--border:#E5E6EB;--divider:#E5E6EB;
+  --table-head-bg:#F7F8FA;--fill-hover:#FAFAFB;--radius:10px;
+  --shadow:0 1px 3px rgba(0,0,0,.06);
+  --glass:rgba(255,255,255,0.90);--glass-border:rgba(180,200,255,0.48);
+  --glass-solid:rgba(255,255,255,0.97);--glass-strong:rgba(255,255,255,0.95);
+  /* 双色强调系统（路线A）：主蓝 + 辅助紫罗兰，呼应背景渐变 */
+  --primary-violet:#7F77DD;--primary-violet-hover:#534AB7;--primary-violet-light:#EEEDFE;
+  /* 一、字体（界面屏显场景） */
+  --font-cn:"Microsoft YaHei","PingFang SC",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --font-en:"Inter",Arial,"Segoe UI",Roboto,sans-serif;
+  /* 二、7 级字号体系（界面 px，规范二·1） */
+  --fs-h1:20px;--lh-h1:28px;
+  --fs-h2:16px;--lh-h2:24px;
+  --fs-h3:14px;--lh-h3:22px;
+  --fs-body:14px;--lh-body:22px;
+  --fs-label:13px;--lh-label:20px;
+  --fs-tip:12px;--lh-tip:18px;
+  --fs-btn:14px;--lh-btn:22px;
+  /* 四、间距（规范四） */
+  --gap-module:24px;--gap-sub:16px;--gap-group:12px;--gap-field:12px;--gap-label:8px;
+  /* 字重体系 */
+  --fw-regular:400;--fw-medium:500;--fw-semibold:600;--fw-bold:700;
+}
+/* Login */
+.login-overlay{
+  position:fixed;top:0;left:0;right:0;bottom:0;background:url('bg-v4.png?v=5') center/cover no-repeat fixed;
+  display:flex;align-items:center;justify-content:center;z-index:500;padding:16px;
+}
+.login-overlay::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(245,250,255,0.55),rgba(232,240,255,0.35),rgba(238,237,254,0.4));backdrop-filter:blur(1px);-webkit-backdrop-filter:blur(1px);z-index:0}
+.login-overlay>*{position:relative;z-index:1}
+.login-box{
+  background:#fff;border-radius:18px;padding:36px 32px 28px;width:100%;max-width:420px;
+  box-shadow:0 24px 60px rgba(22,93,255,.18),0 8px 20px rgba(22,93,255,.08),0 0 0 1px rgba(64,158,255,0.12);
+  text-align:center;border:1px solid rgba(64,158,255,0.15);
+}
+.login-brand{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:18px}
+.login-logo{
+  width:64px;height:64px;border-radius:18px;
+  background:linear-gradient(135deg,#165DFF 0%,#7F77DD 60%,#67C23A 100%);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:24px;font-weight:700;letter-spacing:.5px;
+  box-shadow:0 8px 24px rgba(22,93,255,.35),inset 0 1px 0 rgba(255,255,255,0.25);
+  position:relative;overflow:hidden;
+}
+.login-logo::after{content:"";position:absolute;top:0;left:0;right:0;height:50%;background:linear-gradient(180deg,rgba(255,255,255,0.25),transparent);pointer-events:none}
+.login-box h1{font-size:22px;color:var(--primary);margin:0 0 2px;font-weight:700;letter-spacing:.5px}
+.login-box .gradient-title{background:linear-gradient(90deg,#165DFF,#7F77DD);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+.login-tagline{font-size:12px;color:var(--text-3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;font-weight:500}
+.login-divider{height:2px;width:60px;background:linear-gradient(90deg,#409EFF,#67C23A);border-radius:2px;margin:8px auto 22px}
+.login-box .subtitle{font-size:13px;color:var(--text-2);margin-bottom:24px}
+.login-field{position:relative;margin-bottom:14px;text-align:left}
+.login-field-ico{position:absolute;top:50%;left:14px;transform:translateY(-50%);color:var(--text-3);pointer-events:none;display:flex}
+.login-field-ico svg{width:18px;height:18px}
+.login-field input{
+  width:100%;padding:13px 16px 13px 44px;border:1px solid rgba(64,158,255,0.18);border-radius:10px;
+  font-size:15px;outline:none;font-family:inherit;background:#FAFBFF;color:var(--text);
+  transition:border-color .15s,box-shadow .15s,background .15s;
+}
+.login-field input::placeholder{color:var(--text-3)}
+.login-field input:hover{border-color:rgba(64,158,255,0.35)}
+.login-field input:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px rgba(22,93,255,.10)}
+.login-submit{
+  width:100%;padding:13px 18px;font-size:15px;font-weight:600;
+  background:linear-gradient(90deg,#165DFF,#7F77DD);color:#fff;border:none;
+  border-radius:10px;cursor:pointer;font-family:inherit;letter-spacing:2px;
+  box-shadow:0 6px 16px rgba(22,93,255,.28);transition:transform .15s,box-shadow .15s,filter .15s;
+  margin-top:6px;
+}
+.login-submit:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(22,93,255,.38)}
+.login-submit:active{transform:translateY(0);box-shadow:0 4px 10px rgba(22,93,255,.22)}
+.login-error{color:var(--danger);font-size:13px;margin-top:10px;min-height:20px;text-align:left}
+.login-remember{display:flex;align-items:center;gap:7px;margin:2px 0 14px;font-size:13px;color:var(--text-2);cursor:pointer;user-select:none;text-align:left}
+.login-remember input{width:15px;height:15px;accent-color:var(--primary);cursor:pointer;margin:0}
+.login-tips{
+  font-size:12px;color:var(--text-2);margin-top:18px;line-height:1.7;padding:12px 14px;
+  background:linear-gradient(135deg,#F8FBFF,#F0F7FF);border-radius:10px;
+  border:1px solid rgba(64,158,255,0.12);text-align:left;
+}
+.login-tips .tips-head{font-weight:600;color:var(--primary);font-size:12px;margin-bottom:6px;letter-spacing:.5px;display:flex;align-items:center;gap:6px}
+.login-tips code{background:#fff;padding:2px 8px;border-radius:5px;font-size:12px;color:var(--primary);border:1px solid rgba(64,158,255,0.18);font-weight:500}
+.login-footer{margin-top:16px;font-size:11px;color:var(--text-3);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.login-footer a{color:var(--text-3);text-decoration:none}
+.login-footer a:hover{color:var(--primary)}
+/* Header */
+.header{
+  background:#fff;padding:12px 20px;border-bottom:1px solid rgba(64,158,255,0.15);
+  display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;
+  flex-wrap:wrap;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,0.06);
+}
+.header h1{display:inline-block;font-size:var(--fs-h1);line-height:var(--lh-h1);font-weight:700;color:#0E141F;padding-bottom:6px;border-bottom:2px solid transparent;border-image:linear-gradient(90deg,#409EFF,#67C23A) 1;border-image-slice:0 0 1 0}
+.header-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.user-badge{
+  background:var(--primary-light);color:var(--primary);padding:4px 12px;
+  border-radius:20px;font-size:12px;font-weight:500;
+}
+.user-badge.admin{background:#FFF7E8;color:#873800}
+.role-tag{
+  display:inline-block;padding:1px 8px;border-radius:10px;font-size:10px;
+  font-weight:600;margin-left:4px;
+}
+.role-tag.admin{background:var(--warning);color:#873800}
+.role-tag.member{background:#E8F3FF;color:#0E42D2}
+.btn{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border:none;
+  border-radius:8px;font-size:var(--fs-btn);line-height:var(--lh-btn);font-weight:500;cursor:pointer;transition:all .15s;
+  min-height:44px;white-space:nowrap;font-family:inherit;
+}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:#0E42D2}
+.btn-outline{background:#fff;color:var(--text);border:1px solid var(--border)}
+.btn-outline:hover{background:#FAFAFB}
+.btn-danger{background:#fff;color:var(--danger);border:1px solid #FFD6D6}
+.btn-danger:hover{background:#FFECE8}
+.btn-sm{padding:5px 10px;font-size:12px;min-height:32px;border-radius:6px}
+.btn-warning{background:var(--warning);color:#fff}
+.btn-warning:hover{background:#D25F00}
+.btn-xs{padding:3px 8px;font-size:11px;min-height:28px;border-radius:4px}
+.container{width:100%;padding:16px}
+/* Layout：通栏满屏，不设最大宽度，随大屏自适应铺满 */
+html,body{width:100%;min-width:100%;margin:0;padding:0}
+.layout-wrapper{display:flex;gap:16px;padding:16px;width:100%;max-width:none;margin:0;align-items:flex-start}
+.sidebar{width:220px;flex-shrink:0;position:sticky;top:76px;align-self:flex-start}
+.sidebar-menu{background:linear-gradient(180deg,#fff 0%,#FAFBFF 100%);border-radius:10px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 12px 32px -18px rgba(16,24,40,.18);overflow:hidden;border:1px solid #E4E7EC;padding:6px 0}
+.sidebar-item{display:flex;align-items:center;gap:10px;padding:12px 16px;border:none;background:transparent;width:100%;cursor:pointer;font-size:14px;font-weight:500;color:#344054;font-family:inherit;text-align:left;transition:all .15s;border-left:3px solid transparent}
+.sidebar-item svg{flex-shrink:0;color:#1E293B}
+.sidebar-item:hover{background:#F2F6FF;color:#101828}
+.sidebar-item.active{background:#EAF1FF;color:#1D4ED8;border-left-color:#2563EB;font-weight:600}
+.sidebar-item.active svg{color:#1E293B}
+/* 侧栏折叠态 */
+body.wb-side-collapsed .sidebar{width:64px}
+body.wb-side-collapsed .sidebar-brand>div:last-child,
+body.wb-side-collapsed .sidebar-group-label,
+body.wb-side-collapsed .sidebar-footer,
+body.wb-side-collapsed .sidebar-item span.sidebar-label{display:none}
+body.wb-side-collapsed .sidebar-item{justify-content:center;padding:11px 0;font-size:0;gap:0;margin:2px 8px;width:calc(100% - 16px)}
+body.wb-side-collapsed .sidebar-item svg{width:19px;height:19px}
+.sidebar-collapse{position:absolute;right:8px;top:8px;width:24px;height:24px;border:1px solid #E4E7EC;background:#fff;border-radius:6px;color:#1E293B;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;z-index:2}
+.sidebar-collapse:hover{background:#EEF4FF}
+body.wb-side-collapsed .sidebar-collapse{right:-9px;border-radius:50%;box-shadow:0 2px 6px rgba(16,24,40,.12)}
+body.wb-side-collapsed .sidebar-brand{justify-content:center;padding:6px 0 14px}
+.main-content{flex:1;min-width:0}
+.center-content{flex:1;min-width:0}
+.right-sidebar{width:300px;flex-shrink:0}
+.right-sidebar .calendar-widget{background:linear-gradient(180deg,#fff 0%,#FAFBFF 100%);border-radius:8px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:16px;border:1px solid rgba(64,158,255,0.15)}
+/* Calendar Widget */
+.calendar-widget{background:linear-gradient(180deg,#fff 0%,#FAFBFF 100%);border-radius:8px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:16px;border:1px solid rgba(64,158,255,0.15)}
+.calendar-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.calendar-header h3{position:relative;font-size:15px;font-weight:600;color:var(--text);padding-top:8px}
+.calendar-header h3::before{content:"";position:absolute;top:0;left:0;width:48px;height:3px;background:linear-gradient(90deg,#409EFF,#67C23A);border-radius:2px}
+.calendar-nav{display:flex;gap:4px}
+.calendar-nav button{padding:4px 10px;border:1px solid var(--border);background:#fff;border-radius:6px;cursor:pointer;font-size:13px;font-family:inherit;min-height:32px}
+.calendar-nav button:hover{background:#F5F7FA}
+.calendar-table{width:100%;border-collapse:collapse;text-align:center;font-size:13px}
+.calendar-table th{padding:6px 2px;color:var(--text2);font-weight:500;font-size:12px}
+.calendar-table td{padding:6px 2px;height:40px;vertical-align:top;cursor:pointer;border-radius:6px;position:relative}
+.calendar-table td:hover{background:rgba(22,93,255,0.12)}
+.calendar-table td.today{background:var(--primary-light);color:var(--primary);font-weight:700}
+.calendar-table td.other-month{color:#C9CDD4}
+.calendar-table .cal-day-num{display:block;font-size:13px;line-height:1.2}
+.calendar-table .cal-dot{display:inline-block;width:5px;height:5px;border-radius:50%;margin:2px 1px 0}
+.cal-dot.todo{background:var(--primary)}
+.cal-dot.overdue{background:var(--danger)}
+.cal-dot.interview{background:var(--warning)}
+.today-mini-list{margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.today-mini-list h4{font-size:13px;font-weight:600;color:var(--danger);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.today-mini-list .mini-item{font-size:12px;padding:6px 8px;background:#FFECE8;border-radius:6px;margin-bottom:6px;color:var(--text);border-left:2px solid var(--danger);box-shadow:0 1px 4px rgba(0,0,0,0.04)}
+.today-mini-list .mini-item.today-item{background:#FFF3E8;border-left-color:var(--warning)}
+.today-mini-list .mini-empty{font-size:12px;color:var(--text2);text-align:center;padding:8px}
+.mini-badge{display:inline-block;font-weight:600}
+/* Today */
+.today-bar{
+  background:linear-gradient(135deg,#FFECE8 0%,#FFF3E8 100%);
+  border:1px solid #FFD6D6;border-radius:var(--radius);padding:14px 18px;margin-bottom:16px;
+}
+.today-bar-header{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.today-bar-header h3{font-size:15px;font-weight:600;color:var(--danger)}
+.today-badge{background:var(--danger);color:#fff;font-size:12px;padding:2px 8px;border-radius:10px}
+.today-items{display:flex;flex-direction:column;gap:8px}
+.today-item{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 12px;background:#fff;border-radius:8px;border-left:3px solid var(--danger);font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,0.06);transition:box-shadow .18s;
+}
+.today-item:hover{box-shadow:0 8px 20px rgba(64,158,255,0.12)}
+.today-item.overdue{border-left-color:var(--danger);background:#FFECE8}
+.today-item.today{border-left-color:var(--warning)}
+.today-item-info{flex:1;min-width:0}
+.today-item-title{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.today-item-meta{font-size:12px;color:var(--text2);margin-top:2px}
+.today-item-btn{padding:6px 12px;font-size:12px;min-height:36px;border-radius:6px;border:none;cursor:pointer;white-space:nowrap;font-family:inherit}
+.today-item-btn.danger{background:var(--danger);color:#fff}
+.today-item-btn.warning{background:var(--warning);color:#fff}
+.today-item-btn.primary{background:var(--primary);color:#fff}
+.today-empty{text-align:center;color:var(--text2);font-size:13px;padding:8px 0}
+/* Tabs */
+.tabs{display:flex;gap:0;margin-bottom:16px;background:linear-gradient(180deg,#fff 0%,#FAFBFF 100%);border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.06);border:1px solid rgba(64,158,255,0.15)}
+.tab-btn{
+  flex:1;padding:14px 8px;border:none;background:transparent;cursor:pointer;
+  font-size:14px;font-weight:500;color:var(--text2);font-family:inherit;
+  min-height:44px;transition:all .15s;position:relative;text-align:center;
+}
+.tab-btn.active{color:var(--primary);background:var(--primary-light);font-weight:600}
+.tab-btn.active::after{content:'';position:absolute;bottom:0;left:10%;width:80%;height:3px;background:var(--primary);border-radius:3px 3px 0 0}
+/* Card */
+.card{background:#fff;border-radius:8px;padding:20px;margin-bottom:16px;border:1px solid rgba(64,158,255,0.15);box-shadow:0 2px 8px rgba(0,0,0,0.06);transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(64,158,255,0.12)}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px}
+.card-header h2{position:relative;font-size:var(--fs-h2);line-height:var(--lh-h2);color:var(--text);font-weight:var(--fw-semibold);padding:10px 16px 6px 16px;border-left:none;background:linear-gradient(90deg,#F0F7FF,#F5FFF5);border-radius:6px;display:inline-block}
+.card-header h2::before{content:"";position:absolute;top:0;left:0;width:64px;height:3px;background:linear-gradient(90deg,#409EFF,#67C23A);border-radius:2px}
+.section-title{font-weight:var(--fw-semibold)}
+.search-filter-bar{background:#FAFBFF;border-top:1px solid #E8F3FF;border-bottom:1px dashed rgba(64,158,255,0.2);border-radius:8px;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px}
+.search-input{flex:1;min-width:180px;border:1px solid var(--border);border-radius:6px;padding:8px 12px;font-size:13px;color:#0E141F;outline:none;font-family:inherit}
+.search-input:focus{border-color:#409EFF}
+.filter-select{border:1px solid var(--border);border-radius:6px;padding:8px 10px;font-size:13px;color:#0E141F;background:#fff;min-width:120px;font-family:inherit}
+.login-title{font-weight:var(--fw-semibold)}
+/* Form */
+input,textarea,select{
+  font-family:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--glass-border);
+  border-radius:8px;outline:none;transition:border-color .15s;width:100%;background:var(--glass-solid);color:var(--text);
+}
+input:focus,textarea:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(22,93,255,.1);background:#fff}
+textarea{resize:vertical;min-height:80px}
+select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px}
+.form-row{display:flex;gap:12px;margin-bottom:12px}
+.form-row>*{flex:1}
+.form-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+label{display:block;font-size:13px;font-weight:500;color:var(--text2);margin-bottom:4px}
+/* Modal */
+.modal-overlay{
+  position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.4);z-index:200;
+  display:flex;align-items:center;justify-content:center;padding:16px;
+}
+.modal{
+  background:#fff;border-radius:8px;padding:24px;width:100%;max-width:560px;
+  max-height:85vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.15);border:1px solid rgba(64,158,255,0.15);
+}
+.modal h3{font-size:var(--fs-h2);line-height:var(--lh-h2);color:var(--text);font-weight:600;margin-bottom:16px}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+/* Board */
+.board-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.board-col{background:linear-gradient(180deg,#fff 0%,#FAFBFF 100%);border-radius:12px;padding:14px;border:1px solid rgba(64,158,255,0.15);box-shadow:0 2px 8px rgba(0,0,0,0.06);transition:transform .18s ease,box-shadow .18s ease;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}
+.board-col:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(64,158,255,0.18)}
+.board-col-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff;flex-shrink:0}
+.board-col:nth-child(1) .board-col-icon{background:linear-gradient(135deg,#409EFF,#165DFF)}
+.board-col:nth-child(2) .board-col-icon{background:linear-gradient(135deg,#67C23A,#3D8B40)}
+.board-col:nth-child(3) .board-col-icon{background:linear-gradient(135deg,#E6A23C,#B8821C)}
+.board-col:nth-child(4) .board-col-icon{background:linear-gradient(135deg,#9254DE,#722ED1)}
+.board-col:nth-child(5) .board-col-icon{background:linear-gradient(135deg,#13C2C2,#08979C)}
+.board-col:nth-child(6) .board-col-icon{background:linear-gradient(135deg,#F56C6C,#C45656)}
+.board-col-body{display:flex;flex-direction:column;gap:4px;min-width:0}
+.board-col-count{font-size:30px;font-weight:700;line-height:1;color:#1D2129;font-variant-numeric:tabular-nums}
+.board-col-label{font-size:12px;color:var(--text2);font-weight:500}
+/* Table */
+.pos-table,.interview-table{width:100%;border-collapse:collapse}
+.pos-table tr:hover,.interview-table tr:hover{background:#F5F7FA}
+/* 合同台账「签订单位」列：多单位简称垂直堆叠、CJK 之间不强制拆行（用户口述会控制 ≤5 字，不再做硬截行） */
+.sign-unit-block{line-height:1.4;color:var(--text);word-break:keep-all;overflow-wrap:break-word}
+.sign-unit-block-sep{margin-top:4px;padding-top:4px;border-top:1px dashed #DCE6F5}
+/* 分页器当前页高亮：填充主色 + 加深边框，让"在第几页"一眼可见 */
+.pagination{gap:6px}
+.pagination-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);font-weight:600;box-shadow:0 1px 2px rgba(22,93,255,.25)}
+.pagination-btn.active:hover{background:#0E42D2;border-color:#0E42D2;color:#fff}
+/* Sticky columns for interview table */
+.sticky-col{position:sticky;left:40px;z-index:2;width:92px;min-width:92px;white-space:nowrap}
+.sticky-col2{position:sticky;left:132px;z-index:2;min-width:60px}
+.interview-table th.sticky-col,
+.interview-table th.sticky-col2{z-index:3;background:#EEF4FF}
+.interview-table td.sticky-col,
+.interview-table td.sticky-col2{background:#fff}
+.interview-table tr:hover td.sticky-col,
+.interview-table tr:hover td.sticky-col2{background:#F5F7FA}
+/* 操作列内的编辑/删除按钮（紧凑版） */
+.op-btn{padding:2px 6px;font-size:11px;line-height:1.4;min-height:24px;border-radius:4px;gap:0}
+.op-btn + .op-btn{margin-left:4px}
+/* Pagination */
+.pagination{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;padding:12px 0;margin-top:8px;border-top:1px solid var(--border)}
+.pagination .active-page{background:var(--primary);color:#fff}
+.batch-delete-bar{display:none;background:linear-gradient(180deg,#FFECE8 0%,#FFF5F5 100%);border:1px dashed #F56C6C;border-radius:8px;padding:10px 12px;margin-bottom:8px;animation:fadeIn .2s;box-shadow:0 2px 8px rgba(245,108,108,0.08)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+/* Tags */
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:500}
+.tag-pass{background:#E8FFEA;color:#0A7A28}
+.tag-pending{background:#FFF7E8;color:#873800}
+.tag-fail{background:#FFECE8;color:#CB272D}
+.tag-wait{background:#E8F3FF;color:#0E42D2}
+.creator-tag{font-size:10px;color:var(--text2);background:rgba(255,255,255,0.7);padding:1px 6px;border-radius:4px;margin-left:4px}
+/* Todo */
+.todo-control-bar{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.todo-control-bar .todo-subtabs{margin-bottom:0;flex:0 0 auto}
+.admin-hint-inline{display:block;font-size:11px;color:var(--text2);font-style:italic;margin-top:4px;padding:4px 8px;background:#F5F7FA;border-radius:6px;border-left:3px solid rgba(64,158,255,0.3)}
+.todo-subtabs{display:flex;gap:0;margin-bottom:16px}
+.todo-subtab{padding:8px 20px;border:1px solid rgba(64,158,255,0.15);background:#fff;cursor:pointer;font-size:14px;font-weight:500;font-family:inherit;min-height:40px;transition:all .15s}
+.todo-subtab:first-child{border-radius:8px 0 0 8px}
+.todo-subtab:last-child{border-radius:0 8px 8px 0}
+.todo-subtab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.todo-list{display:flex;flex-direction:column;gap:8px}
+.todo-item{display:flex;align-items:center;gap:12px;padding:12px;background:#fff;border-radius:8px;border:1px solid rgba(64,158,255,0.15);box-shadow:0 2px 8px rgba(0,0,0,0.06);transition:all .18s}
+.todo-item:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(64,158,255,0.12);border-color:rgba(64,158,255,0.3)}
+.todo-item.done{opacity:.6;background:#fff}
+.todo-item.done .todo-title{text-decoration:line-through}
+.todo-check{width:22px;height:22px;border:2px solid var(--border);border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;min-width:22px;transition:all .15s}
+.todo-check:hover{border-color:var(--primary)}
+.todo-check.checked{background:#E8F8F0;border-color:#12B76A}
+.todo-info{flex:1;min-width:0}
+.todo-title{font-size:14px;font-weight:500}
+.todo-meta{font-size:12px;color:var(--text2);margin-top:2px}
+.todo-priority{font-size:11px;padding:2px 6px;border-radius:4px;font-weight:600}
+.todo-priority.p0{background:#FFECE8;color:var(--danger)}
+.todo-priority.p1{background:#FFF7E8;color:#873800}
+.todo-priority.p2{background:#E8F3FF;color:#0E42D2}
+.progress-section{display:flex;align-items:center;gap:16px;margin-bottom:16px;padding:16px;background:linear-gradient(135deg,#F8FBFF 0%,#F0F7FF 100%);border-radius:10px;box-shadow:inset 0 0 0 1px rgba(64,158,255,0.12),0 4px 16px rgba(64,158,255,0.08)}
+.progress-ring{position:relative;width:64px;height:64px}
+.progress-ring svg{transform:rotate(-90deg)}
+.progress-ring-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:16px;font-weight:700}
+.progress-info{font-size:14px}
+.progress-info strong{font-size:18px;color:var(--primary)}
+/* Follow-up */
+.template-card{background:#fff;border-radius:8px;padding:14px;margin-bottom:8px;border:1px solid rgba(64,158,255,0.15);box-shadow:0 2px 8px rgba(0,0,0,0.06);cursor:pointer;transition:all .18s}
+.template-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(64,158,255,0.12);border-color:rgba(64,158,255,0.3)}
+.template-card h4{font-size:15px;margin-bottom:4px}
+.template-card .q-list{font-size:12px;color:var(--text2)}
+.category-group{margin-bottom:8px}
+.category-header{padding:10px 12px;background:linear-gradient(180deg,#fff 0%,#FAFBFF 100%);border-radius:8px;cursor:pointer;user-select:none;transition:all .18s;border:1px solid rgba(64,158,255,0.15);box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.category-header:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(64,158,255,0.12)}
+.category-toggle{font-size:10px;color:var(--text2);width:14px;display:inline-block;transition:transform .2s}
+.category-group.open .category-toggle{transform:rotate(0deg)}
+.category-group:not(.open) .category-toggle{transform:rotate(0deg)}
+.category-body{padding:8px 0 0 0;max-height:2000px;overflow:hidden;transition:max-height .3s ease}
+.category-group:not(.open) .category-body{max-height:0;padding:0}
+/* 分类横向标签行 */
+.category-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.category-tab{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#fff;border:1px solid rgba(64,158,255,0.15);border-radius:8px;cursor:pointer;user-select:none;transition:all .18s;box-shadow:0 2px 8px rgba(0,0,0,0.06);font-size:14px}
+.category-tab:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(64,158,255,0.12)}
+.category-tab.active{background:var(--primary-light);border-color:var(--primary)}
+.category-tab-icon{font-size:16px}
+.category-tab-name{font-weight:600}
+.category-tab-count{font-size:11px;padding:2px 8px;border-radius:10px;font-weight:600}
+.hire-card{background:#fff;border-radius:8px;padding:14px;margin-bottom:8px;border:1px solid rgba(64,158,255,0.15);box-shadow:0 2px 8px rgba(0,0,0,0.06);transition:all .18s}
+.hire-card:hover{box-shadow:0 8px 20px rgba(64,158,255,0.12)}
+.hire-card-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;cursor:pointer;padding:6px 8px;margin:-6px -8px;border-radius:6px;transition:background .15s}
+.hire-card-header:hover{background:#F5F7FA}
+.hire-card-header h4{font-size:15px}
+.hire-meta{font-size:12px;color:var(--text2)}
+.hire-card-body{display:none}
+.hire-card.open .hire-card-body{display:block;padding-top:8px}
+.hire-toggle-label{font-size:12px;color:var(--text2);margin-left:4px;white-space:nowrap}
+.hire-card .when-open{display:none}
+.hire-card.open .when-closed{display:none}
+.hire-card.open .when-open{display:inline}
+.checkin-timeline{margin-top:8px}
+.checkin-item{padding:10px;margin-bottom:8px;background:#fff;border-radius:6px;border-left:3px solid var(--primary);font-size:13px;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.checkin-item .checkin-date{font-weight:600;color:var(--primary);margin-bottom:4px}
+.checkin-item .checkin-qa{margin-left:8px;color:var(--text2);margin-bottom:2px}
+.questions-editor{margin:12px 0}
+.question-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.question-row input{flex:1}
+.question-row .btn-remove{padding:4px 8px;min-height:32px}
+/* Footer */
+.footer-bar{display:flex;gap:8px;justify-content:center;padding:12px 16px;flex-wrap:wrap;margin-top:8px}
+.footer-bar .btn{font-size:13px}
+/* Toast & Loading */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#333333;color:#fff;padding:12px 20px;border-radius:8px;font-size:14px;z-index:300;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+.loading-spinner{display:inline-block;width:20px;height:20px;border:2px solid var(--border);border-top-color:var(--primary);border-radius:50%;animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.admin-hint{font-size:11px;color:var(--text2);font-style:italic;margin-bottom:12px;padding:8px 10px;background:#F5F7FA;border-radius:6px;border-left:3px solid rgba(64,158,255,0.3)}
+.team-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px;background:linear-gradient(135deg,#F8FBFF 0%,#F0F7FF 100%);border-radius:8px;padding:16px;box-shadow:inset 0 0 0 1px rgba(64,158,255,0.12),0 4px 16px rgba(64,158,255,0.08)}
+.team-stat{background:#fff;border:1px solid rgba(64,158,255,0.15);border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.06);padding:14px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;transition:transform .18s ease,box-shadow .18s ease}
+.team-stat:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(64,158,255,0.15)}
+.team-stat .kpi-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;font-weight:700;color:#fff}
+.team-stat:nth-child(1) .kpi-icon{background:linear-gradient(135deg,#409EFF,#165DFF)}
+.team-stat:nth-child(2) .kpi-icon{background:linear-gradient(135deg,#67C23A,#3D8B40)}
+.team-stat:nth-child(3) .kpi-icon{background:linear-gradient(135deg,#9254DE,#722ED1)}
+.team-stat:nth-child(4) .kpi-icon{background:linear-gradient(135deg,#F56C6C,#C45656)}
+.team-stat:nth-child(5) .kpi-icon{background:linear-gradient(135deg,#13C2C2,#08979C)}
+.team-stat:nth-child(6) .kpi-icon{background:linear-gradient(135deg,#3D8B40,#1F6F2F)}
+.team-stat:nth-child(7) .kpi-icon{background:linear-gradient(135deg,#E0407A,#A93060)}
+.team-stat:nth-child(8) .kpi-icon{background:linear-gradient(135deg,#E6A23C,#B8821C)}
+.team-stat:nth-child(9) .kpi-icon{background:linear-gradient(135deg,#FF85C0,#D660A0)}
+.team-stat:nth-child(10) .kpi-icon{background:linear-gradient(135deg,#909399,#606266)}
+.team-stat .kpi-body{display:flex;flex-direction:column;gap:4px;min-width:0;justify-content:center}
+.team-stat .kpi-main{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;line-height:1}
+.team-stat .num{font-size:34px;font-weight:700;line-height:1;color:#1D2129;font-variant-numeric:tabular-nums;letter-spacing:-.5px;text-align:left}
+.team-stat .label{font-size:12px;color:var(--text2);line-height:1.3}
+.team-stat .kpi-trend{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--success);white-space:nowrap}
+.team-stat .kpi-trend.down{color:var(--danger)}
+.user-table{width:100%;border-collapse:collapse;font-size:14px}
+/* Responsive */
+@media(max-width:768px){
+  .header{padding:10px 14px}
+  .header h1{font-size:16px}
+  .container{padding:10px}
+  .card{padding:14px}
+  .form-row{flex-direction:column;gap:8px}
+  .board-columns{grid-template-columns:repeat(3,1fr);gap:6px}
+  .board-col{padding:10px 6px;gap:6px}
+  .board-col-icon{width:40px;height:40px;border-radius:10px;font-size:16px}
+  .board-col-body{gap:2px}
+  .board-col-count{font-size:22px}
+  .board-col-label{font-size:11px}
+  .tab-btn{font-size:12px;padding:12px 4px}
+  .interview-table{font-size:12px}
+  .interview-table th,.interview-table td{padding:8px 4px}
+  .modal{max-width:95vw;padding:16px}
+  .today-item{flex-direction:column;align-items:flex-start;gap:8px}
+  .btn{font-size:13px;padding:7px 12px}
+  .op-btn{font-size:11px;padding:2px 6px;min-height:24px}
+  .login-box{padding:28px 20px 20px;border-radius:14px}
+  .login-logo{width:52px;height:52px;border-radius:14px;font-size:20px}
+  .tabs-mobile{
+    position:fixed;bottom:0;left:0;right:0;background:#fff;
+    border-top:1px solid rgba(64,158,255,0.15);display:flex;z-index:100;
+    padding-bottom:env(safe-area-inset-bottom,0);box-shadow:0 -2px 8px rgba(0,0,0,0.06);
+  }
+  .tab-btn-mobile{flex:1;padding:8px 4px;border:none;background:transparent;cursor:pointer;font-size:11px;color:var(--text2);text-align:center;font-family:inherit;min-height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+  .tab-btn-mobile.active{color:var(--primary);font-weight:600}
+  .tab-btn-mobile svg{width:20px;height:20px}
+  body{padding-bottom:70px}
+  .team-overview{grid-template-columns:repeat(2,1fr)}
+}
+@media(min-width:769px){.tabs-mobile{display:none}}
+@media(max-width:768px){
+  .layout-wrapper{flex-direction:column;padding:8px}
+  .sidebar{display:none}
+  .center-content{width:100%}
+  .right-sidebar{display:none}
+}
+/* Progress Table */
+.progress-table{width:100%;border-collapse:collapse;font-size:13px}
+.progress-table th{text-align:center;padding:8px 6px;font-size:12px;color:#2E4A77;font-weight:600;border:1px solid #DCE6F5;border-left:none;border-right:none;border-top:none;background:#EEF4FF;white-space:nowrap}
+.progress-table td{text-align:center;padding:6px 8px;border:1px solid var(--border);vertical-align:middle;white-space:normal;word-break:break-word;min-width:50px;background:#fff}
+.progress-table td.row-position{text-align:left;font-weight:600;min-width:120px}
+.progress-table td.row-node{min-width:180px;max-width:240px}
+.progress-table td.row-note{min-width:160px;max-width:200px}
+.progress-table td input,.progress-table td select{text-align:center;font-size:13px;padding:4px 6px;width:100%;min-width:40px;border:1px solid transparent;border-radius:4px;background:transparent}
+.progress-table td input:hover,.progress-table td select:hover{border-color:var(--border);background:#fff}
+.progress-table td input:focus,.progress-table td select:focus{border-color:var(--primary);background:#fff}
+.progress-table .row-total{background:#E8F3FF;font-weight:700}
+.progress-table .row-total td{border-top:2px solid var(--primary)}
+/* 招聘进度表：岗位列锁定冻结（左右滚动时固定可见） */
+.progress-table td.sticky-pos{position:sticky;left:0;z-index:2;background:#fff;min-width:120px}
+.progress-table.has-check td.sticky-pos{left:40px}
+.progress-table th.sticky-pos{position:sticky;left:0;z-index:3;background:#EEF4FF;min-width:120px}
+.progress-table.has-check th.sticky-pos{left:40px}
+.progress-table tbody tr:nth-child(even) td.sticky-pos{background:#F8FBFF}
+.progress-table tbody tr:hover td.sticky-pos{background:#E8F3FF}
+.progress-table tr.row-total td.sticky-pos{background:#E8F3FF}
+@media (max-width: 768px) {
+  .progress-table td.sticky-pos{min-width:100px;font-size:12px}
+  .progress-table.has-check td.sticky-pos{left:36px}
+  .progress-table.has-check th.sticky-pos{left:36px}
+}
+.progress-tag{display:inline-block;padding:1px 6px;border-radius:3px;font-size:10px;font-weight:600;white-space:nowrap}
+.progress-tag.high{background:#FFECE8;color:#CB272D}
+.progress-tag.mid{background:#FFF7E8;color:#873800}
+.progress-tag.low{background:#E8F3FF;color:#0E42D2}
+/* Date picker in progress header */
+.progress-date-select{display:inline-flex;align-items:center;gap:6px}
+.progress-date-select select{padding:6px 14px;border:1px solid var(--border);border-radius:6px;font-size:15px;font-weight:600;background:#fff;cursor:pointer;font-family:inherit;min-width:90px}
+.progress-date-select select:focus{border-color:var(--primary);outline:none}
+/* Upload button */
+.upload-hint{font-size:12px;color:var(--text2);margin-top:4px}
+/* Periods in follow-up */
+.period-card{border:1px solid rgba(64,158,255,0.15);border-radius:8px;margin-bottom:10px;overflow:hidden;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.06);transition:box-shadow .18s}
+.period-card:hover{box-shadow:0 8px 20px rgba(64,158,255,0.12)}
+.period-card-header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#fff;border-bottom:1px solid var(--border);cursor:pointer;flex-wrap:wrap;gap:6px}
+.period-card-header h5{font-size:14px;font-weight:600}
+.period-card-header .period-meta{font-size:11px;color:var(--text2)}
+.period-card-body{padding:12px 14px;display:none}
+.period-card.open .period-card-body{display:block}
+.period-card.open .period-card-header{border-bottom-color:var(--primary)}
+.hire-periods-header{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+/* 规范五·4 数字列右对齐便于横向对比 */
+.user-table .num,.interview-table .num,.pos-table .num,.progress-table .num,.ai-table .num{text-align:right;font-variant-numeric:tabular-nums}
 @media print{
   body.wb-mode{background:#fff}
   .wb-header,.sidebar,.right-sidebar,.wb-subnav{display:none!important}
@@ -945,7 +1472,7 @@ body.wb-mode{background:url('bg-v4.png?v=4') center/cover no-repeat fixed;backgr
   <div class="sidebar-footer">
     <div class="wb-foot-txt">让优秀的人<br>在这里相遇</div>
     <div class="wb-foot-sub">HR 智能工作台 · 一站式协作</div>
-    <div class="wb-status-line"><span class="wb-status-dot"></span><span>系统运行正常 · V2.1</span></div>
+    <div class="wb-status-line"><span class="wb-status-dot"></span><span>系统运行正常 · V2.2</span></div>
   </div>
 </div>
 
@@ -4422,7 +4949,25 @@ function closeModal() { if (modalOverlay) { modalOverlay.remove(); modalOverlay=
 
 // ==================== Dashboard（人事管理工作台首页） ====================
 const WB_PALETTE = ['#3B82F6','#8B5CF6','#EC4899','#F59E0B','#10B981','#06B6D4','#6366F1','#F97316','#14B8A6','#84CC16'];
-const WB_AVATAR = ['#60A5FA','#A78BFA','#F472B6','#FBBF24','#34D399','#FB7185','#38BDF8','#818CF8'];
+// 深色图标徽章色板（深色渐变底 + 白色线性图标，用于字段图标/头像/徽章）
+const WB_DEEP = {
+  blue:['#1D4ED8','#3B82F6'], green:['#047857','#10B981'], purple:['#6D28D9','#8B5CF6'],
+  orange:['#C2410C','#F97316'], cyan:['#0E7490','#06B6D4'], rose:['#BE123C','#F43F5E'],
+  indigo:['#4338CA','#6366F1'], teal:['#0F766E','#14B8A6'], amber:['#B45309','#F59E0B'], slate:['#334155','#64748B']
+};
+function wbDeep(cls) {
+  const c = WB_DEEP[cls] || WB_DEEP.blue;
+  return `linear-gradient(135deg,${c[0]},${c[1]})`;
+}
+function wbDeepSolid(cls) { const c = WB_DEEP[cls] || WB_DEEP.blue; return c[1]; }
+// 头像深色底：按姓名稳定取色，避免同页头像撞色
+const WB_AVATAR = ['#1D4ED8','#7C3AED','#BE123C','#C2410C','#047857','#0E7490','#4338CA','#B45309','#6D28D9','#0F766E'];
+function wbAvColor(name) {
+  const s = String(name || '');
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return WB_AVATAR[h % WB_AVATAR.length];
+}
 let _dashMode = 'demo', _dashStructDim = 'dept', _dashFlowMonths = 6, _dashTrendDays = 7, _dashCtx = null;
 
 function wbNormDate(s) {
@@ -4460,7 +5005,7 @@ function wbDonutSvg(items, centerNum, centerLabel) {
     const seg = `<circle cx="75" cy="75" r="${R}" fill="none" stroke="${WB_PALETTE[idx % WB_PALETTE.length]}" stroke-width="20" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 75 75)"/>`;
     off += len; return seg;
   }).join('');
-  return `<div class="wb-donut-box"><svg viewBox="0 0 150 150" width="150" height="150"><circle cx="75" cy="75" r="${R}" fill="none" stroke="#F1F5F9" stroke-width="20"/>${circles}</svg><div class="wb-donut-center"><b>${centerNum}</b><span>${centerLabel}</span></div></div>`;
+  return `<div class="wb-donut-box"><svg viewBox="0 0 150 150" width="104" height="104"><circle cx="75" cy="75" r="${R}" fill="none" stroke="#F1F5F9" stroke-width="20"/>${circles}</svg><div class="wb-donut-center"><b>${centerNum}</b><span>${centerLabel}</span></div></div>`;
 }
 function wbBarSvg(rows) {
   const maxV = Math.max(10, ...rows.flatMap(r => [r.inVal, r.outVal]));
@@ -4554,11 +5099,11 @@ function wbDemoPack() {
       { label: '11月', inVal: 32, outVal: 14 }, { label: '12月', inVal: 35, outVal: 11 }
     ],
     funnel: [
-      { name: '简历', num: 120, pct: '+20%', dir: 'up', ico: 'resume', tab: 1 },
-      { name: '初试', num: 68, pct: '+12%', dir: 'up', ico: 'clock', tab: 1 },
-      { name: '复试', num: 36, pct: '-10%', dir: 'down', ico: 'second', tab: 1 },
-      { name: 'Offer', num: 18, pct: '+38%', dir: 'up', ico: 'offer', tab: 4 },
-      { name: '已入职', num: 12, pct: '+50%', dir: 'up', ico: 'onboard', tab: 4 }
+      { name: '简历', num: 120, pct: '+20%', dir: 'up', ico: 'resume', cls: 'blue', tab: 1 },
+      { name: '初试', num: 68, pct: '+12%', dir: 'up', ico: 'clock', cls: 'purple', tab: 1 },
+      { name: '复试', num: 36, pct: '-10%', dir: 'down', ico: 'second', cls: 'orange', tab: 1 },
+      { name: 'Offer', num: 18, pct: '+38%', dir: 'up', ico: 'offer', cls: 'rose', tab: 4 },
+      { name: '已入职', num: 12, pct: '+50%', dir: 'up', ico: 'onboard', cls: 'green', tab: 4 }
     ],
     todos: [
       { title: '新员工入职资料审核', type: '入职办理', prio: '高', who: '王燕', due: '今天 10:00', status: '进行中', st: 'doing', tab: 3 },
@@ -4618,11 +5163,10 @@ function wbRenderStructCard(employees, positions, demo) {
   const legend = items.map((it, idx) => `<div class="wb-legend-row"><span class="wb-legend-dot" style="background:${WB_PALETTE[idx % WB_PALETTE.length]}"></span><span class="wb-legend-name">${escapeHtml(it.name)}</span><span class="wb-legend-val">${it.value}</span><span class="wb-legend-pct">(${Math.round(it.value / (total || 1) * 100)}%)</span></div>`).join('');
   return `<div class="wb-panel">
     <div class="wb-panel-h">
-      <div class="wb-panel-title">人员结构分析</div>
+      ${wbPTitle('users', '人员结构分析', 'purple')}
       <div class="wb-seg">${dims.map(([k, n]) => `<button class="${_dashStructDim === k ? 'active' : ''}" onclick="wbDashStructDim('${k}')">${n}</button>`).join('')}</div>
     </div>
     <div class="wb-donut-wrap">${wbDonutSvg(items, total, '在职员工')}<div class="wb-legend">${legend}</div></div>
-    ${_dashStructDim !== 'dept' ? '<div class="wb-demo-note">岗位 / 学历 / 年龄暂无完整档案，当前为场景示例；切「真实数据」仍按部门真实统计。</div>' : ''}
   </div>`;
 }
 function wbRenderSeniorityCard(employees, demo) {
@@ -4637,9 +5181,8 @@ function wbRenderSeniorityCard(employees, demo) {
   ] : buckets.map((b, i) => ({ label: b.label, value: b.value, color: b.color, pct: Math.round(b.value / (employees.length || 1) * 100) + '%' }));
   const maxV = Math.max(1, ...rows.map(r => r.value));
   return `<div class="wb-panel">
-    <div class="wb-panel-h"><div class="wb-panel-title">司龄分布</div><button class="wb-panel-more" onclick="switchTab(9)">查看详情 ›</button></div>
+    <div class="wb-panel-h">${wbPTitle('clock', '司龄分布', 'teal')}<button class="wb-panel-more" onclick="switchTab(9)">查看详情 ›</button></div>
     <div class="wb-sen-list">${rows.map(r => `<div class="wb-sen-row"><span class="wb-sen-label">${r.label}</span><div class="wb-sen-track"><div class="wb-sen-fill" style="width:${Math.max(4, r.value / maxV * 100)}%;background:${r.color}"></div></div><span class="wb-sen-val">${r.value}</span><span class="wb-sen-pct">${r.pct}</span></div>`).join('')}</div>
-    ${isDemo ? '<div class="wb-demo-note">司龄场景示例（可切「真实数据」按合同入职日期计算）</div>' : '<div class="wb-demo-note">按劳动合同入职日期统计，共 ' + employees.length + ' 人</div>'}
   </div>`;
 }
 // 统一深色线性图标库（线框规范：图标统一线性描边、深色显示）
@@ -4668,6 +5211,39 @@ const WB_ICONS = {
 };
 function wbIco(name, size) {
   return `<svg width="${size || 18}" height="${size || 18}" viewBox="0 0 24 24" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${WB_ICONS[name] || WB_ICONS.file}</svg>`;
+}
+// 面板标题：深色小徽章 + 标题文字
+function wbPTitle(ico, text, cls) {
+  return `<div class="wb-panel-title" data-wb-ico="1"><span class="wb-pt-ico" style="background:${wbDeep(cls)}">${wbIco(ico || 'chart', 12)}</span>${text}</div>`;
+}
+// 给各业务模块（面试/待办/随访/进度/合同/看板）的卡片标题补深色图标徽章
+const WB_TITLE_RULES = [
+  [/面试/, 'users', 'purple'], [/待办/, 'check', 'orange'], [/模板/, 'file', 'cyan'],
+  [/随访/, 'card', 'green'], [/进度/, 'trend', 'blue'], [/合同/, 'file', 'indigo'],
+  [/岗位/, 'resume', 'blue'], [/历史/, 'clock', 'slate'], [/看板/, 'chart', 'purple'],
+  [/流程/, 'check', 'orange'], [/公告/, 'bell', 'amber'], [/趋势/, 'trend', 'blue'],
+  [/结构/, 'users', 'purple'], [/分布/, 'chart', 'cyan'], [/生日/, 'gift', 'rose'],
+  [/绩效/, 'offer', 'amber'], [/入职/, 'entry', 'green'], [/概览/, 'chart', 'indigo'],
+  [/快捷/, 'gear', 'indigo'], [/到期|提醒/, 'bell', 'orange'], [/招聘|漏斗/, 'resume', 'blue'],
+  [/数据/, 'chart', 'cyan'], [/考勤/, 'clock', 'teal'], [/薪酬|工资/, 'card', 'orange'],
+  [/培训/, 'book', 'cyan'], [/组织/, 'org', 'indigo'], [/员工|花名册/, 'users', 'green'],
+  [/设置|权限|团队/, 'gear', 'slate'], [/部门/, 'org', 'blue'], [/编制/, 'resume', 'purple'], [/司龄/, 'clock', 'teal'], [/人力|人员/, 'users', 'blue'], [/等级/, 'offer', 'purple'], [/计划|执行/, 'calendar', 'blue'], [/异常/, 'clock', 'orange'], [/流程/, 'check', 'orange'], [/诊断/, 'chart', 'green'], [/入口/, 'resume', 'cyan']
+];
+function wbDecorateTitles() {
+  const nodes = document.querySelectorAll('#moduleContent .wb-panel-title, #moduleContent .card-header h2');
+  nodes.forEach(h => {
+    if (h.dataset && h.dataset.wbIco) return;
+    if (h.querySelector('.wb-pt-ico')) { if (h.dataset) h.dataset.wbIco = '1'; return; }
+    const txt = (h.textContent || '').trim();
+    if (!txt) return;
+    const hit = WB_TITLE_RULES.find(r => r[0].test(txt)) || ['', 'chart', 'blue'];
+    if (h.dataset) h.dataset.wbIco = '1';
+    const span = document.createElement('span');
+    span.className = 'wb-pt-ico';
+    span.style.background = wbDeep(hit[2]);
+    span.innerHTML = wbIco(hit[1], 12);
+    h.insertBefore(span, h.firstChild);
+  });
 }
 function wbGreeting() {
   const h = new Date().getHours();
@@ -4735,44 +5311,42 @@ async function renderDashboard(ctx) {
     <div><div class="wb-kpi-label">${k.label}</div><div class="wb-kpi-val">${k.val}<small>${k.unit}</small></div>
     <div class="wb-kpi-trend">较上月 <span class="${k.dir === 'up' ? 'up' : k.dir === 'down' ? 'down' : ''}">${k.pct}</span> ${k.dir === 'up' ? '↑' : k.dir === 'down' ? '↓' : ''}</div></div>
   </div>`).join('')}</div>`;
-  // 流动趋势
+  // 员工流动趋势
   const flowRows = isDemo ? demo.flow : wbRealFlow(interviews, _dashFlowMonths);
   const flowCard = `<div class="wb-panel">
-    <div class="wb-panel-h"><div class="wb-panel-title">员工流动趋势</div>
+    <div class="wb-panel-h">${wbPTitle('trend', '员工流动趋势', 'blue')}
       <div class="wb-seg"><button class="${_dashFlowMonths === 6 ? 'active' : ''}" onclick="wbDashFlowRange(6)">近6个月</button><button class="${_dashFlowMonths === 12 ? 'active' : ''}" onclick="wbDashFlowRange(12)">近12个月</button></div>
     </div>${wbBarSvg(flowRows)}
-    <div class="wb-chart-legend"><span><i style="background:#3B82F6"></i>入职人数</span><span><i style="background:#F472B6"></i>离职人数</span></div>
-    ${!isDemo ? '<div class="wb-demo-note">按面试表入职/离职日期实时统计</div>' : ''}
+    <div class="wb-chart-legend"><span><i style="background:#2563EB"></i>入职人数</span><span><i style="background:#EC4899"></i>离职人数</span></div>
   </div>`;
-  // 今日待办：真实未完成待办优先，演示模式补齐到 8 条场景
+  // 今日待办：真实未完成待办优先，演示模式补齐场景
   let todoRows = [];
   if (isDemo) {
     todoRows = demo.todos.map((t, i) => ({ ...t, idx: i + 1, demo: true }));
     (todos || []).filter(t => !t.completed).forEach(t => {
       todoRows.unshift({ title: t.title, type: '待办事项', prio: t.priority || '中', who: auth.displayName || '我', due: t.dueDate || '待定', status: '待处理', st: 'wait', tab: 2, demo: false });
     });
-    todoRows = todoRows.slice(0, 8).map((t, i) => ({ ...t, idx: i + 1 }));
+    todoRows = todoRows.slice(0, 6).map((t, i) => ({ ...t, idx: i + 1 }));
   } else {
-    todoRows = (todos || []).filter(t => !t.completed).slice(0, 10).map((t, i) => ({
+    todoRows = (todos || []).filter(t => !t.completed).slice(0, 6).map((t, i) => ({
       idx: i + 1, title: t.title, type: '待办事项', prio: t.priority || '中',
       who: auth.displayName || '我', due: t.dueDate || '待定', status: '待处理', st: 'wait', tab: 2, id: t.id
     }));
   }
   const todoCard = `<div class="wb-panel">
-    <div class="wb-panel-h"><div class="wb-panel-title">${wbIco('check', 16)} 待办事项 <span style="font-size:12px;color:#1D4ED8;font-weight:700">(${todoRows.length})</span></div>
-      <button class="wb-panel-more" onclick="switchTab(2)">全部待办 ›</button></div>
-    ${todoRows.length ? `<div class="wb-notice-list" style="min-height:0">${todoRows.slice(0, 6).map(t => {
+    <div class="wb-panel-h">${wbPTitle('check', `待办事项 <span style="font-size:11px;color:#1D4ED8;font-weight:700">(${todoRows.length})</span>`, 'orange')}
+      <button class="wb-panel-more" onclick="switchTab(2)">全部 ›</button></div>
+    ${todoRows.length ? `<div class="wb-notice-list">${todoRows.map(t => {
       const overdue = !t.demo && t.due && t.due !== '待定' && t.due < today();
       return `<div class="wb-notice-row" onclick="switchTab(${t.tab})">
         <input type="checkbox" class="wb-check" ${t.id ? `onclick="event.stopPropagation();toggleTodo('${escapeHtml(t.id)}')"` : 'title="场景示例"'}>
         <span class="wb-status ${t.st}" style="padding:1px 6px">${escapeHtml(t.prio)}</span>
-        <span class="wb-notice-txt" title="${escapeHtml(t.title)}" style="${overdue ? 'color:#F04438' : ''}">${escapeHtml(t.title)}</span>
+        <span class="wb-notice-txt" title="${escapeHtml(t.title)}" style="${overdue ? 'color:#D92D20;font-weight:600' : ''}">${escapeHtml(t.title)}</span>
         <span class="wb-notice-date">${escapeHtml(t.due)}</span>
       </div>`;
-    }).join('')}</div>` : '<div style="text-align:center;color:#667085;padding:26px;font-size:13px">当前没有未完成待办，可在「待办事项」新增</div>'}
-    ${isDemo ? '<div class="wb-demo-note">含 HR 应用场景示例；真实未完成待办已自动排在前面</div>' : ''}
+    }).join('')}</div>` : '<div style="text-align:center;color:#667085;padding:22px;font-size:12px">当前没有未完成待办</div>'}
   </div>`;
-  // 即将到期提醒：真实取最近到期合同；演示模式补齐 5 类场景
+  // 即将到期提醒：真实取最近到期合同；演示模式补齐场景
   const sortedContract = (contracts || []).filter(c => c.endDate).map(c => ({ ...c, _end: wbNormDate(c.endDate) })).filter(c => c._end).sort((a, b) => a._end.localeCompare(b._end));
   const upcoming = isDemo ? demo.reminds.map((r, i) => (i === 0 && sortedContract[0] ? {
     ...r, sub: `${sortedContract[0].name} · ${sortedContract[0].dept || ''}`,
@@ -4789,91 +5363,92 @@ async function renderDashboard(ctx) {
     '培训证书到期': '<circle cx="12" cy="9" r="6"/><path d="M8.5 14.5L7 22l5-3 5 3-1.5-7.5"/>'
   };
   const remindCard = `<div class="wb-panel">
-    <div class="wb-panel-h"><div class="wb-panel-title">即将到期提醒 <span style="font-size:12px;color:var(--wb-blue2);font-weight:700">(${upcoming.length})</span></div><button class="wb-panel-more" onclick="switchTab(5)">查看全部 ›</button></div>
-    <div class="wb-remind-list">${upcoming.map(r => `<div class="wb-remind" onclick="switchTab(${r.tab || 5})">
-      <div class="wb-remind-ico ${r.cls}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E293B" stroke-width="2">${remindIcons[r.title] || '<circle cx="12" cy="12" r="9"/>'}</svg></div>
+    <div class="wb-panel-h">${wbPTitle('bell', `即将到期提醒 <span style="font-size:11px;color:#1D4ED8;font-weight:700">(${upcoming.length})</span>`, 'rose')}<button class="wb-panel-more" onclick="switchTab(5)">全部 ›</button></div>
+    <div class="wb-remind-list">${upcoming.slice(0, 5).map(r => `<div class="wb-remind" onclick="switchTab(${r.tab || 5})">
+      <div class="wb-remind-ico ${r.cls}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">${remindIcons[r.title] || '<circle cx="12" cy="12" r="9"/>'}</svg></div>
       <div class="wb-remind-body"><div class="wb-remind-title">${escapeHtml(r.title)}</div><div class="wb-remind-sub">${escapeHtml(r.sub)}</div></div>
       <span class="wb-days">${escapeHtml(r.days)}</span>
     </div>`).join('')}</div>
-    ${isDemo ? '<div class="wb-demo-note">第 1 条取真实最近到期合同，其余为提醒场景示例</div>' : '<div class="wb-demo-note">按劳动合同到期日升序排列</div>'}
   </div>`;
-  // 招聘进度概览：真实模式按最近有面试记录的月份统计
+  // 招聘进度概览（纵向漏斗）：真实模式按最近有面试记录的月份统计
   let funnel = demo.funnel, funnelMonth = '';
   if (!isDemo) {
     const months = [...new Set((interviews || []).map(iv => bMonthOf(iv.firstInterviewDate) || bMonthOf(iv.secondInterviewDate)).filter(Boolean))].sort().reverse();
     funnelMonth = months[0] || progressMonthStr();
     const f = wbRealFunnel(interviews, funnelMonth);
     funnel = [
-      { name: '简历', num: f.resume, pct: '—', dir: 'flat', ico: 'resume', tab: 1 },
-      { name: '初试', num: f.first, pct: '—', dir: 'flat', ico: 'clock', tab: 1 },
-      { name: '复试', num: f.second, pct: '—', dir: 'flat', ico: 'second', tab: 1 },
-      { name: 'Offer', num: f.offer, pct: '—', dir: 'flat', ico: 'offer', tab: 4 },
-      { name: '已入职', num: f.onboard, pct: '—', dir: 'flat', ico: 'onboard', tab: 4 }
+      { name: '简历', num: f.resume, pct: '—', dir: 'flat', ico: 'resume', cls: 'blue', tab: 1 },
+      { name: '初试', num: f.first, pct: '—', dir: 'flat', ico: 'clock', cls: 'purple', tab: 1 },
+      { name: '复试', num: f.second, pct: '—', dir: 'flat', ico: 'second', cls: 'orange', tab: 1 },
+      { name: 'Offer', num: f.offer, pct: '—', dir: 'flat', ico: 'offer', cls: 'rose', tab: 4 },
+      { name: '已入职', num: f.onboard, pct: '—', dir: 'flat', ico: 'onboard', cls: 'green', tab: 4 }
     ];
   }
+  const funnelMax = Math.max(1, ...funnel.map(x => x.num));
   const funnelCard = `<div class="wb-panel">
-    <div class="wb-panel-h"><div class="wb-panel-title">招聘进度概览</div><div style="display:flex;align-items:center;gap:8px"><span style="font-size:11px;color:var(--wb-muted)">${isDemo ? '本月' : (funnelMonth || '本月')}</span><button class="wb-panel-more" onclick="switchTab(1)">查看详情 ›</button></div></div>
-    <div class="wb-funnel">${funnel.map((s, i) => `${i > 0 ? '<span class="wb-funnel-arrow">›</span>' : ''}<div class="wb-funnel-step" onclick="switchTab(${s.tab})">
-      <div class="wb-fs-ico">${wbIco(s.ico, 15)}</div>
-      <div class="wb-fs-name">${s.name}</div><div class="wb-fs-num">${s.num}</div>
-      <div class="wb-fs-trend">较上月 <span class="${s.dir === 'up' ? 'up' : s.dir === 'down' ? 'down' : ''}">${s.pct}</span></div>
+    <div class="wb-panel-h">${wbPTitle('resume', '招聘进度概览', 'purple')}<div style="display:flex;align-items:center;gap:6px"><span style="font-size:10px;color:#667085">${isDemo ? '本月' : (funnelMonth || '本月')}</span><button class="wb-panel-more" onclick="switchTab(1)">详情 ›</button></div></div>
+    <div class="wb-funnel">${funnel.map(s => `<div class="wb-fv-row" onclick="switchTab(${s.tab})">
+      <div class="wb-fv-ico" style="background:${wbDeep(s.cls)}">${wbIco(s.ico, 12)}</div>
+      <div class="wb-fv-main">
+        <div class="wb-fv-top"><span class="wb-fv-name">${s.name}</span><span class="wb-fv-num">${s.num}</span></div>
+        <div class="wb-fv-track"><div class="wb-fv-fill" style="width:${Math.max(6, Math.round(s.num / funnelMax * 100))}%;background:${wbDeep(s.cls)}"></div></div>
+      </div>
+      <span class="wb-fv-pct">${s.pct === '—' ? '' : `<span class="${s.dir === 'up' ? 'up' : s.dir === 'down' ? 'down' : ''}">${s.pct}</span>`}</span>
     </div>`).join('')}</div>
-    ${isDemo ? '<div class="wb-demo-note">招聘漏斗场景示例；点击任一步骤可直达「招聘管理」对应子模块</div>' : '<div class="wb-demo-note">按面试表最近有记录月份统计，点击可进入招聘管理核对</div>'}
   </div>`;
   // 本月生日员工
   const birthCard = `<div class="wb-panel">
-    <div class="wb-panel-h"><div class="wb-panel-title">${wbIco('gift', 16)} 本月生日员工 <span style="font-size:12px;color:#1D4ED8;font-weight:700">(${demo.birthdays.length})</span></div><button class="wb-panel-more" onclick="switchTab(9)">查看全部 ›</button></div>
-    <div class="wb-birth-grid">${demo.birthdays.map((b, i) => `<div class="wb-birth-item" onclick="showToast('员工生日关怀：${escapeHtml(b.name)}（${b.date}）')">
-      <div class="wb-avatar">${escapeHtml(b.name.slice(0, 1))}</div>
+    <div class="wb-panel-h">${wbPTitle('gift', `本月生日员工 <span style="font-size:11px;color:#1D4ED8;font-weight:700">(${demo.birthdays.length})</span>`, 'rose')}<button class="wb-panel-more" onclick="switchTab(9)">全部 ›</button></div>
+    <div class="wb-birth-grid">${demo.birthdays.slice(0, 6).map((b, i) => `<div class="wb-birth-item" onclick="showToast('员工生日关怀：${escapeHtml(b.name)}（${b.date}）')">
+      <div class="wb-avatar" style="background:${wbAvColor(b.name)}">${escapeHtml(b.name.slice(0, 1))}</div>
       <div class="wb-birth-name">${escapeHtml(b.name)}</div><div class="wb-birth-date">${b.date}</div>
     </div>`).join('')}</div>
-    <div class="wb-demo-note">员工档案暂无生日字段，当前为员工关怀场景示例</div>
   </div>`;
   // 员工绩效 TOP5
   const top5Card = `<div class="wb-panel">
-    <div class="wb-panel-h"><div class="wb-panel-title">员工绩效 TOP5</div><button class="wb-panel-more" onclick="switchTab(13)">查看全部 ›</button></div>
-    <table class="wb-table"><thead><tr><th style="width:30px">#</th><th>姓名</th><th>部门</th><th>绩效评分</th><th>核心成绩</th><th>操作</th></tr></thead><tbody>
+    <div class="wb-panel-h">${wbPTitle('offer', '员工绩效 TOP5', 'amber')}<button class="wb-panel-more" onclick="switchTab(13)">全部 ›</button></div>
+    <table class="wb-table"><thead><tr><th style="width:26px">#</th><th>姓名</th><th>部门</th><th>评分</th><th>核心成绩</th><th style="width:34px">操作</th></tr></thead><tbody>
       ${demo.top5.map((p, i) => `<tr><td><span class="wb-rank ${i === 0 ? 'r1' : i === 1 ? 'r2' : i === 2 ? 'r3' : ''}">${i + 1}</span></td>
-        <td style="font-weight:600"><span class="wb-mini-avatar">${escapeHtml(p.name.slice(0, 1))}</span>${escapeHtml(p.name)}</td>
-        <td>${escapeHtml(p.dept)}</td><td><span class="wb-score">${p.score}</span></td><td>${escapeHtml(p.core)}</td><td><button class="wb-panel-more" onclick="switchTab(${p.tab})">查看</button></td></tr>`).join('')}
+        <td style="font-weight:600"><span class="wb-mini-avatar" style="background:${wbAvColor(p.name)}">${escapeHtml(p.name.slice(0, 1))}</span>${escapeHtml(p.name)}</td>
+        <td>${escapeHtml(p.dept)}</td><td><span class="wb-score">${p.score}</span></td><td style="max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${escapeHtml(p.core)}">${escapeHtml(p.core)}</td><td><button class="wb-panel-more" onclick="switchTab(${p.tab})">查看</button></td></tr>`).join('')}
     </tbody></table>
-    <div class="wb-demo-note">绩效考核场景示例（可在「绩效管理」查看考核办法）</div>
   </div>`;
   // 最近入职员工：真实取合同台账最近入职日期
   const recent = [...employees].filter(e => e._ed).sort((a, b) => b._ed.localeCompare(a._ed)).slice(0, 5);
   const recentCard = `<div class="wb-panel">
-    <div class="wb-panel-h"><div class="wb-panel-title">最近入职员工</div><button class="wb-panel-more" onclick="switchTab(9)">查看全部 ›</button></div>
+    <div class="wb-panel-h">${wbPTitle('entry', '最近入职员工', 'green')}<button class="wb-panel-more" onclick="switchTab(9)">全部 ›</button></div>
     ${recent.length ? `<table class="wb-table"><thead><tr><th>姓名</th><th>部门</th><th>入职日期</th><th>状态</th></tr></thead><tbody>
-      ${recent.map((e, i) => `<tr><td style="font-weight:600"><span class="wb-mini-avatar">${escapeHtml(String(e.name || '').slice(0, 1))}</span>${escapeHtml(e.name)}</td>
+      ${recent.map((e, i) => `<tr><td style="font-weight:600"><span class="wb-mini-avatar" style="background:${wbAvColor(e.name)}">${escapeHtml(String(e.name || '').slice(0, 1))}</span>${escapeHtml(e.name)}</td>
         <td>${escapeHtml(e.dept || '-')}</td><td>${e._ed}</td><td><span class="wb-status doing">${wbNormDate(e.endDate) >= today() ? '在岗' : '待确认'}</span></td></tr>`).join('')}
-    </tbody></table>` : '<div style="text-align:center;color:var(--wb-muted);padding:26px;font-size:13px">暂无入职日期记录</div>'}
-    <div class="wb-demo-note">取自劳动合同台账入职日期（实时）</div>
+    </tbody></table>` : '<div style="text-align:center;color:#667085;padding:22px;font-size:12px">暂无入职日期记录</div>'}
   </div>`;
-  // 欢迎横幅 Banner（线框规范②）
+  // 欢迎横幅（紧凑单行：问候 + 数据口径 + 模式切换）
   const banner = `<div class="wb-banner">
     <div style="position:relative;z-index:1">
       <h2>${wbGreeting()}</h2>
-      <p>今日有 ${realPending} 项待办事项、${sortedContract.length} 份劳动合同在台账中，把每一件人事事务都安排妥当。</p>
+      <p>今日有 ${realPending} 项待办、${sortedContract.length} 份劳动合同在台账；${isDemo ? '在职/部门/司龄/合同到期/最近入职为真实数据，其余为 HR 场景示例' : '全部模块按当前数据库实时统计'}。</p>
     </div>
     <svg class="wb-banner-art" viewBox="0 0 420 120" fill="none" stroke="#2563EB" stroke-width="1.2">
       <path d="M0 100h420M0 78h420M0 56h420M0 34h420"/>
       <path d="M40 100V50l30-18 30 18v50M110 100V30h50v70M170 100V58l28-16 28 16v42M235 100V20h44v80M290 100V64l26-14 26 14v36M352 100V40h52v60"/>
-      <path d="M0 112c60-18 110-18 170 0s110 18 170 0 80-18 80-18"/>
       <circle cx="330" cy="28" r="14"/><circle cx="330" cy="28" r="24"/>
     </svg>
-    <div class="wb-banner-tag">${wbIco('calendar', 14)} ${today()} · ${escapeHtml(document.getElementById('wbWeekStr') ? document.getElementById('wbWeekStr').textContent : '')}</div>
+    <div class="wb-banner-right">
+      <div class="wb-seg"><button class="${isDemo ? 'active' : ''}" onclick="wbDashSetMode('demo')">场景演示</button><button class="${!isDemo ? 'active' : ''}" onclick="wbDashSetMode('real')">真实数据</button></div>
+      <span class="wb-banner-tag">${wbIco('calendar', 13)} ${today()} · ${escapeHtml(document.getElementById('wbWeekStr') ? document.getElementById('wbWeekStr').textContent : '')}</span>
+    </div>
   </div>`;
-  // 业务趋势双折线（线框规范④）
+  // 业务趋势双折线
   const curSeries = wbDailyTrend(interviews, _dashTrendDays, 0);
   const prevSeries = wbDailyTrend(interviews, _dashTrendDays, _dashTrendDays);
   const lineCard = `<div class="wb-panel">
-    <div class="wb-panel-h"><div class="wb-panel-title">业务趋势</div>
+    <div class="wb-panel-h">${wbPTitle('trend', '业务趋势', 'indigo')}
       <div class="wb-seg"><button class="${_dashTrendDays === 7 ? 'active' : ''}" onclick="wbDashTrendRange(7)">近7天</button><button class="${_dashTrendDays === 30 ? 'active' : ''}" onclick="wbDashTrendRange(30)">近30天</button></div>
     </div>
     ${wbLineSvg(curSeries.map(x => x.val), prevSeries.map(x => x.val), curSeries.map(x => x.label))}
     <div class="wb-chart-legend"><span><i style="background:#2563EB"></i>本周期面试</span><span><i style="background:#98A2B3"></i>上周期面试</span></div>
   </div>`;
-  // 系统公告列表（线框规范⑥）
+  // 系统公告列表
   const notices = (todos || []).filter(t => !t.completed).slice(0, 3).map(t => ({
     txt: t.title, date: (t.dueDate || '今日').slice(5) || '今日', unread: true, tab: 2
   })).concat(sortedContract.slice(0, 2).map(c => ({
@@ -4883,55 +5458,52 @@ async function renderDashboard(ctx) {
     demo.reminds.slice(0, 5 - notices.length).forEach(r => notices.push({ txt: r.title + '：' + r.sub, date: '12-' + String(20 + notices.length), unread: false, tab: r.tab || 5 }));
   }
   const noticeCard = `<div class="wb-panel">
-    <div class="wb-panel-h"><div class="wb-panel-title">${wbIco('bell', 16)} 系统公告</div><button class="wb-panel-more" onclick="switchTab(14)">更多 ›</button></div>
-    <div class="wb-notice-list">${notices.map(n => `<div class="wb-notice-row" onclick="switchTab(${n.tab})">
+    <div class="wb-panel-h">${wbPTitle('bell', '系统公告', 'cyan')}<button class="wb-panel-more" onclick="switchTab(14)">更多 ›</button></div>
+    <div class="wb-notice-list">${notices.slice(0, 5).map(n => `<div class="wb-notice-row" onclick="switchTab(${n.tab})">
       <span class="wb-notice-dot ${n.unread ? '' : 'read'}"></span>
       <span class="wb-notice-txt" title="${escapeHtml(n.txt)}">${escapeHtml(n.txt)}</span>
       <span class="wb-notice-date">${escapeHtml(n.date)}</span>
     </div>`).join('')}</div>
   </div>`;
-  // 快捷入口宫格 4×2（线框规范⑧）
+  // 快捷入口宫格 4×2（每项深色图标徽章）
   const quickItems = [
-    { name: '招聘管理', ico: 'users', tab: 1 }, { name: '员工管理', ico: 'users', tab: 9 },
-    { name: '考勤管理', ico: 'clock', tab: 10 }, { name: '薪酬管理', ico: 'card', tab: 11 },
-    { name: '培训发展', ico: 'book', tab: 12 }, { name: '绩效管理', ico: 'trend', tab: 13 },
-    { name: '待办事项', ico: 'check', tab: 2 }, { name: '数据报表', ico: 'chart', tab: 14 }
+    { name: '招聘管理', ico: 'users', cls: 'blue', tab: 1 }, { name: '员工管理', ico: 'users', cls: 'green', tab: 9 },
+    { name: '考勤管理', ico: 'clock', cls: 'purple', tab: 10 }, { name: '薪酬管理', ico: 'card', cls: 'orange', tab: 11 },
+    { name: '培训发展', ico: 'book', cls: 'cyan', tab: 12 }, { name: '绩效管理', ico: 'trend', cls: 'rose', tab: 13 },
+    { name: '待办事项', ico: 'check', cls: 'amber', tab: 2 }, { name: '数据报表', ico: 'chart', cls: 'indigo', tab: 14 }
   ];
   const quickCard = `<div class="wb-panel">
-    <div class="wb-panel-h"><div class="wb-panel-title">快捷入口</div><button class="wb-panel-more" onclick="switchTab(15)">配置 ›</button></div>
-    <div class="wb-quick-grid">${quickItems.map(q => `<div class="wb-quick-item" onclick="switchTab(${q.tab})">${wbIco(q.ico, 24)}<span>${q.name}</span></div>`).join('')}</div>
+    <div class="wb-panel-h">${wbPTitle('gear', '快捷入口', 'indigo')}<button class="wb-panel-more" onclick="switchTab(15)">配置 ›</button></div>
+    <div class="wb-quick-grid">${quickItems.map(q => `<div class="wb-quick-item" onclick="switchTab(${q.tab})"><span class="wb-qi-ico" style="background:${wbDeep(q.cls)}">${wbIco(q.ico, 15)}</span><span>${q.name}</span></div>`).join('')}</div>
   </div>`;
-  // 本月数据概览 + 迷你趋势线（线框规范⑨）
+  // 本月数据概览（横向迷你条 + sparkline）
   const mThis = today().slice(0, 7);
   const ivThisMonth = (interviews || []).filter(iv => bMonthOf(iv.firstInterviewDate) === mThis || bMonthOf(iv.secondInterviewDate) === mThis).length;
   const flow6 = wbRealFlow(interviews, 6);
   const miniRows = [
-    { val: ivThisMonth, name: '本月面试人次', spark: wbDailyTrend(interviews, 7).map(x => x.val), color: '#2563EB' },
-    { val: realOnboard, name: '本月入职人数', spark: flow6.map(x => x.inVal), color: '#12B76A' },
-    { val: realPending, name: '待处理事项', spark: flow6.map(x => x.outVal), color: '#F79009' }
+    { val: ivThisMonth, name: '本月面试人次', spark: wbDailyTrend(interviews, 7).map(x => x.val), color: '#2563EB', ico: 'users', cls: 'blue' },
+    { val: realOnboard, name: '本月入职人数', spark: flow6.map(x => x.inVal), color: '#10B981', ico: 'entry', cls: 'green' },
+    { val: realPending, name: '待处理事项', spark: flow6.map(x => x.outVal), color: '#F97316', ico: 'check', cls: 'orange' }
   ];
-  const miniCard = `<div class="wb-panel">
-    <div class="wb-panel-h"><div class="wb-panel-title">本月数据概览</div><button class="wb-panel-more" onclick="switchTab(14)">更多 ›</button></div>
-    <div class="wb-mini-list">${miniRows.map(r => `<div class="wb-mini-row"><div class="wb-mini-info"><div class="wb-mini-val">${r.val}</div><div class="wb-mini-name">${r.name}</div></div>${wbSparkSvg(r.spark, r.color)}</div>`).join('')}</div>
-  </div>`;
-  // 顶部模式说明条
-  const modeBar = `<div class="wb-scene-hero" style="padding:10px 16px">
-    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-      <span class="wb-demo-note" style="margin:0;border:none;background:${isDemo ? '#EEF4FF' : '#E8F8F0'};color:${isDemo ? '#1D4ED8' : '#067647'}">${isDemo ? '场景演示模式：在职人数、部门结构、司龄、合同到期、最近入职、业务趋势为真实数据；其余按 HR 应用场景示例填充' : '真实数据模式：全部模块按当前数据库实时统计'}</span>
-    </div>
-    <div class="wb-seg"><button class="${isDemo ? 'active' : ''}" onclick="wbDashSetMode('demo')">场景演示</button><button class="${!isDemo ? 'active' : ''}" onclick="wbDashSetMode('real')">真实数据</button></div>
+  const miniCard = `<div class="wb-panel wb-mini-strip">
+    <div class="wb-panel-h" style="margin-bottom:0">${wbPTitle('chart', '本月数据概览', 'teal')}<button class="wb-panel-more" onclick="switchTab(14)">更多 ›</button></div>
+    <div class="wb-mini-inline">${miniRows.map(r => `<div class="wb-mini-cell">
+      <span class="wb-qi-ico" style="background:${wbDeep(r.cls)}">${wbIco(r.ico, 15)}</span>
+      <div class="wb-mini-info"><div class="wb-mini-val">${r.val}</div><div class="wb-mini-name">${r.name}</div></div>
+      ${wbSparkSvg(r.spark, r.color)}
+    </div>`).join('')}</div>
   </div>`;
   wbCrumb('工作台总览', `<button class="wb-crumb-btn" onclick="wbDashSetMode('${isDemo ? 'real' : 'demo'}')">${wbIco('trend', 13)} ${isDemo ? '切真实数据' : '切场景演示'}</button>`);
   document.getElementById('moduleContent').innerHTML = `<div class="wb-dash">
-    ${banner}${modeBar}${kpiHtml}
-    <div class="wb-chart-row">${lineCard}${wbRenderStructCard(employees, positions, demo)}${noticeCard}</div>
-    <div class="wb-bottom-row">${todoCard}${quickCard}${miniCard}</div>
-    <div class="wb-grid-3">${flowCard}${wbRenderSeniorityCard(employees, demo)}${remindCard}</div>
-    <div class="wb-grid-bot">${funnelCard}${birthCard}</div>
-    <div class="wb-grid-pair">${top5Card}${recentCard}</div>
+    ${banner}${kpiHtml}
+    <div class="wb-row wb-row-a">${lineCard}${wbRenderStructCard(employees, positions, demo)}${todoCard}${quickCard}</div>
+    <div class="wb-row wb-row-b">${flowCard}${wbRenderSeniorityCard(employees, demo)}${funnelCard}${remindCard}</div>
+    <div class="wb-row wb-row-c">${top5Card}${recentCard}${birthCard}${noticeCard}</div>
+    ${miniCard}
   </div>`;
   const nc = document.getElementById('wbNoticeCount');
   if (nc) nc.textContent = String(realPending + (isDemo ? 8 : 0));
+  wbFitModule();
 }
 function wbDashSetMode(m) { _dashMode = m; if (_dashCtx) renderDashboard(_dashCtx); }
 function wbDashStructDim(d) { _dashStructDim = d; if (_dashCtx) renderDashboard(_dashCtx); }
@@ -4940,24 +5512,30 @@ function wbDashTrendRange(n) { _dashTrendDays = n; if (_dashCtx) renderDashboard
 
 // ==================== 场景菜单页（组织架构 / 员工管理 / 考勤 / 薪酬 / 培训 / 绩效 / 报表 / 设置） ====================
 let _wbEmpPage = 1;
-function wbSceneHead(title, desc, tag, extra) {
-  return `<div class="wb-scene-hero"><div><h2>${title}</h2><p>${desc}</p></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">${extra || ''}<span class="wb-panel-tag">${tag}</span></div></div>`;
+function wbSceneHead(title, desc, tag, extra, ico, cls) {
+  return `<div class="wb-scene-hero"><div class="wb-hero-left"><span class="wb-hero-ico" style="background:${wbDeep(cls)}">${wbIco(ico || 'chart', 21)}</span><div><h2>${title}</h2><p>${desc}</p></div></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">${extra || ''}<span class="wb-panel-tag">${tag}</span></div></div>`;
 }
 function wbSceneStats(list) {
-  return `<div class="wb-scene-grid" style="margin-bottom:14px">${list.map(s => `<div class="wb-scene-stat"><div class="s-label">${s.label}</div><div class="s-val">${s.val}</div><div class="s-sub">${s.sub}</div></div>`).join('')}</div>`;
+  return `<div class="wb-scene-grid" style="margin-bottom:12px">${list.map((s, i) => {
+    const cls = s.cls || ['blue', 'green', 'purple', 'orange', 'cyan', 'rose', 'indigo', 'teal'][i % 8];
+    return `<div class="wb-scene-stat" style="border-left-color:${wbDeepSolid(cls)}">
+      <div class="s-ico" style="background:${wbDeep(cls)}">${wbIco(s.ico || 'chart', 19)}</div>
+      <div class="s-body"><div class="s-label">${s.label}</div><div class="s-val">${s.val}</div><div class="s-sub">${s.sub || ''}</div></div>
+    </div>`;
+  }).join('')}</div>`;
 }
 function wbEmployeeRows(q) {
   const emps = wbUniqueContracts((window._dashData || {}).contracts);
   const kw = String(q || '').trim().toLowerCase();
   const list = emps.filter(e => !kw || [e.name, e.dept, e.signUnit, e.notes].some(v => String(v || '').toLowerCase().includes(kw)))
     .sort((a, b) => (b._ed || '').localeCompare(a._ed || ''));
-  const size = 30, pages = Math.max(1, Math.ceil(list.length / size));
+  const size = 12, pages = Math.max(1, Math.ceil(list.length / size));
   _wbEmpPage = Math.min(Math.max(1, _wbEmpPage), pages);
   const slice = list.slice((_wbEmpPage - 1) * size, _wbEmpPage * size);
   return {
     count: list.length, pages, page: _wbEmpPage,
     html: slice.map((e, i) => `<tr><td>${(i + 1) + (_wbEmpPage - 1) * size}</td>
-      <td style="font-weight:600"><span class="wb-mini-avatar">${escapeHtml(String(e.name || '').slice(0, 1))}</span>${escapeHtml(e.name)}</td>
+      <td style="font-weight:600"><span class="wb-mini-avatar" style="background:${wbAvColor(e.name)}">${escapeHtml(String(e.name || '').slice(0, 1))}</span>${escapeHtml(e.name)}</td>
       <td>${escapeHtml(e.dept || '-')}</td><td>${escapeHtml(e.signUnit || '-')}</td>
       <td>${e._ed || wbNormDate(e.entryDate) || '-'}</td><td>${wbNormDate(e.endDate) || '-'}</td>
       <td><span class="wb-status ${wbNormDate(e.endDate) >= today() ? 'done' : 'wait'}">${wbNormDate(e.endDate) >= today() ? '合同有效' : '待续签'}</span></td>
@@ -4984,12 +5562,12 @@ function renderScenePage(idx, ctx) {
     employees.forEach(e => { const d = e.dept || '未分配'; deptMap[d] = (deptMap[d] || 0) + 1; });
     const depts = Object.entries(deptMap).sort((a, b) => b[1] - a[1]);
     const hc = (positions || []).reduce((s, p) => s + (parseInt(p.headcount, 10) || 0), 0);
-    box.innerHTML = `<div class="wb-dash">${wbSceneHead('组织架构', '部门编制、岗位归属与在岗人数一图掌握', '真实数据')}
+    box.innerHTML = `<div class="wb-dash">${wbSceneHead('组织架构', '部门编制、岗位归属与在岗人数一图掌握', '真实数据', '', 'org', 'blue')}
       ${wbSceneStats([
-        { label: '部门数量', val: depts.length, sub: '按劳动合同部门字段统计' },
-        { label: '在职员工', val: employees.length, sub: '合同台账按姓名去重' },
-        { label: '在招岗位', val: (positions || []).length, sub: '招聘看板岗位表' },
-        { label: '招聘需求合计', val: hc, sub: '岗位需求人数合计' }
+        { label: '部门数量', val: depts.length, sub: '按劳动合同部门字段统计', ico: 'org', cls: 'blue' },
+        { label: '在职员工', val: employees.length, sub: '合同台账按姓名去重', ico: 'users', cls: 'green' },
+        { label: '在招岗位', val: (positions || []).length, sub: '招聘看板岗位表', ico: 'resume', cls: 'purple' },
+        { label: '招聘需求合计', val: hc, sub: '岗位需求人数合计', ico: 'chart', cls: 'orange' }
       ])}
       <div class="wb-grid-pair">
         <div class="wb-panel"><div class="wb-panel-h"><div class="wb-panel-title">部门人员分布</div><span class="wb-panel-tag">实时</span></div>
@@ -5005,24 +5583,24 @@ function renderScenePage(idx, ctx) {
     _wbEmpPage = 1;
     const init = wbEmployeeRows('');
     box.innerHTML = `<div class="wb-dash">${wbSceneHead('员工管理', '员工花名册、入职档案与合同状态统一查询', '真实数据',
-      `<div class="wb-search" style="max-width:260px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input id="filtEmployee" placeholder="搜索姓名 / 部门 / 签订单位" oninput="wbRenderEmployeeTable()"></div>`)}
+      `<div class="wb-search" style="max-width:260px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input id="filtEmployee" placeholder="搜索姓名 / 部门 / 签订单位" oninput="wbRenderEmployeeTable()"></div>`, 'users', 'green')}
       ${wbSceneStats([
-        { label: '在册员工', val: employees.length, sub: '合同台账按姓名去重' },
-        { label: '覆盖部门', val: new Set(employees.map(e => e.dept || '未分配')).size, sub: '真实部门字段' },
-        { label: '签约主体', val: new Set(employees.map(e => e.signUnit || '').filter(Boolean)).size, sub: '满辰科技 / 亿企查等' },
-        { label: '跟进中新人', val: (hires || []).length, sub: '新人随访模块' }
+        { label: '在册员工', val: employees.length, sub: '合同台账按姓名去重', ico: 'users', cls: 'blue' },
+        { label: '覆盖部门', val: new Set(employees.map(e => e.dept || '未分配')).size, sub: '真实部门字段', ico: 'org', cls: 'cyan' },
+        { label: '签约主体', val: new Set(employees.map(e => e.signUnit || '').filter(Boolean)).size, sub: '满辰科技 / 亿企查等', ico: 'file', cls: 'indigo' },
+        { label: '跟进中新人', val: (hires || []).length, sub: '新人随访模块', ico: 'card', cls: 'green' }
       ])}
       <div class="wb-panel"><div class="wb-panel-h"><div class="wb-panel-title">员工花名册</div><span id="wbEmpPageInfo" style="font-size:12px;color:var(--wb-muted)">共 ${init.count} 人 · 第 1 / ${init.pages} 页</span></div>
         <table class="wb-table" id="wbEmpTable"><thead><tr><th style="width:32px">#</th><th>姓名</th><th>部门</th><th>签订单位</th><th>入职日期</th><th>合同到期</th><th>状态</th><th>操作</th></tr></thead><tbody id="wbEmpTableBody">${init.html}</tbody></table>
         <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px"><button class="btn btn-outline btn-sm" onclick="wbEmpSetPage(_wbEmpPage-1)">上一页</button><button class="btn btn-outline btn-sm" onclick="wbEmpSetPage(_wbEmpPage+1)">下一页</button></div>
       </div></div>`;
   } else if (idx === 10) {
-    box.innerHTML = `<div class="wb-dash">${wbSceneHead('考勤管理', '打卡工时、异常核对与政策合规跟踪', '场景示例')}
+    box.innerHTML = `<div class="wb-dash">${wbSceneHead('考勤管理', '打卡工时、异常核对与政策合规跟踪', '场景示例', '', 'clock', 'purple')}
       ${wbSceneStats([
-        { label: '本月出勤率', val: '96.2%', sub: '场景示例' },
-        { label: '迟到 / 早退', val: '8 人次', sub: '场景示例' },
-        { label: '请假审批', val: '12 人次', sub: '场景示例' },
-        { label: '加班工时', val: '46 小时', sub: '场景示例' }
+        { label: '本月出勤率', val: '96.2%', sub: '场景示例', ico: 'clock', cls: 'green' },
+        { label: '迟到 / 早退', val: '8 人次', sub: '场景示例', ico: 'clock', cls: 'orange' },
+        { label: '请假审批', val: '12 人次', sub: '场景示例', ico: 'calendar', cls: 'purple' },
+        { label: '加班工时', val: '46 小时', sub: '场景示例', ico: 'clock', cls: 'cyan' }
       ])}
       <div class="wb-grid-pair">
         <div class="wb-panel"><div class="wb-panel-h"><div class="wb-panel-title">考勤异常待核对</div><span class="wb-panel-tag">场景示例</span></div>
@@ -5035,12 +5613,12 @@ function renderScenePage(idx, ctx) {
           </div><div class="wb-demo-note">考勤明细未接入打卡系统，当前为 HR 场景示例</div></div>
       </div></div>`;
   } else if (idx === 11) {
-    box.innerHTML = `<div class="wb-dash">${wbSceneHead('薪酬管理', '工资表进度、社保夯实率与穿透诊断', '场景示例')}
+    box.innerHTML = `<div class="wb-dash">${wbSceneHead('薪酬管理', '工资表进度、社保夯实率与穿透诊断', '场景示例', '', 'card', 'orange')}
       ${wbSceneStats([
-        { label: '本月工资表', val: '待复核', sub: '场景示例' },
-        { label: '社保夯实率', val: '92.5%', sub: '基数与实缴一致性' },
-        { label: '待核对人员', val: '11 人', sub: '穿透诊断异常' },
-        { label: '发薪日', val: '每月 15 日', sub: '场景示例' }
+        { label: '本月工资表', val: '待复核', sub: '场景示例', ico: 'card', cls: 'blue' },
+        { label: '社保夯实率', val: '92.5%', sub: '基数与实缴一致性', ico: 'chart', cls: 'green' },
+        { label: '待核对人员', val: '11 人', sub: '穿透诊断异常', ico: 'help', cls: 'orange' },
+        { label: '发薪日', val: '每月 15 日', sub: '场景示例', ico: 'calendar', cls: 'purple' }
       ])}
       <div class="wb-grid-pair">
         <div class="wb-panel"><div class="wb-panel-h"><div class="wb-panel-title">薪酬发放流程</div><span class="wb-panel-tag">场景示例</span></div>
@@ -5053,8 +5631,13 @@ function renderScenePage(idx, ctx) {
           </div><div class="wb-demo-note">社保明细需对接外部台账，当前展示诊断应用场景</div></div>
       </div></div>`;
   } else if (idx === 12) {
-    box.innerHTML = `<div class="wb-dash">${wbSceneHead('培训发展', '新员工带教、月度培训计划与证书到期跟踪', '场景示例')}
-      ${wbSceneStats([{ label: '本月培训场次', val: 4, sub: '场景示例' }, { label: '参训人次', val: 38, sub: '场景示例' }, { label: '带教新人', val: (hires || []).length, sub: '真实随访人数' }, { label: '证书即将到期', val: 3, sub: '场景示例' }])}
+    box.innerHTML = `<div class="wb-dash">${wbSceneHead('培训发展', '新员工带教、月度培训计划与证书到期跟踪', '场景示例', '', 'book', 'cyan')}
+      ${wbSceneStats([
+        { label: '本月培训场次', val: 4, sub: '场景示例', ico: 'book', cls: 'blue' },
+        { label: '参训人次', val: 38, sub: '场景示例', ico: 'users', cls: 'green' },
+        { label: '带教新人', val: (hires || []).length, sub: '真实随访人数', ico: 'card', cls: 'purple' },
+        { label: '证书即将到期', val: 3, sub: '场景示例', ico: 'file', cls: 'orange' }
+      ])}
       <div class="wb-panel"><div class="wb-panel-h"><div class="wb-panel-title">培训计划与执行</div><span class="wb-panel-tag">场景示例</span></div>
         <table class="wb-table"><thead><tr><th>课程 / 主题</th><th>对象</th><th>讲师</th><th>时间</th><th>状态</th></tr></thead><tbody>
           ${[['新员工入职引导','本月新人','张丽雯','12-10','已完成'],['财税合规与开票规范','会计部','宋倩倩','12-18','已完成'],['销售沟通与回款管理','销售部','罗晴','12-26','进行中'],['劳动合同与用工风险','全体主管','王燕','01-08','待安排']].map(r => `<tr><td style="font-weight:600">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><span class="wb-status ${r[4] === '已完成' ? 'done' : r[4] === '进行中' ? 'doing' : 'new'}">${r[4]}</span></td></tr>`).join('')}
@@ -5064,7 +5647,7 @@ function renderScenePage(idx, ctx) {
       { name: 'S（卓越）', value: 8 }, { name: 'A（优秀）', value: 26 },
       { name: 'B（达标）', value: 84 }, { name: 'C（待改进）', value: 22 }, { name: 'D（不达标）', value: 8 }
     ];
-    box.innerHTML = `<div class="wb-dash">${wbSceneHead('绩效管理', '考核分布、核心成绩与改进追踪', '场景示例')}
+    box.innerHTML = `<div class="wb-dash">${wbSceneHead('绩效管理', '考核分布、核心成绩与改进追踪', '场景示例', '', 'trend', 'rose')}
       <div class="wb-grid-pair">
         <div class="wb-panel"><div class="wb-panel-h"><div class="wb-panel-title">绩效等级分布</div><span class="wb-panel-tag">场景示例</span></div>
           <div class="wb-donut-wrap">${wbDonutSvg(dist, 148, '参评人数')}<div class="wb-legend">${dist.map((d, i) => `<div class="wb-legend-row"><span class="wb-legend-dot" style="background:${WB_PALETTE[i]}"></span><span class="wb-legend-name">${d.name}</span><span class="wb-legend-val">${d.value}</span></div>`).join('')}</div></div></div>
@@ -5076,12 +5659,12 @@ function renderScenePage(idx, ctx) {
   } else if (idx === 14) {
     const emps = employees.length, ivs = (interviews || []).length;
     box.innerHTML = `<div class="wb-dash">${wbSceneHead('数据报表', '人力、招聘与流动数据汇总，一键导出核对', '真实数据',
-      `<button class="btn btn-primary btn-sm" onclick="exportData()">导出全量数据</button>`)}
+      `<button class="btn btn-primary btn-sm" onclick="exportData()">导出全量数据</button>`, 'chart', 'indigo')}
       ${wbSceneStats([
-        { label: '在册员工', val: emps, sub: '合同台账去重' },
-        { label: '面试记录', val: ivs, sub: '面试管理全量' },
-        { label: '招聘进度行', val: (ctx.progress || []).length, sub: '当月前招聘进度' },
-        { label: '跟进中新人', val: (hires || []).length, sub: '新人随访全量' }
+        { label: '在册员工', val: emps, sub: '合同台账去重', ico: 'users', cls: 'blue' },
+        { label: '面试记录', val: ivs, sub: '面试管理全量', ico: 'users', cls: 'purple' },
+        { label: '招聘进度行', val: (ctx.progress || []).length, sub: '当月前招聘进度', ico: 'chart', cls: 'orange' },
+        { label: '跟进中新人', val: (hires || []).length, sub: '新人随访全量', ico: 'card', cls: 'green' }
       ])}
       <div class="wb-grid-pair">
         <div class="wb-panel"><div class="wb-panel-h"><div class="wb-panel-title">各部门人力分布</div><button class="wb-panel-more" onclick="switchTab(8)">组织架构 ›</button></div>
@@ -5090,22 +5673,22 @@ function renderScenePage(idx, ctx) {
           </tbody></table></div>
         <div class="wb-panel"><div class="wb-panel-h"><div class="wb-panel-title">常用报表入口</div></div>
           <div class="wb-remind-list">
-            ${[['招聘看板与岗位汇总', '按岗位查看简历 / 初面 / 入职', 0], ['面试明细导出', '导出当月或全量面试记录', 1], ['劳动合同台账', '合同到期、签订单位查询', 5], ['待办事项清单', '查看已完成与待处理事项', 2]].map(r => `<div class="wb-remind" onclick="switchTab(${r[2]})"><div class="wb-remind-ico c1">▤</div><div class="wb-remind-body"><div class="wb-remind-title">${r[0]}</div><div class="wb-remind-sub">${r[1]}</div></div><span class="wb-days ok">进入 ›</span></div>`).join('')}
+            ${[['招聘看板与岗位汇总', '按岗位查看简历 / 初面 / 入职', 0], ['面试明细导出', '导出当月或全量面试记录', 1], ['劳动合同台账', '合同到期、签订单位查询', 5], ['待办事项清单', '查看已完成与待处理事项', 2]].map(r => `<div class="wb-remind" onclick="switchTab(${r[2]})"><div class="wb-remind-ico c1">${wbIco('file', 14)}</div><div class="wb-remind-body"><div class="wb-remind-title">${r[0]}</div><div class="wb-remind-sub">${r[1]}</div></div><span class="wb-days ok">进入 ›</span></div>`).join('')}
           </div></div>
       </div></div>`;
   } else if (idx === 15) {
-    box.innerHTML = `<div class="wb-dash">${wbSceneHead('系统设置', '团队成员、数据备份与恢复、口径说明', '管理入口')}
+    box.innerHTML = `<div class="wb-dash">${wbSceneHead('系统设置', '团队成员、数据备份与恢复、口径说明', '管理入口', '', 'gear', 'slate')}
       <div class="wb-grid-pair">
         <div class="wb-panel"><div class="wb-panel-h"><div class="wb-panel-title">团队与权限</div></div>
           <div class="wb-remind-list">
             <div class="wb-remind" onclick="showTeamManage()"><div class="wb-remind-ico c3">${wbIco('gear', 16)}</div><div class="wb-remind-body"><div class="wb-remind-title">团队成员管理</div><div class="wb-remind-sub">新增成员、调整角色（管理员 / 成员 / 合同管理员）</div></div><span class="wb-days ok">管理 ›</span></div>
-            <div class="wb-remind" onclick="exportData()"><div class="wb-remind-ico c1">↓</div><div class="wb-remind-body"><div class="wb-remind-title">导出全量数据</div><div class="wb-remind-sub">导出 JSON 备份文件</div></div><span class="wb-days ok">导出 ›</span></div>
-            <div class="wb-remind" onclick="importData()"><div class="wb-remind-ico c4">↑</div><div class="wb-remind-body"><div class="wb-remind-title">导入数据</div><div class="wb-remind-sub">从 JSON 备份恢复</div></div><span class="wb-days ok">导入 ›</span></div>
+            <div class="wb-remind" onclick="exportData()"><div class="wb-remind-ico c1">${wbIco('entry', 14)}</div><div class="wb-remind-body"><div class="wb-remind-title">导出全量数据</div><div class="wb-remind-sub">导出 JSON 备份文件</div></div><span class="wb-days ok">导出 ›</span></div>
+            <div class="wb-remind" onclick="importData()"><div class="wb-remind-ico c4">${wbIco('approve', 14)}</div><div class="wb-remind-body"><div class="wb-remind-title">导入数据</div><div class="wb-remind-sub">从 JSON 备份恢复</div></div><span class="wb-days ok">导入 ›</span></div>
           </div></div>
         <div class="wb-panel"><div class="wb-panel-h"><div class="wb-panel-title">数据备份与快照</div></div>
           <div class="wb-remind-list">
             <div class="wb-remind" onclick="makeDataSnapshot()"><div class="wb-remind-ico c5">${wbIco('file', 16)}</div><div class="wb-remind-body"><div class="wb-remind-title">立即生成快照</div><div class="wb-remind-sub">启动自动快照保留最近 8 份</div></div><span class="wb-days ok">生成 ›</span></div>
-            <div class="wb-remind" onclick="document.getElementById('wbBackupImport').click()"><div class="wb-remind-ico c2">↺</div><div class="wb-remind-body"><div class="wb-remind-title">从备份文件恢复</div><div class="wb-remind-sub">发现数据异常时按全库备份回退</div></div><span class="wb-days ok">恢复 ›</span></div>
+            <div class="wb-remind" onclick="document.getElementById('wbBackupImport').click()"><div class="wb-remind-ico c2">${wbIco('clock', 14)}</div><div class="wb-remind-body"><div class="wb-remind-title">从备份文件恢复</div><div class="wb-remind-sub">发现数据异常时按全库备份回退</div></div><span class="wb-days ok">恢复 ›</span></div>
           </div>
           <input type="file" id="wbBackupImport" accept=".json" style="display:none" onchange="restoreAllData(this)">
           <div class="wb-demo-note">口径：本月入职与招聘进度同步；面试日期统一 YYYY-MM-DD；所有写操作落盘成功后才响应。</div></div>
@@ -5178,6 +5761,7 @@ async function render() {
       case 7: await renderDashboard(_dashCtx); break;
       default: renderScenePage(currentTab, _dashCtx); break;
     }
+    wbFitModule();
   } catch(e) {
     console.error('Render error:', e);
     if (e.message === 'Unauthorized') return;
@@ -6075,6 +6659,51 @@ function resetPosFilter() {
   if (s) s.value = ''; if (f) f.value = '';
   filterPositions();
 }
+
+// ==================== 一屏自适应：内容按可视高度自动缩放（大屏/小屏均一页可见） ====================
+let _wbFitTimer = null, _wbFitting = false;
+function wbFitModule() {
+  clearTimeout(_wbFitTimer);
+  _wbFitTimer = setTimeout(() => {
+    const host = document.getElementById('moduleContent');
+    if (!host) return;
+    const target = host.firstElementChild;
+    if (!target) return;
+    _wbFitting = true;
+    try { wbDecorateTitles(); } catch (e) {}
+    // 先还原再量真实高度
+    target.style.zoom = '';
+    const hr = host.getBoundingClientRect();
+    if (!hr.width) { _wbFitting = false; return; }
+    const top = hr.top + (window.scrollY || 0);
+    const avail = Math.max(280, window.innerHeight - top - 8);
+    const need = host.scrollHeight;
+    if (need > avail + 2) {
+      let z = avail / need;
+      z = Math.max(0.5, Math.min(1, Math.floor(z * 100) / 100));
+      target.style.zoom = String(z);
+    }
+    window._wbFitZoom = target.style.zoom || '1';
+    _wbFitting = false;
+  }, 60);
+}
+(function wbInitFit() {
+  const host = document.getElementById('moduleContent');
+  if (!host) return;
+  if (typeof MutationObserver !== 'undefined') {
+    const ob = new MutationObserver(() => { if (!_wbFitting) wbFitModule(); });
+    ob.observe(host, { childList: true, subtree: true });
+  }
+  window.addEventListener('resize', () => wbFitModule());
+  window.addEventListener('load', () => wbFitModule());
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    if (t && t.closest && t.closest('.wb-seg button,.sidebar-item,.tab-btn-mobile,.wb-subnav button')) {
+      setTimeout(wbFitModule, 80);
+    }
+  }, true);
+  setTimeout(wbFitModule, 200);
+})();
 </script>
 </body>
 </html>
