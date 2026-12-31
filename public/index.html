@@ -1371,19 +1371,19 @@ label{display:block;font-size:16px;font-weight:500;color:var(--text2);margin-bot
 .wb-fh-card{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 9px;border-radius:10px;background:#F8FAFD;border:1px solid #EAF0F8;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
 .wb-fh-card:hover{background:#EEF4FF;border-color:#BFD5FF;transform:translateY(-1px)}
 .wb-fh-ico{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;box-shadow:0 4px 10px rgba(16,24,40,.16);margin-bottom:3px}
-.wb-fh-name{font-size:13px;color:#475467;font-weight:600;white-space:nowrap}
-.wb-fh-num{font-size:24px;font-weight:800;color:#101828;line-height:1.15;font-variant-numeric:tabular-nums}
-.wb-fh-pct{font-size:12px;color:#667085;white-space:nowrap}
-.wb-fh-arrow{align-self:center;color:#94A3B8;font-size:16px;flex-shrink:0;font-weight:700}
+.wb-fh-name{font-size:14px;color:#475467;font-weight:600;white-space:nowrap}
+.wb-fh-num{font-size:25px;font-weight:800;color:#101828;line-height:1.15;font-variant-numeric:tabular-nums}
+.wb-fh-pct{font-size:13px;color:#667085;white-space:nowrap}
+.wb-fh-arrow{align-self:center;color:#94A3B8;font-size:17px;flex-shrink:0;font-weight:700}
 .wb-anniv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;flex:1;align-content:start}
 .wb-anniv-item{display:flex;align-items:center;gap:7px;padding:5px 7px;border-radius:9px;background:#F9FBFE;border:1px solid #EEF2F7;min-width:0;cursor:pointer}
 .wb-anniv-item:hover{background:#EEF4FF;border-color:#CFE0FF}
-.wb-anniv-item .wb-avatar{width:28px;height:28px;font-size:13px;margin:0;flex-shrink:0}
+.wb-anniv-item .wb-avatar{width:28px;height:28px;font-size:14px;margin:0;flex-shrink:0}
 .wb-anniv-body{min-width:0;flex:1}
-.wb-anniv-name{font-size:13px;font-weight:600;color:#101828;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wb-anniv-sub{font-size:12px;color:#667085;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wb-anniv-badge{font-size:12px;font-weight:700;color:#B54708;background:#FEF0C7;border-radius:6px;padding:1px 6px;white-space:nowrap;flex-shrink:0}
-.wb-empty{text-align:center;color:#667085;padding:16px;font-size:14px}
+.wb-anniv-name{font-size:14px;font-weight:600;color:#101828;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-anniv-sub{font-size:13px;color:#667085;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-anniv-badge{font-size:13px;font-weight:700;color:#B54708;background:#FEF0C7;border-radius:6px;padding:1px 6px;white-space:nowrap;flex-shrink:0}
+.wb-empty{text-align:center;color:#667085;padding:16px;font-size:15px}
 .wb-fit-inner{width:100%}
 .wb-kpi-ico.c{background:linear-gradient(135deg,#0E7490,#06B6D4);--kpi-soft:#CFFAFE}
 .wb-kpi-ico.p{--kpi-soft:#EDE9FE}
@@ -1392,11 +1392,11 @@ label{display:block;font-size:16px;font-weight:500;color:var(--text2);margin-bot
 /* 英雄带（面试管理 / 招聘看板顶部指标带）压紧并铺满一行，不留大块空白 */
 .team-overview{display:grid!important;grid-template-columns:repeat(10,minmax(0,1fr))!important;gap:8px!important;padding:8px!important;margin-bottom:10px!important;border-radius:10px!important}
 .team-stat{padding:8px 9px!important;gap:8px!important;border-radius:9px!important}
-.team-stat .kpi-icon{width:32px!important;height:32px!important;border-radius:9px!important;font-size:16px!important}
+.team-stat .kpi-icon{width:32px!important;height:32px!important;border-radius:9px!important;font-size:17px!important}
 .team-stat .kpi-body{gap:2px!important}
-.team-stat .num{font-size:23px!important}
-.team-stat .label{font-size:12px!important}
-.team-stat .kpi-trend{font-size:11px!important}
+.team-stat .num{font-size:24px!important}
+.team-stat .label{font-size:13px!important}
+.team-stat .kpi-trend{font-size:12px!important}
 .wb-scene-hero{padding:9px 12px!important;margin-bottom:10px!important}
 .wb-scene-hero .wb-hero-ico{width:34px!important;height:34px!important;border-radius:10px!important}
 @media(max-width:1360px){
@@ -5425,7 +5425,7 @@ async function renderDashboard(ctx) {
       return { idx: i + 1, title: t.title, prio: prio, prioCls: prio === '高' ? 'high' : prio === '低' ? 'low' : 'mid', due: due, overdue: overdue, id: t.id };
     });
   const todoCard = `<div class="wb-panel">
-    <div class="wb-panel-h">${wbPTitle('check', `今日待办事项 <span style="font-size:13px;color:#1D4ED8;font-weight:700">(${realPending})</span>`, 'orange')}
+    <div class="wb-panel-h">${wbPTitle('check', `今日待办事项 <span style="font-size:16px;color:#1D4ED8;font-weight:700">(${realPending})</span>`, 'orange')}
       <button class="wb-panel-more" onclick="switchTab(2)">查看全部 ›</button></div>
     ${todoRows.length ? `<table class="wb-table wb-todo-table"><thead><tr><th style="width:26px">#</th><th>事项内容</th><th style="width:46px">优先级</th><th style="width:88px">截止时间</th><th style="width:62px">状态</th><th style="width:40px">操作</th></tr></thead><tbody>
       ${todoRows.map(t => `<tr onclick="switchTab(2)" style="cursor:pointer">
@@ -5445,7 +5445,7 @@ async function renderDashboard(ctx) {
     days: Math.max(0, Math.ceil((new Date(c._end) - new Date(today())) / 86400000)) + '天', cls: 'c1', tab: 5
   }));
   const remindCard = `<div class="wb-panel">
-    <div class="wb-panel-h">${wbPTitle('bell', `即将到期提醒 <span style="font-size:13px;color:#1D4ED8;font-weight:700">(${upcoming.length})</span>`, 'rose')}<button class="wb-panel-more" onclick="switchTab(5)">全部 ›</button></div>
+    <div class="wb-panel-h">${wbPTitle('bell', `即将到期提醒 <span style="font-size:16px;color:#1D4ED8;font-weight:700">(${upcoming.length})</span>`, 'rose')}<button class="wb-panel-more" onclick="switchTab(5)">全部 ›</button></div>
     ${upcoming.length ? `<div class="wb-remind-list">${upcoming.map(r => `<div class="wb-remind" onclick="switchTab(${r.tab})">
       <div class="wb-remind-ico ${r.cls}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/></svg></div>
       <div class="wb-remind-body"><div class="wb-remind-title">${escapeHtml(r.title)}</div><div class="wb-remind-sub">${escapeHtml(r.sub)}</div></div>
@@ -5467,7 +5467,7 @@ async function renderDashboard(ctx) {
   const fBase = Math.max(1, f.resume);
   const funnelCard = `<div class="wb-panel">
     <div class="wb-panel-h">${wbPTitle('resume', '招聘进度概览', 'purple')}
-      <div style="display:flex;align-items:center;gap:6px"><span style="font-size:13px;color:#667085">${escapeHtml(funnelMonth)}</span><button class="wb-panel-more" onclick="switchTab(1)">详情 ›</button></div></div>
+      <div style="display:flex;align-items:center;gap:6px"><span style="font-size:16px;color:#667085">${escapeHtml(funnelMonth)}</span><button class="wb-panel-more" onclick="switchTab(1)">详情 ›</button></div></div>
     <div class="wb-funnel-h">${funnel.map((s, i) => `${i ? '<span class="wb-fh-arrow">›</span>' : ''}<div class="wb-fh-card" onclick="switchTab(${s.tab})">
       <div class="wb-fh-ico" style="background:${wbDeep(s.cls)}">${wbIco(s.ico, 14)}</div>
       <div class="wb-fh-name">${s.name}</div>
@@ -5478,14 +5478,14 @@ async function renderDashboard(ctx) {
 
   const anniv = wbMonthlyAnniversaries(employees);
   const birthCard = `<div class="wb-panel">
-    <div class="wb-panel-h">${wbPTitle('gift', `本月员工生日 <span style="font-size:13px;color:#1D4ED8;font-weight:700">(${demo.birthdays.length})</span>`, 'rose')}<span class="wb-panel-tag" title="合同台账暂未录入生日字段，暂用示例数据展示">示例</span></div>
+    <div class="wb-panel-h">${wbPTitle('gift', `本月员工生日 <span style="font-size:16px;color:#1D4ED8;font-weight:700">(${demo.birthdays.length})</span>`, 'rose')}<span class="wb-panel-tag" title="合同台账暂未录入生日字段，暂用示例数据展示">示例</span></div>
     <div class="wb-birth-grid">${demo.birthdays.slice(0, 6).map(b => `<div class="wb-birth-item" onclick="showToast('员工生日关怀：${escapeHtml(b.name)}（${b.date}）')">
       <div class="wb-avatar" style="background:${wbAvColor(b.name)}">${escapeHtml(b.name.slice(0, 1))}</div>
       <div class="wb-birth-name">${escapeHtml(b.name)}</div><div class="wb-birth-date">${b.date}</div>
     </div>`).join('')}</div>
   </div>`;
   const annivCard = `<div class="wb-panel">
-    <div class="wb-panel-h">${wbPTitle('calendar', `本月员工周年 <span style="font-size:13px;color:#1D4ED8;font-weight:700">(${anniv.length})</span>`, 'amber')}<button class="wb-panel-more" onclick="switchTab(9)">查看全部 ›</button></div>
+    <div class="wb-panel-h">${wbPTitle('calendar', `本月员工周年 <span style="font-size:16px;color:#1D4ED8;font-weight:700">(${anniv.length})</span>`, 'amber')}<button class="wb-panel-more" onclick="switchTab(9)">查看全部 ›</button></div>
     ${anniv.length ? `<div class="wb-anniv-grid">${anniv.slice(0, 6).map(a => `<div class="wb-anniv-item" onclick="switchTab(9)">
       <div class="wb-avatar" style="background:${wbAvColor(a.name)}">${escapeHtml(String(a.name || '').slice(0, 1))}</div>
       <div class="wb-anniv-body"><div class="wb-anniv-name">${escapeHtml(a.name)}</div><div class="wb-anniv-sub">${escapeHtml(a.dept || '—')} · ${a.date}</div></div>
