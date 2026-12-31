@@ -1417,6 +1417,135 @@ label{display:block;font-size:16px;font-weight:500;color:var(--text2);margin-bot
   .wb-row-d1>.wb-panel:first-child{grid-column:auto}
   .wb-d3-side{flex-direction:column}
 }
+
+/* ===== 2026-12-31 v2：工作台首页 SaaS 风格改版（.ds-*） ===== */
+body.wb-mode{background:linear-gradient(180deg,#F5F7FB 0%,#EDF0F6 100%);background-attachment:fixed}
+body.wb-mode .layout-wrapper{padding:12px 18px 14px}
+.ds-dash{padding:0}
+.ds-dash *{box-sizing:border-box}
+.ds-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px;flex-wrap:wrap}
+.ds-hello{font-size:24px;font-weight:800;color:#0F172A;letter-spacing:-.3px;line-height:1.28}
+.ds-hello-sub{font-size:15px;color:#667085;margin-top:3px}
+.ds-top-r{display:flex;align-items:center;gap:8px}
+.ds-btn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 15px;border-radius:10px;border:1px solid #E1E5EE;background:#fff;color:#344054;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.ds-btn:hover{border-color:#C9D2E3;background:#F8FAFD;color:#0F172A}
+.ds-btn-pri{background:#1D4ED8;border-color:#1D4ED8;color:#fff;box-shadow:0 8px 16px -8px rgba(29,78,216,.65)}
+.ds-btn-pri:hover{background:#1A45BF;border-color:#1A45BF;color:#fff}
+.ds-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.ds-kpi{position:relative;overflow:hidden;background:#fff;border:1px solid #E8EAF0;border-radius:14px;padding:11px 15px 10px;cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.ds-kpi::before{content:"";position:absolute;right:-34px;top:-40px;width:130px;height:130px;border-radius:50%;background:var(--tint,#4F46E5);opacity:.07;pointer-events:none}
+.ds-kpi:hover{transform:translateY(-2px);border-color:#D9DFEA;box-shadow:0 12px 26px -14px rgba(16,24,40,.28)}
+.ds-kpi-h{display:flex;align-items:center;gap:9px;position:relative}
+.ds-kpi-chip{width:34px;height:34px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 5px 12px -4px rgba(15,23,42,.45)}
+.ds-kpi-chip svg{stroke:#fff!important}
+.ds-kpi-label{font-size:15px;font-weight:600;color:#475467}
+.ds-kpi-go{margin-left:auto;color:#C2C9D6;font-size:20px;line-height:1}
+.ds-kpi-val{font-size:30px;font-weight:800;color:#0F172A;line-height:1.12;margin-top:6px;letter-spacing:-.6px;font-variant-numeric:tabular-nums;position:relative}
+.ds-kpi-val span{font-size:14px;font-weight:600;color:#7C8698;margin-left:4px;letter-spacing:0}
+.ds-kpi-sub{font-size:14px;color:#7C8698;margin-top:2px;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;position:relative}
+.ds-kpi-sub .up{color:#DC2626;font-weight:700}
+.ds-kpi-sub .down{color:#059669;font-weight:700}
+.ds-muted{color:#98A2B3}
+.ds-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px;align-items:stretch}
+.ds-card{position:relative;background:#fff;border:1px solid #E8EAF0;border-radius:16px;padding:12px 15px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 14px 30px -26px rgba(16,24,40,.35);display:flex;flex-direction:column;min-width:0}
+.ds-flow{grid-column:span 5}
+.ds-struct{grid-column:span 3}
+.ds-todo{grid-column:span 4}
+.ds-funnel{grid-column:span 5}
+.ds-remind{grid-column:span 3}
+.ds-care{grid-column:span 4}
+.ds-ch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;min-height:28px;flex-wrap:wrap}
+.ds-title{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:#0F172A;line-height:1.3}
+.ds-ico{width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 10px -3px rgba(15,23,42,.45)}
+.ds-ico svg{stroke:#fff!important}
+.ds-ch-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ds-link{border:none;background:none;padding:0;font-size:14px;color:#667085;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:2px}
+.ds-link:hover{color:#1D4ED8}
+.ds-count{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:22px;padding:0 7px;border-radius:11px;background:#EEF2FF;color:#1D4ED8;font-size:13px;font-weight:700}
+.ds-seg{display:inline-flex;background:#F2F4F8;border-radius:8px;padding:2px}
+.ds-seg button{border:none;background:transparent;padding:3px 9px;border-radius:6px;font-size:13.5px;color:#667085;cursor:pointer;font-family:inherit;white-space:nowrap;font-weight:500}
+.ds-seg button:hover{color:#0F172A}
+.ds-seg button.on{background:#fff;color:#1D4ED8;font-weight:700;box-shadow:0 1px 2px rgba(16,24,40,.1)}
+.ds-seg-xs button{padding:3px 7px;font-size:13px}
+.ds-legend-inline{display:flex;align-items:center;gap:12px;font-size:13.5px;color:#667085}
+.ds-legend-inline i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.ds-chart-wrap{flex:1;min-height:0;display:flex;align-items:center}
+.ds-chart{width:100%;height:auto;max-height:215px;display:block}
+.ds-donut-wrap{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.ds-donut{position:relative;width:132px;height:132px;flex-shrink:0}
+.ds-donut svg{width:132px;height:132px;display:block}
+.ds-donut-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.ds-donut-c b{font-size:24px;font-weight:800;color:#0F172A;line-height:1.1;font-variant-numeric:tabular-nums}
+.ds-donut-c span{font-size:13px;color:#7C8698;margin-top:1px}
+.ds-lg{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+.ds-lg-row{display:flex;align-items:center;gap:7px;font-size:14px;min-width:0}
+.ds-lg-row i{width:8px;height:8px;border-radius:3px;flex-shrink:0}
+.ds-lg-n{flex:1;min-width:0;color:#344054;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds-lg-row b{color:#0F172A;font-weight:700;font-variant-numeric:tabular-nums}
+.ds-lg-row em{font-style:normal;color:#98A2B3;font-size:13px;width:38px;text-align:right;font-variant-numeric:tabular-nums;flex-shrink:0}
+.ds-note{font-size:13px;color:#98A2B3;margin-top:6px}
+.ds-todo-list{display:flex;flex-direction:column;flex:1}
+.ds-todo-it{display:flex;align-items:center;gap:10px;padding:6px 6px;margin:0 -6px;border-radius:10px;cursor:pointer;transition:background .15s}
+.ds-todo-it:hover{background:#F7F9FC}
+.ds-todo-box{width:17px;height:17px;border-radius:6px;border:1.6px solid #CBD5E1;flex-shrink:0;background:#fff}
+.ds-todo-box.od{border-color:#F87171;background:#FEF2F2}
+.ds-todo-main{flex:1;min-width:0}
+.ds-todo-t{font-size:15px;font-weight:600;color:#1F2937;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.45}
+.ds-todo-m{display:flex;align-items:center;gap:8px;margin-top:2px;font-size:13px;color:#98A2B3}
+.ds-tag{display:inline-flex;align-items:center;padding:1px 7px;border-radius:6px;font-size:12.5px;font-weight:600;line-height:1.5}
+.ds-tag.p1{background:#FEE4E2;color:#B42318}
+.ds-tag.p2{background:#FEF0C7;color:#B54708}
+.ds-tag.p3{background:#E0F2FE;color:#075985}
+.ds-od{font-size:13px;font-weight:700;color:#DC2626;flex-shrink:0}
+.ds-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#98A2B3;font-size:14px;padding:14px 0}
+.ds-empty svg{opacity:.55}
+.ds-empty.sm{font-size:14px;padding:10px 0}
+.ds-month{font-size:14px;color:#667085;background:#F2F4F8;border-radius:6px;padding:2px 8px;font-weight:600}
+.ds-fn-list{display:flex;flex-direction:column;gap:8px;flex:1;justify-content:center}
+.ds-fn{display:flex;align-items:center;gap:10px;cursor:pointer;padding:2px 4px;margin:0 -4px;border-radius:8px}
+.ds-fn:hover{background:#F7F9FC}
+.ds-fn-n{width:70px;flex-shrink:0;font-size:14px;color:#475467;font-weight:600}
+.ds-fn-track{flex:1;height:10px;background:#F1F4F9;border-radius:6px;overflow:hidden}
+.ds-fn-bar{height:100%;border-radius:6px;transition:width .5s ease}
+.ds-fn-v{width:38px;text-align:right;font-size:17px;font-weight:800;color:#0F172A;font-variant-numeric:tabular-nums;flex-shrink:0}
+.ds-fn-p{width:46px;text-align:right;font-style:normal;font-size:13px;color:#98A2B3;font-variant-numeric:tabular-nums;flex-shrink:0}
+.ds-rm-list{display:flex;flex-direction:column;gap:4px;flex:1;justify-content:center}
+.ds-rm{display:flex;align-items:center;gap:10px;padding:5px 8px;margin:0 -8px;border-radius:10px;cursor:pointer}
+.ds-rm:hover{background:#F7F9FC}
+.ds-rm-b{min-width:50px;height:36px;padding:0 7px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;flex-shrink:0;font-variant-numeric:tabular-nums}
+.ds-rm-b.hi{background:#FEE4E2;color:#B42318}
+.ds-rm-b.mid{background:#FEF0C7;color:#B54708}
+.ds-rm-b.lo{background:#EEF2F7;color:#475467}
+.ds-rm-b.od{background:#F2F4F8;color:#98A2B3}
+.ds-rm-body{flex:1;min-width:0}
+.ds-rm-t{font-size:15px;font-weight:600;color:#1F2937;line-height:1.4}
+.ds-rm-s{font-size:13px;color:#98A2B3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.ds-care-sec{display:flex;flex-direction:column}
+.ds-sub-h{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#475467;margin-bottom:6px}
+.ds-sub-h b{margin-left:auto;font-size:15px;color:#0F172A;font-weight:800;font-variant-numeric:tabular-nums}
+.ds-bday{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}
+.ds-bday-i{display:flex;align-items:center;gap:7px;min-width:0;cursor:pointer;border-radius:8px;padding:2px 4px;margin:-2px -4px}
+.ds-bday-i:hover{background:#F7F9FC}
+.ds-av{width:28px;height:28px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+.ds-bday-n{font-size:14px;font-weight:600;color:#1F2937;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.ds-bday-d{font-size:13px;color:#98A2B3;flex-shrink:0;font-variant-numeric:tabular-nums}
+.ds-divider{height:1px;background:#F1F3F8;margin:9px 0 8px}
+.ds-an-list{display:flex;flex-direction:column;gap:5px}
+.ds-an{display:flex;align-items:center;gap:8px;cursor:pointer;border-radius:8px;padding:2px 4px;margin:0 -4px}
+.ds-an:hover{background:#F7F9FC}
+.ds-an-b{flex:1;min-width:0}
+.ds-an-n{font-size:14px;font-weight:600;color:#1F2937;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds-an-s{font-size:13px;color:#98A2B3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds-an-badge{font-size:13px;font-weight:700;color:#B54708;background:#FEF0C7;border-radius:7px;padding:2px 8px;flex-shrink:0;white-space:nowrap}
+@media(max-width:1340px){
+  .ds-flow{grid-column:span 7}.ds-struct{grid-column:span 5}
+  .ds-todo{grid-column:span 6}.ds-funnel{grid-column:span 6}
+  .ds-remind{grid-column:span 6}.ds-care{grid-column:span 6}
+}
+@media(max-width:1000px){
+  .ds-grid>*{grid-column:span 12!important}
+  .ds-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </head>
@@ -1737,6 +1866,8 @@ async function doLogin() {
     document.getElementById('mainApp').style.display = '';
     currentTab = isAdmin() ? 7 : 1;
     document.body.classList.toggle('wb-mode', currentTab === 7);
+    const _rsLogin = document.getElementById('rightSidebar');
+    if (_rsLogin) _rsLogin.style.display = (currentTab === 7) ? 'none' : '';
     updateHeader();
     document.querySelectorAll('.sidebar-item,.tab-btn-mobile').forEach(b => b.classList.remove('active'));
     const _nav = isAdmin() ? 'dashboard' : 'recruit';
@@ -5372,8 +5503,92 @@ function wbDailyTrend(interviews, days, offsetDays) {
   }
   return out;
 }
+const DS_COLORS = ['#4F46E5', '#0EA5E9', '#10B981', '#F59E0B', '#F43F5E', '#8B5CF6'];
+function dsCardHead(ico, cls, title, extra) {
+  return `<div class="ds-ch"><div class="ds-title"><span class="ds-ico" style="background:${wbDeep(cls)}">${wbIco(ico, 14)}</span>${title}</div><div class="ds-ch-r">${extra || ''}</div></div>`;
+}
+function dsNiceStep(raw) {
+  const list = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000];
+  return list.find(x => x >= raw) || Math.ceil(raw);
+}
+function dsSmoothPath(pts) {
+  if (!pts.length) return '';
+  if (pts.length === 1) return `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    const t = 0.16;
+    const c1x = p1[0] + (p2[0] - p0[0]) * t, c1y = p1[1] + (p2[1] - p0[1]) * t;
+    const c2x = p2[0] - (p3[0] - p1[0]) * t, c2y = p2[1] - (p3[1] - p1[1]) * t;
+    d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+  }
+  return d;
+}
+// 员工流动趋势：入职（面积折线）+ 离职（虚线）
+function dsFlowChart(rows) {
+  const W = 560, H = 212, L = 34, R = 14, T = 16, B = 28;
+  const pw = W - L - R, ph = H - T - B;
+  const maxV = Math.max(4, ...rows.map(r => Math.max(r.inVal, r.outVal)));
+  const step = dsNiceStep(maxV / 4);
+  const top = step * 4;
+  const n = rows.length;
+  const xOf = i => n === 1 ? L + pw / 2 : L + i * pw / (n - 1);
+  const yOf = v => T + ph - Math.min(1, v / top) * ph;
+  const base = T + ph;
+  let g = `<defs><linearGradient id="dsInGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4F46E5" stop-opacity=".22"/><stop offset="100%" stop-color="#4F46E5" stop-opacity="0"/></linearGradient></defs>`;
+  for (let i = 0; i <= 4; i++) {
+    const y = base - (i / 4) * ph;
+    g += `<line x1="${L}" y1="${y.toFixed(1)}" x2="${W - R}" y2="${y.toFixed(1)}" stroke="${i === 0 ? '#E4E8F0' : '#EFF2F7'}" stroke-width="1"/>`;
+    g += `<text x="${L - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="12" fill="#98A2B3">${Math.round(step * i)}</text>`;
+  }
+  const inPts = rows.map((r, i) => [xOf(i), yOf(r.inVal)]);
+  const outPts = rows.map((r, i) => [xOf(i), yOf(r.outVal)]);
+  const inLine = dsSmoothPath(inPts), outLine = dsSmoothPath(outPts);
+  const area = `${inLine} L ${inPts[n - 1][0].toFixed(1)} ${base.toFixed(1)} L ${inPts[0][0].toFixed(1)} ${base.toFixed(1)} Z`;
+  g += `<path d="${area}" fill="url(#dsInGrad)"/>`;
+  g += `<path d="${outLine}" fill="none" stroke="#F43F5E" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 5" opacity=".8"/>`;
+  g += `<path d="${inLine}" fill="none" stroke="#4F46E5" stroke-width="2.6" stroke-linecap="round"/>`;
+  rows.forEach((r, i) => {
+    if (n <= 6 || r.inVal > 0) g += `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(r.inVal).toFixed(1)}" r="3.4" fill="#fff" stroke="#4F46E5" stroke-width="2"><title>${escapeHtml(r.label)} 入职 ${r.inVal} 人</title></circle>`;
+    if (n <= 6 || r.outVal > 0) g += `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(r.outVal).toFixed(1)}" r="3" fill="#fff" stroke="#F43F5E" stroke-width="1.8"><title>${escapeHtml(r.label)} 离职 ${r.outVal} 人</title></circle>`;
+  });
+  rows.forEach((r, i) => {
+    g += `<text x="${xOf(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="12.5" fill="#7C8698">${escapeHtml(r.label)}</text>`;
+  });
+  return `<svg class="ds-chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">${g}</svg>`;
+}
+function dsDonut(items, total) {
+  const R = 54, C = 2 * Math.PI * R;
+  let off = 0;
+  const segs = items.map((it, i) => {
+    const len = Math.max(0, it.value / (total || 1) * C);
+    const seg = `<circle cx="70" cy="70" r="${R}" fill="none" stroke="${DS_COLORS[i % DS_COLORS.length]}" stroke-width="16" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 70 70)"><title>${escapeHtml(it.name)} ${it.value}</title></circle>`;
+    off += len; return seg;
+  }).join('');
+  return `<div class="ds-donut"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="${R}" fill="none" stroke="#F1F4F9" stroke-width="16"/>${segs}</svg><div class="ds-donut-c"><b>${total}</b><span>在职员工</span></div></div>`;
+}
+function dsStructData(employees, demo) {
+  let items = [], total = employees.length, note = '';
+  if (_dashStructDim === 'dept') {
+    const m = {};
+    employees.forEach(e => { const d = e.dept || '未分配'; m[d] = (m[d] || 0) + 1; });
+    const all = Object.entries(m).sort((a, b) => b[1] - a[1]).map(([name, value]) => ({ name, value }));
+    items = all.slice(0, 5);
+    if (all.length > 5) items.push({ name: '其他', value: all.slice(5).reduce((s, x) => s + x.value, 0) });
+  } else {
+    const src = (_dashStructDim === 'position' ? demo.struct.position : _dashStructDim === 'education' ? demo.struct.education : demo.struct.age) || [];
+    items = src.map(x => ({ ...x }));
+    total = items.reduce((s, x) => s + x.value, 0);
+    note = '岗位 / 学历 / 年龄维度暂用示例数据（合同台账未录入对应字段）';
+  }
+  if (items.length > 6) {
+    const rest = items.slice(5).reduce((s, x) => s + x.value, 0);
+    items = items.slice(0, 5).concat([{ name: '其他', value: rest }]);
+  }
+  return { items, total, note };
+}
 async function renderDashboard(ctx) {
-  const { positions, interviews, todos, contracts, trend } = ctx;
+  const { positions, interviews, todos, contracts, trend } = ctx || {};
   const demo = wbDemoPack();
   const employees = wbUniqueContracts(contracts);
   const empCount = employees.length;
@@ -5382,128 +5597,161 @@ async function renderDashboard(ctx) {
   const realAttrition = trendM && trendM.attrition ? trendM.attrition.value : 0;
   const realInterviews = trendM && trendM.interviews ? trendM.interviews.value : 0;
   const realPending = (todos || []).filter(t => !t.completed).length;
+  const todayStr = today();
 
-  // ===== 顶部 5 张 KPI：在职员工 / 本月面试 / 本月入职 / 本月离职 / 待审批流程 =====
-  const trendSub = (m, unit) => {
-    if (!m) return '<span style="color:#98A2B3">—</span>';
-    if (m.value === 0 && m.prev) return `<span style="color:#98A2B3">上月 ${m.prev} ${unit}</span>`;
-    if (m.pct == null) return '<span style="color:#98A2B3">—</span>';
-    const cls = m.dir === 'up' ? 'up' : m.dir === 'down' ? 'down' : '';
-    const sign = m.dir === 'up' ? '+' : '';
-    return `较上月 <span class="${cls}">${sign}${m.pct}%</span> ${m.dir === 'up' ? '↑' : m.dir === 'down' ? '↓' : ''}`;
-  };
-  const kpi = [
-    { label: '在职员工', val: empCount, unit: '人', ico: 'users', cls: 'b', sub: '<span style="color:#98A2B3">合同台账在册人数</span>', tab: 9 },
-    { label: '本月面试', val: realInterviews, unit: '人次', ico: 'clock', cls: 'c', sub: trendSub(trendM && trendM.interviews, '人次'), tab: 1 },
-    { label: '本月入职', val: realOnboard, unit: '人', ico: 'entry', cls: 'p', sub: trendSub(trendM && trendM.onboard, '人'), tab: 9 },
-    { label: '本月离职', val: realAttrition, unit: '人', ico: 'exit', cls: 'o', sub: trendSub(trendM && trendM.attrition, '人'), tab: 9 },
-    { label: '待审批流程', val: realPending, unit: '项', ico: 'approve', cls: 'g', sub: '<span style="color:#98A2B3">未完成待办</span>', tab: 2 }
-  ];
-  const kpiHtml = `<div class="wb-kpi-row">${kpi.map(k => `<div class="wb-kpi" onclick="switchTab(${k.tab})" style="cursor:pointer">
-    <div class="wb-kpi-ico ${k.cls}">${wbIco(k.ico, 20)}</div>
-    <div><div class="wb-kpi-label">${k.label}</div><div class="wb-kpi-val">${k.val}<small>${k.unit}</small></div>
-    <div class="wb-kpi-trend">${k.sub || ''}</div></div>
-  </div>`).join('')}</div>`;
-
-  // ===== 行1：员工结构分析 / 员工流动趋势 / 司龄分布 =====
-  const flowRows = wbRealFlow(interviews, _dashFlowMonths);
-  const flowCard = `<div class="wb-panel">
-    <div class="wb-panel-h">${wbPTitle('trend', '员工流动趋势', 'blue')}
-      <div class="wb-seg"><button class="${_dashFlowMonths === 6 ? 'active' : ''}" onclick="wbDashFlowRange(6)">近6个月</button><button class="${_dashFlowMonths === 12 ? 'active' : ''}" onclick="wbDashFlowRange(12)">近12个月</button></div>
-    </div>${wbBarSvg(flowRows)}
-    <div class="wb-chart-legend"><span><i style="background:#2563EB"></i>入职人数</span><span><i style="background:#EC4899"></i>离职人数</span></div>
+  // ===== 顶部问候 =====
+  const dObj = new Date(todayStr + 'T00:00:00');
+  const wk = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'][dObj.getDay()];
+  const dateCn = `${dObj.getFullYear()}年${dObj.getMonth() + 1}月${dObj.getDate()}日 ${wk}`;
+  const topHtml = `<div class="ds-top">
+    <div class="ds-top-l">
+      <div class="ds-hello">${wbGreeting()}</div>
+      <div class="ds-hello-sub">${dateCn} · 在职员工 ${empCount} 人 · 在招岗位 ${(positions || []).length} 个 · 待处理待办 ${realPending} 项</div>
+    </div>
+    <div class="ds-top-r">
+      <button class="ds-btn" onclick="exportData()">${wbIco('file', 15)}导出报表</button>
+      <button class="ds-btn ds-btn-pri" onclick="switchTab(2)">查看待办事项</button>
+    </div>
   </div>`;
 
-  // ===== 行2：今日待办事项 + 即将到期提醒 =====
+  // ===== 指标卡（4 张） =====
+  const trendSub = (m, unit) => {
+    if (!m) return '<span class="ds-muted">—</span>';
+    if (m.value === 0 && m.prev) return `<span class="ds-muted">上月 ${m.prev} ${unit}</span>`;
+    if (m.pct == null || Number(m.pct) === 0) return '<span class="ds-muted">与上月持平</span>';
+    const cls = m.dir === 'up' ? 'up' : m.dir === 'down' ? 'down' : '';
+    const sign = m.dir === 'up' ? '+' : '';
+    return `<span class="ds-muted">较上月</span><span class="${cls}">${sign}${m.pct}%</span>${m.dir === 'up' ? '↑' : m.dir === 'down' ? '↓' : ''}`;
+  };
+  const kpiList = [
+    { label: '在职员工', val: empCount, unit: '人', ico: 'users', cls: 'blue', tint: '#4F46E5', sub: '<span class="ds-muted">合同台账在册人数</span>', tab: 9 },
+    { label: '本月入职', val: realOnboard, unit: '人', ico: 'entry', cls: 'green', tint: '#059669', sub: trendSub(trendM && trendM.onboard, '人'), tab: 9 },
+    { label: '本月离职', val: realAttrition, unit: '人', ico: 'exit', cls: 'rose', tint: '#E11D48', sub: trendSub(trendM && trendM.attrition, '人'), tab: 9 },
+    { label: '本月面试', val: realInterviews, unit: '人次', ico: 'clock', cls: 'cyan', tint: '#0284C7', sub: trendSub(trendM && trendM.interviews, '人次'), tab: 1 }
+  ];
+  const kpiHtml = `<div class="ds-kpis">${kpiList.map(k => `<div class="ds-kpi" style="--tint:${k.tint}" onclick="switchTab(${k.tab})">
+      <div class="ds-kpi-h"><span class="ds-kpi-chip" style="background:${wbDeep(k.cls)}">${wbIco(k.ico, 18)}</span><span class="ds-kpi-label">${k.label}</span><span class="ds-kpi-go">›</span></div>
+      <div class="ds-kpi-val">${k.val}<span>${k.unit}</span></div>
+      <div class="ds-kpi-sub">${k.sub}</div>
+    </div>`).join('')}</div>`;
+
+  // ===== 员工流动趋势 =====
+  const flowRows = wbRealFlow(interviews, _dashFlowMonths);
+  const inSum = flowRows.reduce((s, r) => s + r.inVal, 0), outSum = flowRows.reduce((s, r) => s + r.outVal, 0);
+  const flowCard = `<section class="ds-card ds-flow">
+    ${dsCardHead('trend', 'indigo', '员工流动趋势', `<div class="ds-legend-inline"><span><i style="background:#4F46E5"></i>入职 ${inSum}</span><span><i style="background:#F43F5E"></i>离职 ${outSum}</span></div>
+      <div class="ds-seg"><button class="${_dashFlowMonths === 6 ? 'on' : ''}" onclick="wbDashFlowRange(6)">近6月</button><button class="${_dashFlowMonths === 12 ? 'on' : ''}" onclick="wbDashFlowRange(12)">近12月</button></div>`)}
+    <div class="ds-chart-wrap">${(inSum === 0 && outSum === 0) ? `<div class="ds-empty" style="width:100%">${wbIco('trend', 24)}<span>近 ${_dashFlowMonths} 个月暂无入职 / 离职记录</span></div>` : dsFlowChart(flowRows)}</div>
+  </section>`;
+
+  // ===== 员工结构分析 =====
+  const st = dsStructData(employees, demo);
+  const dims = [['dept', '部门'], ['position', '岗位'], ['education', '学历'], ['age', '年龄']];
+  const structCard = `<section class="ds-card ds-struct">
+    ${dsCardHead('users', 'purple', '员工结构分析', `<div class="ds-seg ds-seg-xs">${dims.map(([k, n]) => `<button class="${_dashStructDim === k ? 'on' : ''}" onclick="wbDashStructDim('${k}')">${n}</button>`).join('')}</div>`)}
+    <div class="ds-donut-wrap">${dsDonut(st.items, st.total)}
+      <div class="ds-lg">${st.items.map((it, i) => `<div class="ds-lg-row"><i style="background:${DS_COLORS[i % DS_COLORS.length]}"></i><span class="ds-lg-n">${escapeHtml(it.name)}</span><b>${it.value}</b><em>${Math.round(it.value / (st.total || 1) * 100)}%</em></div>`).join('')}</div>
+    </div>
+    ${st.note ? `<div class="ds-note">${st.note}</div>` : ''}
+  </section>`;
+
+  // ===== 今日待办事项 =====
   const prioMap = { 'P1': '高', 'P2': '中', 'P3': '低', '高': '高', '中': '中', '低': '低' };
   const todoRows = (todos || []).filter(t => !t.completed)
     .sort((a, b) => String(a.dueDate || '9999').localeCompare(String(b.dueDate || '9999')))
-    .slice(0, 8).map((t, i) => {
+    .slice(0, 5).map(t => {
       const prio = prioMap[t.priority] || '中';
       const due = t.dueDate || '待定';
-      const overdue = due !== '待定' && due < today();
-      return { idx: i + 1, title: t.title, prio: prio, prioCls: prio === '高' ? 'high' : prio === '低' ? 'low' : 'mid', due: due, overdue: overdue, id: t.id };
+      const od = due !== '待定' && due < todayStr;
+      return { title: t.title || '', prio, pcls: prio === '高' ? 'p1' : prio === '低' ? 'p3' : 'p2', due, od };
     });
-  const todoCard = `<div class="wb-panel">
-    <div class="wb-panel-h">${wbPTitle('check', `今日待办事项 <span style="font-size:16px;color:#1D4ED8;font-weight:700">(${realPending})</span>`, 'orange')}
-      <button class="wb-panel-more" onclick="switchTab(2)">查看全部 ›</button></div>
-    ${todoRows.length ? `<table class="wb-table wb-todo-table"><thead><tr><th style="width:26px">#</th><th>事项内容</th><th style="width:46px">优先级</th><th style="width:88px">截止时间</th><th style="width:62px">状态</th><th style="width:40px">操作</th></tr></thead><tbody>
-      ${todoRows.map(t => `<tr onclick="switchTab(2)" style="cursor:pointer">
-        <td>${t.idx}</td>
-        <td class="wb-tt-title" title="${escapeHtml(t.title)}">${escapeHtml(t.title)}</td>
-        <td><span class="wb-prio ${t.prioCls}">${t.prio}</span></td>
-        <td style="${t.overdue ? 'color:#D92D20;font-weight:700' : ''}">${escapeHtml(t.due)}</td>
-        <td><span class="wb-status ${t.overdue ? 'wait' : 'doing'}">${t.overdue ? '已逾期' : '待处理'}</span></td>
-        <td><button class="wb-op" onclick="event.stopPropagation();switchTab(2)">›</button></td>
-      </tr>`).join('')}
-    </tbody></table>` : '<div class="wb-empty">当前没有未完成待办</div>'}
-  </div>`;
+  const todoCard = `<section class="ds-card ds-todo">
+    ${dsCardHead('check', 'amber', `今日待办事项<span class="ds-count">${realPending}</span>`, `<button class="ds-link" onclick="switchTab(2)">全部待办 ›</button>`)}
+    ${todoRows.length ? `<div class="ds-todo-list">${todoRows.map(t => `<div class="ds-todo-it" onclick="switchTab(2)">
+        <span class="ds-todo-box${t.od ? ' od' : ''}"></span>
+        <div class="ds-todo-main">
+          <div class="ds-todo-t" title="${escapeHtml(t.title)}">${escapeHtml(t.title)}</div>
+          <div class="ds-todo-m"><span class="ds-tag ${t.pcls}">${t.prio}优先级</span><span>截止 ${escapeHtml(t.due)}</span></div>
+        </div>
+        ${t.od ? '<span class="ds-od">已逾期</span>' : ''}
+      </div>`).join('')}</div>` : `<div class="ds-empty">${wbIco('check', 22)}<span>目前没有未完成的待办事项</span>${(todos || []).length ? `<em style="font-style:normal;font-size:13px;color:#98A2B3">共 ${(todos || []).length} 条待办已全部完成</em>` : ''}</div>`}
+  </section>`;
 
-  const sortedContract = (contracts || []).filter(c => c.endDate).map(c => ({ ...c, _end: wbNormDate(c.endDate) })).filter(c => c._end).sort((a, b) => a._end.localeCompare(b._end));
-  const upcoming = sortedContract.slice(0, 6).map(c => ({
-    title: '劳动合同到期', sub: `${c.name} · ${c.dept || ''}（${c._end}）`,
-    days: Math.max(0, Math.ceil((new Date(c._end) - new Date(today())) / 86400000)) + '天', cls: 'c1', tab: 5
-  }));
-  const remindCard = `<div class="wb-panel">
-    <div class="wb-panel-h">${wbPTitle('bell', `即将到期提醒 <span style="font-size:16px;color:#1D4ED8;font-weight:700">(${upcoming.length})</span>`, 'rose')}<button class="wb-panel-more" onclick="switchTab(5)">全部 ›</button></div>
-    ${upcoming.length ? `<div class="wb-remind-list">${upcoming.map(r => `<div class="wb-remind" onclick="switchTab(${r.tab})">
-      <div class="wb-remind-ico ${r.cls}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/></svg></div>
-      <div class="wb-remind-body"><div class="wb-remind-title">${escapeHtml(r.title)}</div><div class="wb-remind-sub">${escapeHtml(r.sub)}</div></div>
-      <span class="wb-days">${escapeHtml(r.days)}</span>
-    </div>`).join('')}</div>` : '<div class="wb-empty">近期没有到期的劳动合同</div>'}
-  </div>`;
-
-  // ===== 行3：招聘进度概览（横向阶段卡） + 本月生日 / 本月周年 =====
+  // ===== 招聘进度概览 =====
   const months = [...new Set((interviews || []).map(iv => bMonthOf(iv.firstInterviewDate) || bMonthOf(iv.secondInterviewDate)).filter(Boolean))].sort().reverse();
   const funnelMonth = months[0] || progressMonthStr();
   const f = wbRealFunnel(interviews, funnelMonth);
-  const funnel = [
-    { name: '简历筛选', num: f.resume, ico: 'resume', cls: 'blue', tab: 1 },
-    { name: '初试', num: f.first, ico: 'clock', cls: 'purple', tab: 1 },
-    { name: '复试', num: f.second, ico: 'second', cls: 'orange', tab: 1 },
-    { name: 'Offer', num: f.offer, ico: 'offer', cls: 'rose', tab: 4 },
-    { name: '已入职', num: f.onboard, ico: 'onboard', cls: 'green', tab: 4 }
+  const stages = [
+    { name: '简历筛选', num: f.resume, color: '#6366F1', tab: 1 },
+    { name: '初试', num: f.first, color: '#0EA5E9', tab: 1 },
+    { name: '复试', num: f.second, color: '#F59E0B', tab: 1 },
+    { name: 'Offer', num: f.offer, color: '#F43F5E', tab: 4 },
+    { name: '已入职', num: f.onboard, color: '#10B981', tab: 4 }
   ];
   const fBase = Math.max(1, f.resume);
-  const funnelCard = `<div class="wb-panel">
-    <div class="wb-panel-h">${wbPTitle('resume', '招聘进度概览', 'purple')}
-      <div style="display:flex;align-items:center;gap:6px"><span style="font-size:16px;color:#667085">${escapeHtml(funnelMonth)}</span><button class="wb-panel-more" onclick="switchTab(1)">详情 ›</button></div></div>
-    <div class="wb-funnel-h">${funnel.map((s, i) => `${i ? '<span class="wb-fh-arrow">›</span>' : ''}<div class="wb-fh-card" onclick="switchTab(${s.tab})">
-      <div class="wb-fh-ico" style="background:${wbDeep(s.cls)}">${wbIco(s.ico, 14)}</div>
-      <div class="wb-fh-name">${s.name}</div>
-      <div class="wb-fh-num">${s.num}</div>
-      <div class="wb-fh-pct">${i === 0 ? '当月记录' : '占简历 ' + Math.round(s.num / fBase * 100) + '%'}</div>
-    </div>`).join('')}</div>
-  </div>`;
+  const funnelCard = `<section class="ds-card ds-funnel">
+    ${dsCardHead('resume', 'indigo', '招聘进度概览', `<span class="ds-month">${escapeHtml(funnelMonth)}</span><button class="ds-link" onclick="switchTab(1)">详情 ›</button>`)}
+    <div class="ds-fn-list">${stages.map((s, i) => {
+      const pct = Math.round(s.num / fBase * 100);
+      return `<div class="ds-fn" onclick="switchTab(${s.tab})">
+        <span class="ds-fn-n">${s.name}</span>
+        <div class="ds-fn-track"><div class="ds-fn-bar" style="width:${s.num > 0 ? Math.max(6, pct) : 0}%;background:linear-gradient(90deg,${s.color},${s.color}bb)"></div></div>
+        <b class="ds-fn-v">${s.num}</b>
+        <em class="ds-fn-p">${i === 0 ? '当月' : pct + '%'}</em>
+      </div>`;
+    }).join('')}</div>
+  </section>`;
 
+  // ===== 即将到期提醒（劳动合同） =====
+  const contractInfo = (contracts || []).filter(c => c.endDate).map(c => ({ ...c, _end: wbNormDate(c.endDate) })).filter(c => c._end)
+    .map(c => ({ ...c, _days: Math.ceil((new Date(c._end + 'T00:00:00') - new Date(todayStr + 'T00:00:00')) / 86400000) }));
+  const upcoming = contractInfo.filter(c => c._days >= 0).sort((a, b) => a._days - b._days);
+  const remindList = (upcoming.length ? upcoming : contractInfo.sort((a, b) => b._end.localeCompare(a._end))).slice(0, 5);
+  const soonCount = upcoming.filter(c => c._days <= 90).length;
+  const remindCard = `<section class="ds-card ds-remind">
+    ${dsCardHead('bell', 'orange', '即将到期提醒', `<span class="ds-count" title="90 天内到期的劳动合同">${soonCount}</span><button class="ds-link" onclick="switchTab(5)">全部 ›</button>`)}
+    ${remindList.length ? `<div class="ds-rm-list">${remindList.map(c => {
+      const d = c._days;
+      const tone = d < 0 ? 'od' : d <= 7 ? 'hi' : d <= 30 ? 'mid' : 'lo';
+      const badge = d < 0 ? '过期' : d === 0 ? '今天' : (d > 99 ? '90+天' : d + '天');
+      return `<div class="ds-rm" onclick="switchTab(5)">
+        <span class="ds-rm-b ${tone}">${badge}</span>
+        <div class="ds-rm-body"><div class="ds-rm-t">劳动合同到期</div><div class="ds-rm-s">${escapeHtml(c.name || '-')} · ${escapeHtml(c.dept || '—')} · ${c._end}</div></div>
+      </div>`;
+    }).join('')}</div>` : `<div class="ds-empty">${wbIco('bell', 22)}<span>暂无劳动合同到期记录</span></div>`}
+  </section>`;
+
+  // ===== 员工关怀：本月生日（示例） + 本月入职周年（真实） =====
   const anniv = wbMonthlyAnniversaries(employees);
-  const birthCard = `<div class="wb-panel">
-    <div class="wb-panel-h">${wbPTitle('gift', `本月员工生日 <span style="font-size:16px;color:#1D4ED8;font-weight:700">(${demo.birthdays.length})</span>`, 'rose')}<span class="wb-panel-tag" title="合同台账暂未录入生日字段，暂用示例数据展示">示例</span></div>
-    <div class="wb-birth-grid">${demo.birthdays.slice(0, 6).map(b => `<div class="wb-birth-item" onclick="showToast('员工生日关怀：${escapeHtml(b.name)}（${b.date}）')">
-      <div class="wb-avatar" style="background:${wbAvColor(b.name)}">${escapeHtml(b.name.slice(0, 1))}</div>
-      <div class="wb-birth-name">${escapeHtml(b.name)}</div><div class="wb-birth-date">${b.date}</div>
-    </div>`).join('')}</div>
-  </div>`;
-  const annivCard = `<div class="wb-panel">
-    <div class="wb-panel-h">${wbPTitle('calendar', `本月员工周年 <span style="font-size:16px;color:#1D4ED8;font-weight:700">(${anniv.length})</span>`, 'amber')}<button class="wb-panel-more" onclick="switchTab(9)">查看全部 ›</button></div>
-    ${anniv.length ? `<div class="wb-anniv-grid">${anniv.slice(0, 6).map(a => `<div class="wb-anniv-item" onclick="switchTab(9)">
-      <div class="wb-avatar" style="background:${wbAvColor(a.name)}">${escapeHtml(String(a.name || '').slice(0, 1))}</div>
-      <div class="wb-anniv-body"><div class="wb-anniv-name">${escapeHtml(a.name)}</div><div class="wb-anniv-sub">${escapeHtml(a.dept || '—')} · ${a.date}</div></div>
-      <span class="wb-anniv-badge">${a.years} 周年</span>
-    </div>`).join('')}</div>` : '<div class="wb-empty">本月暂无入职周年员工</div>'}
-  </div>`;
+  const careCard = `<section class="ds-card ds-care">
+    ${dsCardHead('gift', 'rose', '员工关怀', `<button class="ds-link" onclick="switchTab(9)">员工花名册 ›</button>`)}
+    <div class="ds-care-sec">
+      <div class="ds-sub-h"><span>本月员工生日</span><span class="ds-tag p3" title="合同台账暂未录入生日字段，暂用示例数据展示">示例</span><b>${demo.birthdays.length}</b></div>
+      <div class="ds-bday">${demo.birthdays.slice(0, 6).map(b => `<div class="ds-bday-i" onclick="showToast('员工生日关怀：${escapeHtml(b.name)}（${b.date}）')">
+        <span class="ds-av" style="background:${wbAvColor(b.name)}">${escapeHtml(String(b.name).slice(0, 1))}</span><span class="ds-bday-n">${escapeHtml(b.name)}</span><span class="ds-bday-d">${escapeHtml(b.date)}</span>
+      </div>`).join('')}</div>
+    </div>
+    <div class="ds-divider"></div>
+    <div class="ds-care-sec">
+      <div class="ds-sub-h"><span>本月入职周年</span><b>${anniv.length}</b></div>
+      ${anniv.length ? `<div class="ds-an-list">${anniv.slice(0, 3).map(a => `<div class="ds-an" onclick="switchTab(9)">
+        <span class="ds-av" style="background:${wbAvColor(a.name)}">${escapeHtml(String(a.name || '').slice(0, 1))}</span>
+        <div class="ds-an-b"><div class="ds-an-n">${escapeHtml(a.name)}</div><div class="ds-an-s">${escapeHtml(a.dept || '—')} · ${a.date} 入司</div></div>
+        <span class="ds-an-badge">${a.years} 周年</span>
+      </div>`).join('')}</div>` : `<div class="ds-empty sm">本月暂无入职周年员工</div>`}
+    </div>
+  </section>`;
 
-  wbCrumb('工作台总览', `<span class="wb-panel-tag">${wbIco('calendar', 13)} ${today()}</span>`);
-  document.getElementById('moduleContent').innerHTML = `<div class="wb-dash">
-    ${kpiHtml}
-    <div class="wb-row wb-row-d1">${wbRenderStructCard(employees, positions, demo)}${flowCard}${wbRenderSeniorityCard(employees)}</div>
-    <div class="wb-row wb-row-d2">${todoCard}${remindCard}</div>
-    <div class="wb-row wb-row-d3">${funnelCard}<div class="wb-d3-side">${birthCard}${annivCard}</div></div>
+  wbCrumb('工作台总览');
+  document.getElementById('moduleContent').innerHTML = `<div class="wb-dash ds-dash">
+    ${topHtml}${kpiHtml}
+    <div class="ds-grid">${flowCard}${structCard}${todoCard}${funnelCard}${remindCard}${careCard}</div>
   </div>`;
   const nc = document.getElementById('wbNoticeCount');
   if (nc) nc.textContent = String(realPending);
   wbFitModule();
 }
+
 function wbDashSetMode(m) { _dashMode = m; if (_dashCtx) renderDashboard(_dashCtx); }
 function wbDashStructDim(d) { _dashStructDim = d; if (_dashCtx) renderDashboard(_dashCtx); }
 function wbDashFlowRange(n) { _dashFlowMonths = n; if (_dashCtx) renderDashboard(_dashCtx); }
@@ -6687,7 +6935,6 @@ function wbFitModule() {
       let z = avail / need;
       z = Math.max(0.4, Math.min(1, Math.floor(z * 100) / 100));
       inner.style.zoom = String(z);
-      if (z < 1) inner.style.width = (100 / z).toFixed(2) + '%';
     }
     window._wbFitZoom = inner.style.zoom || '1';
     _wbFitting = false;
