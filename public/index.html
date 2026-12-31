@@ -1546,6 +1546,103 @@ body.wb-mode .layout-wrapper{padding:12px 18px 14px}
   .ds-grid>*{grid-column:span 12!important}
   .ds-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+/* ===== 2026-12-31 v3：一级/二级/三级模块导航（.mn-* / .mo-* / .fp-*） ===== */
+.sidebar-item .sidebar-label{flex:1;text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sidebar-item .sb-arrow{font-size:15px;color:#9AA4B6;margin-left:auto;flex-shrink:0;font-weight:700}
+.sidebar-item.active .sb-arrow{color:#fff}
+body.wb-side-collapsed .sidebar-item .sb-arrow{display:none}
+.wb-crumb-path{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:#8A94A6;font-size:15px}
+.wb-crumb-path b{color:#1D4ED8;font-weight:700}
+#wbSubNav{position:relative;z-index:5}
+.mn-bar{background:#fff;border:1px solid #E8EAF0;border-radius:14px;box-shadow:0 1px 2px rgba(16,24,40,.04);margin-bottom:12px;overflow:hidden}
+.mn-row{display:flex;align-items:center;gap:8px;padding:7px 12px;min-width:0}
+.mn-l2{border-bottom:1px solid #F1F3F8}
+.mn-l1{display:inline-flex;align-items:center;gap:7px;font-size:16px;font-weight:800;color:#0F172A;padding-right:12px;border-right:1px solid #EDF0F5;flex-shrink:0;white-space:nowrap}
+.mn-l1-ico{width:28px;height:28px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.mn-l1-ico svg{stroke:#fff!important}
+.mn-scroll{display:flex;align-items:center;gap:4px;overflow-x:auto;min-width:0;flex:1;padding:1px 0;scrollbar-width:thin}
+.mn-scroll::-webkit-scrollbar{height:4px}
+.mn-scroll::-webkit-scrollbar-thumb{background:#DDE3ED;border-radius:4px}
+.mn-row button{border:none;background:transparent;padding:6px 12px;border-radius:9px;font-size:15px;font-weight:600;color:#5B6478;cursor:pointer;font-family:inherit;white-space:nowrap;flex-shrink:0;transition:all .14s}
+.mn-row button:hover{background:#F2F5FB;color:#1D4ED8}
+.mn-row button.on{background:#1D4ED8;color:#fff;box-shadow:0 6px 12px -6px rgba(29,78,216,.65)}
+.mn-ov{background:#F4F6FB!important;color:#344054!important;margin-left:2px}
+.mn-ov.on{background:#1D4ED8!important;color:#fff!important}
+.mn-l3{padding:5px 12px;background:#FAFBFD}
+.mn-l3-label{font-size:14px;font-weight:700;color:#667085;padding-right:10px;border-right:1px solid #E7EAF0;flex-shrink:0;white-space:nowrap}
+.mn-l3 button{padding:4px 10px;font-size:14px;font-weight:500;border-radius:8px}
+.mn-l3 button.on{background:#E8F1FF;color:#1D4ED8;box-shadow:none;font-weight:700}
+.mo-page{width:100%}
+.mo-hero{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:linear-gradient(120deg,#0F1E46 0%,#17337F 55%,#1D4ED8 100%);border-radius:18px;padding:18px 22px;color:#fff;margin-bottom:12px;box-shadow:0 18px 34px -24px rgba(15,31,80,.9)}
+.mo-hero-l{display:flex;align-items:center;gap:14px;min-width:0}
+.mo-hero-ico{width:52px;height:52px;border-radius:15px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.16);flex-shrink:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.mo-hero-ico svg{stroke:#fff!important}
+.mo-hero h2{font-size:26px;font-weight:800;letter-spacing:-.3px;line-height:1.25;color:#fff}
+.mo-hero p{font-size:15px;color:rgba(255,255,255,.78);margin-top:4px;max-width:780px}
+.mo-hero-r{display:flex;gap:8px;flex-wrap:wrap}
+.mo-hero-btn{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:10px;padding:8px 14px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.mo-hero-btn:hover{background:rgba(255,255,255,.2)}
+.mo-hero-btn.solid{background:#fff;color:#17337F;border-color:#fff}
+.mo-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.mo-stat{background:#fff;border:1px solid #E8EAF0;border-radius:14px;padding:11px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.mo-stat b{font-size:26px;font-weight:800;color:#0F172A;font-variant-numeric:tabular-nums;line-height:1.1}
+.mo-stat span{font-size:14.5px;color:#667085}
+.mo-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px;align-items:start}
+.mo-card{background:#fff;border:1px solid #E8EAF0;border-radius:16px;padding:11px 14px 12px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 14px 30px -26px rgba(16,24,40,.35);min-width:0}
+.mo-card-h{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.mo-card-h b{font-size:16px;font-weight:700;color:#0F172A}
+.mo-card-h em{margin-left:auto;font-style:normal;font-size:13px;color:#98A2B3;background:#F4F6FB;padding:1px 8px;border-radius:7px;white-space:nowrap}
+.mo-chips{display:flex;flex-wrap:wrap;gap:6px}
+.mo-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #E6EAF2;background:#FBFCFE;color:#344054;border-radius:9px;padding:5px 10px;font-size:14.5px;font-weight:500;cursor:pointer;font-family:inherit;transition:all .14s}
+.mo-chip:hover{border-color:#1D4ED8;color:#1D4ED8;background:#F3F7FF}
+.mo-chip i{width:6px;height:6px;border-radius:50%;background:#CBD5E1;flex-shrink:0}
+.mo-chip.live i{background:#12B76A}
+.mo-chip.live{color:#0F172A;font-weight:600;background:#fff;border-color:#D9E2F1}
+.fp-page{width:100%}
+.fp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.fp-head-l{display:flex;align-items:center;gap:12px;min-width:0}
+.fp-ico{width:46px;height:46px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 8px 16px -8px rgba(15,23,42,.5)}
+.fp-ico svg{stroke:#fff!important}
+.fp-path{font-size:14px;color:#8A94A6;font-weight:600;letter-spacing:.2px}
+.fp-path b{color:#1D4ED8;font-weight:700}
+.fp-head h2{font-size:23px;font-weight:800;color:#0F172A;line-height:1.3;margin-top:1px}
+.fp-head p{font-size:15px;color:#667085;margin-top:2px}
+.fp-head-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:6px}
+.fp-tag{font-size:13.5px;font-weight:600;color:#B54708;background:#FEF0C7;border-radius:8px;padding:4px 10px}
+.fp-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:10px;align-items:start;margin-top:10px}
+.fp-card{background:#fff;border:1px solid #E8EAF0;border-radius:16px;padding:12px 15px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 14px 30px -26px rgba(16,24,40,.35);min-width:0}
+.fp-ch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.fp-title{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:#0F172A}
+.fp-title .ds-ico svg{stroke:#fff!important}
+.fp-tools{display:flex;align-items:center;gap:6px}
+.fp-search{display:flex;align-items:center;gap:6px;border:1px solid #E1E5EE;border-radius:9px;padding:0 10px;height:34px;background:#fff}
+.fp-search input{border:none;outline:none;font-size:14.5px;font-family:inherit;width:180px;color:#0F172A;background:transparent}
+.fp-search svg{color:#98A2B3;flex-shrink:0}
+.fp-table{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px}
+.fp-table th{text-align:left;font-size:13.5px;font-weight:700;color:#667085;background:#F7F9FC;padding:8px 10px;white-space:nowrap;border-top:1px solid #F0F2F7;border-bottom:1px solid #EDF0F5}
+.fp-table th:first-child{border-radius:9px 0 0 9px}
+.fp-table th:last-child{border-radius:0 9px 9px 0}
+.fp-table td{padding:8px 10px;border-bottom:1px solid #F4F6FA;color:#344054;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+.fp-table tbody tr:hover td{background:#FAFCFF}
+.fp-table td:first-child{font-weight:600;color:#0F172A}
+.fp-foot{display:flex;align-items:center;justify-content:space-between;font-size:13.5px;color:#98A2B3;margin-top:8px;gap:10px;flex-wrap:wrap}
+.fp-side{display:flex;flex-direction:column;gap:10px}
+.fp-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.fp-steps li{display:flex;gap:9px;font-size:14.5px;color:#344054;line-height:1.45}
+.fp-steps li b{width:22px;height:22px;border-radius:8px;background:#EEF2FF;color:#1D4ED8;font-size:13px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:700}
+.fp-note{font-size:14px;color:#667085;line-height:1.6;margin:0}
+.fp-sib{margin-top:10px;padding-top:9px;border-top:1px dashed #E7EAF0}
+.fp-sib>span{font-size:13.5px;color:#98A2B3;font-weight:600}
+.fp-sib-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.fp-sib-list button{border:1px solid #E6EAF2;background:#FBFCFE;border-radius:8px;padding:3px 9px;font-size:13.5px;color:#475467;cursor:pointer;font-family:inherit}
+.fp-sib-list button:hover{border-color:#1D4ED8;color:#1D4ED8}
+.fp-sib-list button.on{background:#EEF4FF;border-color:#BFD3FF;color:#1D4ED8;font-weight:700}
+@media(max-width:1100px){
+  .fp-grid{grid-template-columns:1fr}
+  .mo-stats{grid-template-columns:1fr}
+  .mn-l1{border-right:none;padding-right:4px}
+}
+
 </style>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 </head>
@@ -1621,52 +1718,38 @@ body.wb-mode .layout-wrapper{padding:12px 18px 14px}
     <div class="wb-mini-logo"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1E293B" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg></div>
     <div><div class="wb-mini-title">HR 工作台</div><div class="wb-mini-sub">专业 · 温度 · 效率</div></div>
   </div>
-  <div class="sidebar-menu">
-    <button class="sidebar-item active" data-role="admin" data-tab="7" data-nav="dashboard" onclick="switchTab(7)">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>工作台
+    <div class="sidebar-menu">
+    <div class="sidebar-group-label">业务模块</div>
+    <button class="sidebar-item" data-role="admin" data-l1="cockpit" onclick="hrNavL1('cockpit')">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 14l3.5-3.5"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+      <span class="sidebar-label">HR驾驶舱</span><span class="sb-arrow">›</span>
     </button>
-    <button class="sidebar-item" data-role="admin" data-tab="8" data-nav="org" onclick="switchTab(8)">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="14" width="6" height="5" rx="1"/><rect x="16" y="14" width="6" height="5" rx="1"/><path d="M12 7v4M5 14v-3h14v3"/></svg>组织架构
+    <button class="sidebar-item" data-role="all" data-l1="recruit" onclick="hrNavL1('recruit')">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span class="sidebar-label">招聘管理</span><span class="sb-arrow">›</span>
     </button>
-    <button class="sidebar-item" data-role="admin" data-tab="9" data-nav="employee" onclick="switchTab(9)">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>员工管理
+    <button class="sidebar-item" data-role="contract" data-l1="org" onclick="hrNavL1('org')">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="14" width="6" height="5" rx="1"/><rect x="16" y="14" width="6" height="5" rx="1"/><path d="M12 7v4M5 14v-3h14v3"/></svg>
+      <span class="sidebar-label">组织发展</span><span class="sb-arrow">›</span>
     </button>
-    <button class="sidebar-item" data-role="admin" data-tab="10" data-nav="attendance" onclick="switchTab(10)">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>考勤管理
+    <button class="sidebar-item" data-role="admin" data-l1="talent" onclick="hrNavL1('talent')">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12"/></svg>
+      <span class="sidebar-label">人才发展</span><span class="sb-arrow">›</span>
     </button>
-    <button class="sidebar-item" data-role="admin" data-tab="11" data-nav="salary" onclick="switchTab(11)">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>薪酬管理
+    <button class="sidebar-item" data-role="admin" data-l1="report" onclick="hrNavL1('report')">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span class="sidebar-label">数据报表</span><span class="sb-arrow">›</span>
     </button>
-    <button class="sidebar-item" data-tab="1" data-nav="recruit" onclick="switchTab(1)">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>招聘管理
-    </button>
-    <button class="sidebar-item" data-role="admin" data-tab="12" data-nav="training" onclick="switchTab(12)">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>培训发展
-    </button>
-    <button class="sidebar-item" data-role="admin" data-tab="13" data-nav="performance" onclick="switchTab(13)">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg>绩效管理
-    </button>
-    <button class="sidebar-item" data-role="admin" data-tab="14" data-nav="reports" onclick="switchTab(14)">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>数据报表
-    </button>
-    <button class="sidebar-item" data-role="admin" data-tab="15" data-nav="settings" onclick="switchTab(15)">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>系统设置
-    </button>
-    <div class="sidebar-group-label">日常事务</div>
-    <button class="sidebar-item" data-tab="2" data-nav="todos" onclick="switchTab(2)">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>待办事项
-    </button>
-    <button class="sidebar-item" data-tab="3" data-nav="hires" onclick="switchTab(3)">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>新人随访
-    </button>
-    <button class="sidebar-item contract-only" data-role="contract" data-tab="5" data-nav="contracts" onclick="switchTab(5)">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>合同台账
+    <div class="sidebar-group-label">系统公共层</div>
+    <button class="sidebar-item" data-role="all" data-l1="public" onclick="hrNavL1('public')">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span class="sidebar-label">公共能力</span><span class="sb-arrow">›</span>
     </button>
   </div>
   <div class="sidebar-footer">
     <div class="wb-foot-txt">让优秀的人<br>在这里相遇</div>
     <div class="wb-foot-sub">HR 智能工作台 · 一站式协作</div>
-    <div class="wb-status-line"><span class="wb-status-dot"></span><span>系统运行正常 · V2.2</span></div>
+    <div class="wb-status-line"><span class="wb-status-dot"></span><span>系统运行正常 · V3.0</span></div>
   </div>
 </div>
 
@@ -1864,16 +1947,9 @@ async function doLogin() {
     } catch(e) {}
     document.getElementById('loginOverlay').style.display = 'none';
     document.getElementById('mainApp').style.display = '';
-    currentTab = isAdmin() ? 7 : 1;
-    document.body.classList.toggle('wb-mode', currentTab === 7);
-    const _rsLogin = document.getElementById('rightSidebar');
-    if (_rsLogin) _rsLogin.style.display = (currentTab === 7) ? 'none' : '';
+    hrInitNav();
     updateHeader();
-    document.querySelectorAll('.sidebar-item,.tab-btn-mobile').forEach(b => b.classList.remove('active'));
-    const _nav = isAdmin() ? 'dashboard' : 'recruit';
-    const _sb = document.querySelector(`.sidebar-item[data-nav="${_nav}"]`);
-    if (_sb) _sb.classList.add('active');
-    document.querySelectorAll(`.tab-btn-mobile[data-tab="${currentTab}"]`).forEach(b => b.classList.add('active'));
+    syncNavUI();
     try { document.body.classList.toggle('wb-side-collapsed', localStorage.getItem('wbSideCollapsed') === '1'); } catch(e) {}
     await render();
     // Check for old localStorage data
@@ -1956,21 +2032,19 @@ function wbGlobalSearchGo() {
 function applyRoleGating() {
   const role = auth.role;
   let firstVisible = null;
-  document.querySelectorAll('.sidebar-item').forEach(el => {
+  document.querySelectorAll('.sidebar-item[data-l1]').forEach(el => {
     const r = el.getAttribute('data-role');
     const visible = (!r || r === 'all')
       || (r === 'admin' && role === 'admin')
       || (r === 'contract' && (role === 'admin' || role === 'contract_admin'));
     el.style.display = visible ? '' : 'none';
     if (visible && !firstVisible) firstVisible = el;
-    if (!visible && el.classList.contains('active')) {
-      el.classList.remove('active');
-      if (firstVisible && parseInt(firstVisible.getAttribute('data-tab')) !== currentTab) {
-        firstVisible.classList.add('active');
-        currentTab = parseInt(firstVisible.getAttribute('data-tab'));
-      }
-    }
   });
+  const cur = document.querySelector('.sidebar-item[data-l1].active');
+  if ((!cur || cur.style.display === 'none') && firstVisible) {
+    const it = hrDefaultItem(hrL1(firstVisible.getAttribute('data-l1')));
+    if (it) { HR_NAV = { l1: it.l1id, l2: it.l2id, l3: it.idx }; currentTab = it.tab; }
+  }
 }
 
 // ==================== Team Manage (Admin) ====================
@@ -2148,45 +2222,201 @@ function formatSignUnit(text) {
   ).join('');
 }
 
-// ==================== Tab Switching ====================
+// ==================== Tab Switching / 模块导航（一级-二级-三级） ====================
 let currentTab = 7;
 const WB_RECRUIT_TABS = [0, 1, 4, 6];
-function wbNavGroupOf(idx) {
-  if (WB_RECRUIT_TABS.includes(idx)) return 'recruit';
-  const map = {2:'todos',3:'hires',5:'contracts',7:'dashboard',8:'org',9:'employee',10:'attendance',11:'salary',12:'training',13:'performance',14:'reports',15:'settings'};
-  return map[idx] || ('tab' + idx);
-}
-function renderWbSubNav() {
-  const box = document.getElementById('wbSubNav');
-  if (!box) return;
-  let items = null, label = '';
-  if (WB_RECRUIT_TABS.includes(currentTab)) {
-    label = '招聘管理';
-    items = [
-      { tab: 0, name: '招聘看板', admin: true },
-      { tab: 1, name: '面试管理' },
-      { tab: 4, name: '招聘进度' },
-      { tab: 6, name: 'AI招聘助手' }
-    ];
-  } else if (currentTab === 9) {
-    label = '员工管理';
-    items = [
-      { tab: 9, name: '员工花名册' },
-      { tab: 3, name: '新人随访' },
-      { tab: 5, name: '合同台账', contract: true }
-    ];
+
+/* ---------------- 一级 / 二级 / 三级模块树 ----------------
+   L3 写法：'名称' 生成场景功能页；'名称@tab' 复用现有真实页面 */
+const HR_TREE_DEF = [
+  ['cockpit', 'HR驾驶舱', 'trend', 'indigo', '汇聚人力、招聘、组织与风险关键指标，为 HR 与管理层提供决策总览', [
+    ['overview', '经营总览', 'chart', 'indigo', ['人力总览@7', '关键指标', '人员趋势', '本月关注']],
+    ['recruit-dash', '招聘驾驶舱', 'resume', 'blue', ['招聘漏斗', '渠道效果', '在招岗位进度', '招聘成本']],
+    ['org-talent', '组织与人才', 'org', 'purple', ['组织健康度', '人才结构', '九宫格分布', '关键人才保留']],
+    ['risk', '风险预警', 'bell', 'orange', ['合同到期预警', '试用期到期预警', '缺编预警', '考勤异常预警', '离职风险预警']],
+    ['decision', '决策支持', 'chart', 'teal', ['人效分析', '成本分析', '离职归因', '管理建议']]
+  ]],
+  ['recruit', '招聘管理', 'users', 'blue', '从用人申请到转正的全流程招聘管理，覆盖需求、渠道、简历、面试、测评、录用、试用与分析', [
+    ['demand', '招聘需求管理', 'resume', 'blue', ['用人申请', '岗位需求@0', '编制校验', '招聘计划', '需求审批', '招聘优先级']],
+    ['channel', '职位与渠道管理', 'approve', 'cyan', ['职位发布', '渠道账号', '渠道效果', '简历来源', '渠道费用', '渠道合同']],
+    ['resume', '简历与候选人管理', 'users', 'purple', ['简历入库', '简历查重', '简历筛选@6', '候选人标签', '人才库', '黑名单', '重复候选人']],
+    ['interview', '面试流程管理', 'calendar', 'indigo', ['面试安排@1', '面试评价', '面试官管理', '面试轮次', '面试反馈', '面试日历']],
+    ['assessment', '测评与背调', 'check', 'teal', ['测评任务', '测评报告', '背景调查', '学历核验', '工作经历核验', '风险提示']],
+    ['offer', '录用与入职', 'onboard', 'green', ['Offer 审批', 'Offer 发放', '薪酬确认', '入职资料', '入职体检', '合同签署', '入职办理']],
+    ['probation', '试用期管理', 'clock', 'orange', ['试用期目标', '阶段评估@3', '转正申请', '转正审批', '试用期预警', '延期或解除记录']],
+    ['analysis', '招聘过程分析', 'chart', 'rose', ['招聘漏斗', '到面率', '通过率', 'Offer 接受率', '招聘周期', '渠道转化率', '招聘成本', '招聘进度@4']]
+  ]],
+  ['org', '组织发展', 'org', 'teal', '组织架构、人事档案、入转调离、考勤假期、薪酬福利、绩效与员工关系的组织发展管理', [
+    ['structure', '组织架构管理', 'org', 'blue', ['公司架构@8', '部门设置', '汇报关系', '部门调整', '组织沿革', '虚拟组织', '项目组']],
+    ['position', '岗位与编制管理', 'card', 'indigo', ['岗位体系', '岗位说明书', '岗位层级', '岗位编制', '定编核定', '缺编预警', '岗位价值评估']],
+    ['archive', '人事档案与信息', 'file', 'green', ['员工花名册@9', '基本信息', '合同信息', '证件信息', '异动记录', '档案附件', '信息变更审批']],
+    ['transfer', '入转调离管理', 'entry', 'purple', ['入职', '转正', '调岗', '晋升', '降职', '离职', '退休', '返聘', '离职交接', '离职原因分析']],
+    ['attendance', '考勤与假期管理', 'clock', 'cyan', ['考勤规则@10', '排班', '打卡', '加班', '请假', '销假', '年假', '病假', '调休', '考勤异常', '假期余额']],
+    ['payroll', '薪酬福利管理', 'card', 'orange', ['薪酬体系', '薪资结构', '薪资核算@11', '个税', '社保公积金', '补贴津贴', '奖金', '福利项目', '工资条']],
+    ['performance', '绩效管理', 'trend', 'rose', ['绩效方案@13', '目标设定', '绩效周期', '自评', '上级评价', '校准', '面谈', '申诉', '结果应用', '绩效改进']],
+    ['relations', '员工关系管理', 'help', 'teal', ['劳动合同@5', '续签', '变更', '解除', '劳动争议', '投诉举报', '员工关怀', '工会', '工伤', '职业病', '奖惩记录']],
+    ['policy', '制度与流程管理', 'book', 'slate', ['员工手册', '制度发布', '制度版本', '民主程序', '公示签收', '审批流程', '流程时效', '制度培训']],
+    ['ops', '组织运营分析', 'chart', 'amber', ['人效分析', '编制达成率', '人工成本率', '离职率', '缺勤率', '薪酬成本', '组织健康度']]
+  ]],
+  ['talent', '人才发展', 'award', 'purple', '人才盘点、继任梯队、培训体系、干部培养与职业发展，支撑关键人才保留与激励', [
+    ['inventory', '人才盘点', 'users', 'purple', ['盘点计划', '盘点模型', '九宫格', '绩效与潜力评估', '人才分类', '关键人才', '盘点报告']],
+    ['succession', '继任管理', 'org', 'indigo', ['关键岗位识别', '继任候选人', '继任梯队', '继任准备度', '继任计划', '岗位交接']],
+    ['training', '培训体系', 'book', 'cyan', ['培训需求', '培训计划@12', '课程库', '讲师库', '培训项目', '线上学习', '线下培训', '考试认证']],
+    ['training-run', '培训实施与评估', 'check', 'green', ['报名签到', '学习进度', '作业考试', '培训评估', '培训记录', '学时管理', '培训效果跟踪']],
+    ['leader', '干部与管理者培养', 'trend', 'orange', ['干部选拔', '干部任免', '干部考核', '管理者训练营', '领导力测评', '干部储备', '任期管理']],
+    ['career', '职业发展', 'chart', 'blue', ['职业通道', '职级标准', '晋升申请', '晋升评审', '发展面谈', '个人发展计划', '岗位轮换']],
+    ['retention', '人才保留与激励', 'gift', 'rose', ['核心人才识别', '保留计划', '长期激励', '调薪激励', '人才访谈', '离职风险预警', '敬业度调查']],
+    ['analysis', '人才发展分析', 'chart', 'teal', ['人才覆盖率', '关键岗位继任率', '培训完成率', '晋升率', '内部晋升占比', '人才流失率']]
+  ]],
+  ['report', '数据报表', 'chart', 'blue', '指标体系、人力数据看板、专题报表、数据预警与质量权限，支撑分析与决策', [
+    ['metric', '指标体系', 'book', 'indigo', ['指标目录', '指标定义', '计算公式', '统计口径', '数据来源', '指标责任人', '指标版本']],
+    ['dashboards', '人力数据看板', 'chart', 'blue', ['人员总览@14', '组织架构看板', '招聘看板', '绩效看板', '薪酬看板', '人才看板', '离职看板']],
+    ['topics', '专题报表', 'file', 'cyan', ['人员结构', '年龄工龄', '学历专业', '司龄分布', '编制执行', '人工成本', '招聘漏斗', '培训完成']],
+    ['alert', '数据预警', 'bell', 'orange', ['缺编预警', '合同到期', '试用期到期', '生日提醒', '考勤异常', '绩效异常', '离职风险', '关键人才流失']],
+    ['center', '报表中心', 'resume', 'teal', ['固定报表', '自定义报表', '报表订阅', '定时推送', '导出下载', '报表权限', '历史版本']],
+    ['quality', '数据质量与权限', 'check', 'purple', ['数据校验', '异常数据', '重复数据', '数据补录', '字段权限', '角色权限', '操作日志', '敏感信息脱敏']],
+    ['decision', '分析与决策', 'trend', 'rose', ['人效分析', '成本分析', '招聘效率分析', '人才结构分析', '离职归因', '趋势预测', '管理建议']]
+  ]],
+  ['public', '公共能力', 'gear', 'slate', '系统公共层：工作台、审批流程、主数据、权限安全、签署通信与外部系统对接', [
+    ['workspace', '工作台与消息', 'chart', 'slate', ['工作台首页@7', '待办事项@2', '消息通知']],
+    ['approval', '审批与流程', 'approve', 'blue', ['审批中心', '流程配置', '表单配置']],
+    ['master', '主数据', 'org', 'indigo', ['组织主数据', '人员主数据', '主数据同步']],
+    ['security', '权限与安全', 'gear', 'purple', ['权限管理', '角色管理', '数据范围', '操作日志']],
+    ['sign', '签署与通信', 'file', 'teal', ['电子签', '附件与印章', '短信与消息推送']],
+    ['integration', '外部系统对接', 'link', 'orange', ['考勤机对接', '财务系统对接', '社保系统对接', '招聘平台对接', 'OA 与 IM 对接']],
+    ['platform', '平台管理', 'gear', 'slate', ['系统设置@15', '数据备份与恢复', '版本与口径说明']]
+  ]]
+];
+
+const HR_TREE = [];
+const HR_ITEM_BY_KEY = {};
+const HR_ITEM_BY_TAB = {};
+const HR_OVERVIEW_TAB = {};
+(function hrBuildTree() {
+  let seq = 100;
+  HR_TREE_DEF.forEach(def => {
+    const l1 = { id: def[0], name: def[1], ico: def[2], cls: def[3], desc: def[4], l2: [] };
+    def[5].forEach(l2def => {
+      const l2 = { id: l2def[0], name: l2def[1], ico: l2def[2], cls: l2def[3], l1id: l1.id, l3: [] };
+      l2def[4].forEach((raw, i) => {
+        const seg = String(raw).split('@');
+        const l3 = { idx: String(i), name: seg[0], l1id: l1.id, l2id: l2.id, tab: seg[1] !== undefined ? parseInt(seg[1], 10) : (seq++) };
+        l3.key = l1.id + '.' + l2.id + '.' + l3.idx;
+        l2.l3.push(l3);
+        HR_ITEM_BY_KEY[l3.key] = l3;
+        if (!(l3.tab in HR_ITEM_BY_TAB)) HR_ITEM_BY_TAB[l3.tab] = l3;
+      });
+      l1.l2.push(l2);
+    });
+    l1.overviewTab = 200 + HR_TREE.length;
+    HR_OVERVIEW_TAB[l1.overviewTab] = l1;
+    HR_TREE.push(l1);
+  });
+})();
+
+const HR_L1_DEF = {
+  cockpit: ['overview', '0'], recruit: ['demand', '1'], org: ['structure', '0'],
+  talent: ['training', '1'], report: ['dashboards', '0'], public: ['workspace', '0']
+};
+let HR_NAV = { l1: 'cockpit', l2: 'overview', l3: '0' };
+
+function hrL1(id) { return HR_TREE.find(x => x.id === id) || HR_TREE[0]; }
+function hrL2(l1id, l2id) { const l1 = hrL1(l1id); return l1.l2.find(x => x.id === l2id) || l1.l2[0]; }
+function hrItem(l1id, l2id, l3idx) { return HR_ITEM_BY_KEY[l1id + '.' + l2id + '.' + l3idx] || null; }
+function hrCurrentItem() { return hrItem(HR_NAV.l1, HR_NAV.l2, HR_NAV.l3) || hrItem('cockpit', 'overview', '0'); }
+
+function hrCanAccess(l3) {
+  if (!l3) return false;
+  if (isAdmin()) return true;
+  const role = auth.role || 'member';
+  const l1 = l3.l1id;
+  if (role === 'contract_admin') {
+    if (l1 === 'talent' || l1 === 'cockpit' || l1 === 'report') return false;
+    if (l3.tab === 0 || l3.tab === 7) return false;
+    if (l3.tab < 100) return [1, 2, 3, 4, 5, 6].includes(l3.tab);
+    return l1 === 'recruit' || l1 === 'org' || l1 === 'public';
   }
-  if (!items) { box.innerHTML = ''; return; }
-  const visible = items.filter(x => (!x.admin || isAdmin()) && (!x.contract || isAdmin() || auth.role === 'contract_admin'));
-  box.innerHTML = `<div class="wb-subnav"><span class="wb-subnav-label">${label}</span>` +
-    visible.map(x => `<button class="${currentTab === x.tab ? 'active' : ''}" onclick="switchTab(${x.tab})">${x.name}</button>`).join('') +
-    `</div>`;
+  if (l1 !== 'recruit' && l1 !== 'public') return false;
+  if (l3.tab === 5) return false;
+  if (l3.tab >= 100) return true;
+  return [1, 2, 3, 4, 6].includes(l3.tab);
 }
-function wbToggleSidebar() {
-  const collapsed = document.body.classList.toggle('wb-side-collapsed');
-  try { localStorage.setItem('wbSideCollapsed', collapsed ? '1' : '0'); } catch (e) {}
-  const btn = document.querySelector('.sidebar-collapse svg');
-  if (btn) btn.innerHTML = collapsed ? '<polyline points="9 18 15 12 9 6"/>' : '<polyline points="15 18 9 12 15 6"/>';
+function hrCanOverview(l1) {
+  if (!l1) return false;
+  if (isAdmin()) return true;
+  return l1.id === 'recruit' || l1.id === 'public';
+}
+function hrDefaultItem(l1) {
+  const d = HR_L1_DEF[l1.id];
+  let it = d ? hrItem(l1.id, d[0], d[1]) : null;
+  if (it && hrCanAccess(it)) return it;
+  for (const l2 of l1.l2) for (const l3 of l2.l3) if (hrCanAccess(l3)) return l3;
+  return null;
+}
+
+/* ---------------- 导航动作 ---------------- */
+function hrSetNav(l1id, l2id, l3idx) {
+  const it = hrItem(l1id, l2id, l3idx);
+  if (!it) return;
+  HR_NAV = { l1: it.l1id, l2: it.l2id, l3: it.idx };
+  currentTab = it.tab;
+  syncNavUI();
+  render();
+}
+function hrNavTo(l1id, l2id, l3idx) {
+  const l1 = hrL1(l1id);
+  const l2 = hrL2(l1id, l2id);
+  let it = l3idx != null ? hrItem(l1.id, l2.id, l3idx) : null;
+  if (!it) it = l2.l3.find(x => hrCanAccess(x)) || l2.l3[0];
+  if (!hrCanAccess(it)) { showToast('当前角色无权访问「' + it.name + '」'); return; }
+  hrSetNav(it.l1id, it.l2id, it.idx);
+}
+function hrNavL1(l1id) {
+  const l1 = hrL1(l1id);
+  if (!hrCanOverview(l1)) {
+    const it = hrDefaultItem(l1);
+    if (it) hrSetNav(it.l1id, it.l2id, it.idx);
+    return;
+  }
+  const it = hrDefaultItem(l1);
+  if (it) hrSetNav(it.l1id, it.l2id, it.idx);
+}
+function hrNavOverview(l1id) {
+  const l1 = hrL1(l1id);
+  if (!hrCanOverview(l1)) { hrNavL1(l1id); return; }
+  const first = l1.l2[0];
+  HR_NAV = { l1: l1.id, l2: first.id, l3: '0' };
+  currentTab = l1.overviewTab;
+  syncNavUI();
+  render();
+}
+function hrInitNav() {
+  const l1 = isAdmin() ? hrL1('cockpit') : hrL1('recruit');
+  let it = hrDefaultItem(l1);
+  if (!it) it = HR_ITEM_BY_TAB[1] || hrDefaultItem(HR_TREE[1]);
+  if (it) { HR_NAV = { l1: it.l1id, l2: it.l2id, l3: it.idx }; currentTab = it.tab; }
+  syncNavUI();
+}
+
+function wbNavGroupOf(idx) {
+  const it = HR_ITEM_BY_TAB[idx];
+  return it ? it.l1id : 'cockpit';
+}
+function wbCrumbPath() {
+  const el = document.getElementById('wbCrumb');
+  if (!el) return;
+  const l1 = hrL1(HR_NAV.l1);
+  const ovL1 = HR_OVERVIEW_TAB[currentTab];
+  let path = `<span>${escapeHtml(l1.name)}</span><span class="wb-crumb-sep">/</span>`;
+  if (ovL1) {
+    path += `<b>模块总览</b>`;
+  } else {
+    const l2 = hrL2(HR_NAV.l1, HR_NAV.l2);
+    const it = hrCurrentItem();
+    path += `${escapeHtml(l2.name)}<span class="wb-crumb-sep">/</span><b>${escapeHtml(it.name)}</b>`;
+  }
+  el.innerHTML = `<div class="wb-crumb-path">${path}</div>
+    <div class="wb-crumb-right"><button class="wb-crumb-btn" onclick="render()" title="刷新当前页"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1E293B" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>刷新</button></div>`;
 }
 function wbCrumb(title, extra) {
   const el = document.getElementById('wbCrumb');
@@ -2194,21 +2424,349 @@ function wbCrumb(title, extra) {
   el.innerHTML = `<div>工作台 <span class="wb-crumb-sep">/</span> <b>${escapeHtml(title || '总览')}</b></div>
     <div class="wb-crumb-right">${extra || ''}<button class="wb-crumb-btn" onclick="render()" title="刷新当前页"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1E293B" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>刷新</button></div>`;
 }
+function wbToggleSidebar() {
+  const collapsed = document.body.classList.toggle('wb-side-collapsed');
+  try { localStorage.setItem('wbSideCollapsed', collapsed ? '1' : '0'); } catch (e) {}
+  const btn = document.querySelector('.sidebar-collapse svg');
+  if (btn) btn.innerHTML = collapsed ? '<polyline points="9 18 15 12 9 6"/>' : '<polyline points="15 18 9 12 15 6"/>';
+}
+
+/* ---------------- 二级 / 三级导航条 ---------------- */
+function renderModuleNav() {
+  const box = document.getElementById('wbSubNav');
+  if (!box) return;
+  const l1 = hrL1(HR_NAV.l1);
+  const isOv = !!HR_OVERVIEW_TAB[currentTab];
+  const l2 = hrL2(HR_NAV.l1, HR_NAV.l2);
+  const l2Html = l1.l2.map(x => `<button class="${!isOv && x.id === l2.id ? 'on' : ''}" onclick="hrNavTo('${l1.id}','${x.id}',null)">${escapeHtml(x.name)}</button>`).join('');
+  const l3Html = l2.l3.map(x => `<button class="${!isOv && x.idx === HR_NAV.l3 ? 'on' : ''}" onclick="hrNavTo('${l1.id}','${l2.id}','${x.idx}')">${escapeHtml(x.name)}</button>`).join('');
+  box.innerHTML = `<div class="mn-bar">
+    <div class="mn-row mn-l2">
+      <span class="mn-l1"><span class="mn-l1-ico" style="background:${wbDeep(l1.cls)}">${wbIco(l1.ico, 15)}</span>${escapeHtml(l1.name)}</span>
+      <button class="mn-ov ${isOv ? 'on' : ''}" onclick="hrNavOverview('${l1.id}')">模块总览</button>
+      <div class="mn-scroll">${l2Html}</div>
+    </div>
+    <div class="mn-row mn-l3">
+      <span class="mn-l3-label">${escapeHtml(l2.name)}</span>
+      <div class="mn-scroll">${l3Html}</div>
+    </div>
+  </div>`;
+}
+function renderWbSubNav() { renderModuleNav(); }
+function syncNavUI() {
+  document.querySelectorAll('.sidebar-item[data-l1]').forEach(b => b.classList.toggle('active', b.getAttribute('data-l1') === HR_NAV.l1));
+  document.querySelectorAll('.tab-btn-mobile').forEach(b => b.classList.toggle('active', parseInt(b.dataset.tab, 10) === currentTab));
+  renderModuleNav();
+  wbCrumbPath();
+  // 统一浅色 SaaS 背景；模块总览页 / 三级功能页 / 首页隐藏右侧日历，保证内容区满宽
+  document.body.classList.add('wb-mode');
+  const hideRs = currentTab === 7 || !!HR_OVERVIEW_TAB[currentTab]
+    || (HR_ITEM_BY_TAB[currentTab] && HR_ITEM_BY_TAB[currentTab].tab >= 100);
+  const rs = document.getElementById('rightSidebar');
+  if (rs) rs.style.display = hideRs ? 'none' : '';
+}
+
 function switchTab(idx) {
   if (idx === 0 && !isAdmin()) idx = 1;
   if (idx === 7 && !isAdmin()) idx = 1;
-  currentTab = idx;
-  const nav = wbNavGroupOf(idx);
-  document.querySelectorAll('.sidebar-item,.tab-btn-mobile').forEach(b => b.classList.remove('active'));
-  const sideBtn = document.querySelector(`.sidebar-item[data-nav="${nav}"]`);
-  if (sideBtn) sideBtn.classList.add('active');
-  document.querySelectorAll(`.tab-btn-mobile[data-tab="${idx}"]`).forEach(b => b.classList.add('active'));
-  renderWbSubNav();
-  document.body.classList.toggle('wb-mode', idx === 7);
-  wbCrumb(sideBtn ? sideBtn.textContent.trim() : '总览');
-  const rs = document.getElementById('rightSidebar');
-  if (rs) rs.style.display = (idx === 7) ? 'none' : '';
-  render();
+  const l3 = HR_ITEM_BY_TAB[idx];
+  if (!l3) { if (HR_OVERVIEW_TAB[idx]) { hrNavOverview(HR_OVERVIEW_TAB[idx].id); return; } return; }
+  if (!hrCanAccess(l3)) {
+    showToast('当前角色无权访问「' + l3.name + '」');
+    return;
+  }
+  hrSetNav(l3.l1id, l3.l2id, l3.idx);
+}
+
+/* ---------------- 模块总览页 ---------------- */
+function renderModuleOverview(l1) {
+  const box = document.getElementById('moduleContent');
+  if (!box) return;
+  let total = 0, live = 0;
+  l1.l2.forEach(l2 => { total += l2.l3.length; l2.l3.forEach(x => { if (x.tab < 100) live++; }); });
+  const cards = l1.l2.map(l2 => {
+    const chips = l2.l3.map(x => {
+      const lv = x.tab < 100;
+      return `<button class="mo-chip ${lv ? 'live' : ''}" title="${lv ? '已接入真实数据页面' : '场景示例功能页'}" onclick="hrNavTo('${l1.id}','${l2.id}','${x.idx}')"><i></i>${escapeHtml(x.name)}</button>`;
+    }).join('');
+    return `<section class="mo-card">
+      <div class="mo-card-h"><span class="ds-ico" style="background:${wbDeep(l2.cls)}">${wbIco(l2.ico, 14)}</span><b>${escapeHtml(l2.name)}</b><em>${l2.l3.length} 项功能</em></div>
+      <div class="mo-chips">${chips}</div>
+    </section>`;
+  }).join('');
+  const def = hrDefaultItem(l1);
+  box.innerHTML = `<div class="mo-page">
+    <div class="mo-hero">
+      <div class="mo-hero-l"><span class="mo-hero-ico">${wbIco(l1.ico, 24)}</span>
+        <div><h2>${escapeHtml(l1.name)}</h2><p>${escapeHtml(l1.desc)}</p></div></div>
+      <div class="mo-hero-r">
+        ${def ? `<button class="mo-hero-btn solid" onclick="hrNavTo('${def.l1id}','${def.l2id}','${def.idx}')">进入${escapeHtml(def.name)}</button>` : ''}
+      </div>
+    </div>
+    <div class="mo-stats">
+      <div class="mo-stat"><span class="ds-ico" style="background:${wbDeep('blue')}">${wbIco('layers', 16)}</span><div><b>${l1.l2.length}</b><span> 个二级模块</span></div></div>
+      <div class="mo-stat"><span class="ds-ico" style="background:${wbDeep('purple')}">${wbIco('check', 16)}</span><div><b>${total}</b><span> 项三级功能</span></div></div>
+      <div class="mo-stat"><span class="ds-ico" style="background:${wbDeep('green')}">${wbIco('trend', 16)}</span><div><b>${live}</b><span> 个已接入真实数据页面（绿点标记）</span></div></div>
+    </div>
+    <div class="mo-cards">${cards}</div>
+  </div>`;
+}
+
+/* ---------------- 三级场景功能页（通用） ---------------- */
+const HR_POOL = {
+  names: ['张伟', '李娜', '王芳', '刘洋', '陈静', '杨帆', '赵敏', '黄磊', '周婷', '吴昊', '徐丽', '孙强', '马超', '朱琳', '胡军', '郭燕', '何鑫', '高媛', '林峰', '罗丹'],
+  depts: ['销售部', '会计部', '人事行政部', '技术部', '运营部', '市场部', '客服部', '财务部'],
+  poss: ['销售顾问', '会计', '招聘专员', '前端工程师', '运营专员', '市场专员', '客服主管', '人事经理'],
+  owners: ['王燕', '张丽雯', '施骏', '宋倩倩', '罗晴', '李娜', '陈静'],
+  channels: ['BOSS直聘', '智联招聘', '前程无忧', '内部推荐', '脉脉', '校园招聘'],
+  courses: ['新员工入职引导', '财税合规与开票规范', '销售沟通与回款管理', '劳动用工风险', '管理者训练营', '客户服务礼仪'],
+  docs: ['员工手册 V3.2', '劳动合同模板', '岗位说明书', '考勤管理制度', '薪酬福利制度', '招聘管理办法'],
+  notes: ['已确认', '待补充材料', '已同步主数据', '需上级复核', '已归档', '跟进中'],
+  types: ['常规', '专项', '临时']
+};
+const HR_FIELD_LABEL = {
+  name: '姓名', dept: '部门', pos: '岗位', date: '日期', date2: '截止日期', type: '类型', status: '状态',
+  owner: '负责人', num: '数量', num2: '在岗', score: '得分', level: '等级', channel: '来源渠道',
+  amount: '金额', course: '课程', doc: '文档', note: '备注'
+};
+const HR_L1_DEFAULTS = {
+  cockpit: {
+    cols: ['name:对象', 'dept:部门', 'num:数值', 'date:统计日期', 'status:状态'],
+    kpis: ['统计对象', '本期数值', '待跟进', '完成率'],
+    steps: ['汇聚数据并校验统计口径', '计算指标并与上期对比', '识别异常并下钻归因分析', '输出管理建议并持续跟进']
+  },
+  recruit: {
+    cols: ['name:候选人', 'pos:岗位', 'dept:部门', 'date:日期', 'status:状态'],
+    kpis: ['本月新增', '待处理', '本月完成', '完成率'],
+    steps: ['发起申请 / 录入候选人信息', '资格校验与审批', '执行跟进并更新状态', '结果确认并归档留痕']
+  },
+  org: {
+    cols: ['name:员工', 'dept:部门', 'pos:岗位', 'date:日期', 'status:状态'],
+    kpis: ['在册人数', '本月新增', '待处理', '完成率'],
+    steps: ['录入信息 / 发起流程', '规则校验与审批', '办理执行与结果确认', '归档留痕并同步主数据']
+  },
+  talent: {
+    cols: ['name:员工', 'dept:部门', 'pos:岗位', 'score:评分', 'date:日期', 'status:状态'],
+    kpis: ['覆盖人数', '进行中', '已完成', '完成率'],
+    steps: ['制定计划并识别对象', '评估校准与名单确认', '实施培养并跟踪反馈', '结果应用与档案更新']
+  },
+  report: {
+    cols: ['name:对象', 'dept:部门', 'num:数值', 'date:统计周期', 'status:状态'],
+    kpis: ['统计对象', '本期数值', '待处理', '完成率'],
+    steps: ['选择指标与统计口径', '抽取数据并校验质量', '生成报表并复核', '发布订阅 / 导出归档']
+  },
+  public: {
+    cols: ['name:名称', 'type:类型', 'owner:负责人', 'date:更新时间', 'status:状态'],
+    kpis: ['配置项', '已启用', '待处理', '完成率'],
+    steps: ['配置参数并授权', '校验并发布生效', '运行监控与异常处理', '操作留痕与定期复核']
+  }
+};
+const HR_L2_META = {
+  'cockpit.risk': { cols: ['name:风险对象', 'dept:部门', 'type:风险类型', 'date:预警日期', 'status:状态'], kpis: ['本期预警', '高风险', '已处理', '处置率'], types: ['合同到期', '试用期到期', '缺编预警', '考勤异常', '离职风险'], status: ['高风险', '中风险', '已处理', '低风险'], steps: ['规则识别风险名单', '分级推送责任人', '跟进处置并记录结果', '闭环复核与规则调优'] },
+  'cockpit.recruit-dash': { cols: ['name:统计项', 'dept:维度', 'num:本期数值', 'date:统计周期', 'status:状态'], kpis: ['在招岗位', '本月面试', '本月入职', '招聘完成率'] },
+  'cockpit.decision': { cols: ['name:分析主题', 'dept:涉及部门', 'num:影响数值', 'date:分析周期', 'status:状态'], kpis: ['分析主题', '已输出建议', '待跟进', '采纳率'] },
+  'recruit.demand': { cols: ['name:申请人', 'pos:需求岗位', 'dept:用人部门', 'num:需求人数', 'date:期望到岗', 'status:状态'], kpis: ['本月需求', '待审批', '已通过', '完成率'], steps: ['提交用人申请', '编制校验与需求审批', '确定招聘优先级', '发布岗位并进入招聘'], status: ['待审批', '已通过', '已驳回', '招聘中'] },
+  'recruit.channel': { cols: ['name:渠道名称', 'type:渠道类型', 'num:本月简历', 'amount:渠道费用', 'status:状态'], kpis: ['合作渠道', '本月投递', '渠道费用', '有效率'], types: ['招聘网站', '社交招聘', '内推', '校园招聘', '猎头'], status: ['合作中', '待续费', '已暂停', '重点渠道'] },
+  'recruit.resume': { cols: ['name:候选人', 'pos:应聘岗位', 'channel:来源渠道', 'date:入库日期', 'status:状态'], kpis: ['本月入库', '待筛选', '初筛通过', '筛选通过率'], status: ['待筛选', '初筛通过', '待面试', '已淘汰'] },
+  'recruit.interview': { cols: ['name:候选人', 'pos:岗位', 'date2:面试时间', 'type:面试轮次', 'owner:面试官', 'status:状态'], kpis: ['本月面试', '待面试', '已反馈', '到面率'], types: ['初试', '复试', '终面', 'HR 面'], status: ['待面试', '已通过', '待复试', '未通过'] },
+  'recruit.assessment': { cols: ['name:候选人', 'pos:岗位', 'type:测评项目', 'score:得分', 'date:日期', 'status:状态'], kpis: ['本月测评', '待完成', '已完成', '通过率'], types: ['性格测评', '能力测评', '背景调查', '学历核验', '工作经历核验'], status: ['待完成', '进行中', '已完成', '风险提示'] },
+  'recruit.offer': { cols: ['name:候选人', 'pos:岗位', 'dept:部门', 'amount:薪资', 'date:Offer 日期', 'status:状态'], kpis: ['本月 Offer', '待审批', '已发放', '接受率'], status: ['待审批', '已发放', '已接受', '已拒绝'] },
+  'recruit.probation': { cols: ['name:员工', 'dept:部门', 'pos:岗位', 'date:入职日期', 'owner:带教人', 'status:状态'], kpis: ['试用期人数', '本月转正', '待评估', '转正率'], status: ['试用中', '待评估', '已转正', '延期'] },
+  'recruit.analysis': { cols: ['name:指标', 'dept:维度', 'num:本期数值', 'date:统计周期', 'status:状态'], kpis: ['在招岗位', '平均招聘周期', 'Offer 接受率', '招聘完成率'] },
+  'org.structure': { cols: ['dept:部门', 'type:层级', 'owner:负责人', 'num:在岗人数', 'status:状态'], kpis: ['部门数量', '在岗人数', '管理跨度', '组织完整度'], types: ['一级部门', '二级部门', '项目组', '虚拟组织'], status: ['正常', '调整中', '筹备中', '待确认'] },
+  'org.position': { cols: ['pos:岗位名称', 'dept:部门', 'level:职级', 'num:编制数', 'num2:在岗人数', 'status:状态'], kpis: ['岗位总数', '编制合计', '在岗合计', '编制达成率'], status: ['编制充足', '缺编', '暂停招聘', '超编'] },
+  'org.transfer': { cols: ['name:员工', 'dept:部门', 'type:异动类型', 'date:生效日期', 'status:状态'], kpis: ['本月异动', '待审批', '已生效', '完成率'], types: ['入职', '转正', '调岗', '晋升', '降职', '离职', '退休', '返聘'], status: ['待审批', '已生效', '已归档', '已驳回'] },
+  'org.attendance': { cols: ['name:员工', 'dept:部门', 'date:日期', 'type:异常类型', 'status:状态'], kpis: ['本月出勤率', '异常人次', '待核对', '完成率'], types: ['迟到', '早退', '缺卡', '外勤未打卡', '加班超时'], status: ['待确认', '已补卡', '已审批', '已处理'] },
+  'org.payroll': { cols: ['name:员工', 'dept:部门', 'amount:应发工资', 'num:出勤天数', 'status:状态'], kpis: ['本月薪资核算', '待复核', '已发放', '核算完成率'], status: ['待核算', '待复核', '已确认', '已发放'] },
+  'org.performance': { cols: ['name:员工', 'dept:部门', 'score:绩效得分', 'level:绩效等级', 'status:状态'], kpis: ['参评人数', '已完成评价', '待面谈', '完成率'], status: ['待自评', '待上级评价', '已校准', '已完成'], levels: true },
+  'org.relations': { cols: ['name:员工', 'type:事项类型', 'date:日期', 'owner:负责人', 'status:状态'], kpis: ['本月事项', '待处理', '已完成', '完成率'], types: ['劳动合同', '续签', '变更', '解除', '劳动争议', '员工关怀', '奖惩记录'], status: ['待处理', '处理中', '已完成', '已归档'] },
+  'org.policy': { cols: ['doc:制度名称', 'type:版本', 'date:发布日期', 'owner:责任人', 'status:状态'], kpis: ['制度总数', '现行有效', '待发布', '签收率'], types: ['V1.0', 'V2.0', 'V3.2', '草案'], status: ['现行有效', '待发布', '修订中', '已废止'] },
+  'org.ops': { cols: ['name:指标', 'dept:部门', 'num:本期数值', 'date:统计周期', 'status:状态'], kpis: ['在册人数', '编制达成率', '人工成本率', '离职率'] },
+  'talent.inventory': { cols: ['name:员工', 'dept:部门', 'pos:岗位', 'score:潜力评分', 'level:九宫格', 'status:状态'], kpis: ['盘点人数', '已完成', '关键人才', '完成率'], status: ['待盘点', '评估中', '已校准', '已完成'] },
+  'talent.succession': { cols: ['pos:关键岗位', 'name:继任候选人', 'dept:部门', 'score:准备度', 'status:状态'], kpis: ['关键岗位', '继任候选人', '就绪人数', '继任覆盖率'], status: ['可立即接任', '1 年内可接任', '培养中', '待识别'] },
+  'talent.training': { cols: ['course:课程 / 项目', 'type:培训形式', 'owner:讲师', 'date:开课日期', 'status:状态'], kpis: ['本月课程', '参训人次', '已完成', '完成率'], types: ['线上学习', '线下培训', '混合式', '认证考试'], status: ['待开课', '进行中', '已完成', '已取消'] },
+  'talent.training-run': { cols: ['course:课程', 'name:学员', 'date:日期', 'num:学时', 'status:状态'], kpis: ['报名人次', '已签到', '已完成学时', '完成率'], status: ['已报名', '学习中', '已完成', '缺勤'] },
+  'talent.leader': { cols: ['name:干部', 'dept:部门', 'pos:职务', 'score:考核得分', 'status:状态'], kpis: ['在册干部', '储备干部', '待考核', '完成率'], status: ['在任', '储备', '待任免', '考察中'] },
+  'talent.career': { cols: ['name:员工', 'dept:部门', 'level:当前职级', 'type:通道', 'status:状态'], kpis: ['晋升申请', '待评审', '已通过', '晋升率'], types: ['管理通道', '专业通道', '技能通道'], status: ['待申请', '评审中', '已通过', '未通过'] },
+  'talent.retention': { cols: ['name:员工', 'dept:部门', 'pos:岗位', 'type:激励方式', 'status:状态'], kpis: ['核心人才', '保留计划', '调薪激励', '保留率'], types: ['保留计划', '长期激励', '调薪激励', '人才访谈'], status: ['计划中', '执行中', '已落地', '待评估'] },
+  'talent.analysis': { cols: ['name:指标', 'dept:维度', 'num:本期数值', 'date:统计周期', 'status:状态'], kpis: ['人才覆盖率', '继任率', '培训完成率', '晋升率'] },
+  'report.metric': { cols: ['name:指标名称', 'type:指标分类', 'owner:责任人', 'date:更新日期', 'status:状态'], kpis: ['指标总数', '已发布', '待评审', '完整度'], types: ['人力效能', '招聘', '薪酬', '培训', '组织'], status: ['已发布', '待评审', '修订中', '已停用'] },
+  'report.center': { cols: ['name:报表名称', 'type:报表类型', 'date:更新日期', 'owner:负责人', 'status:状态'], kpis: ['报表总数', '已订阅', '待生成', '完成率'], types: ['固定报表', '自定义报表', '订阅推送'], status: ['已发布', '生成中', '待审核', '已下线'] },
+  'report.alert': { cols: ['name:预警对象', 'dept:部门', 'type:预警类型', 'date:预警日期', 'status:状态'], kpis: ['本月预警', '待处理', '已处理', '处置率'], types: ['缺编预警', '合同到期', '试用期到期', '考勤异常', '离职风险'], status: ['高风险', '中风险', '已处理', '低风险'] },
+  'report.topics': { cols: ['name:报表主题', 'dept:范围', 'num:数量', 'date:统计周期', 'status:状态'], kpis: ['专题数量', '已生成', '待复核', '完成率'] },
+  'report.dashboards': { cols: ['name:看板名称', 'dept:覆盖范围', 'num:图表数', 'date:更新日期', 'status:状态'], kpis: ['看板数量', '已发布', '待更新', '完成率'] },
+  'public.approval': { cols: ['name:审批事项', 'type:流程类型', 'dept:发起部门', 'date:提交时间', 'status:状态'], kpis: ['待我审批', '我发起的', '已通过', '平均时效'], status: ['待审批', '审批中', '已通过', '已驳回'] },
+  'public.security': { cols: ['name:账号 / 角色', 'type:权限类型', 'dept:数据范围', 'date:更新时间', 'status:状态'], kpis: ['账号数', '启用角色', '待复核', '覆盖率'], types: ['角色权限', '数据范围', '字段权限', '操作日志'], status: ['正常', '已停用', '待复核', '已授权'] },
+  'public.sign': { cols: ['name:文件 / 通道', 'type:类型', 'num:数量', 'date:日期', 'status:状态'], kpis: ['本月签署', '待签署', '已发送', '完成率'], types: ['电子签', '附件', '印章', '短信推送'], status: ['待签署', '签署中', '已完成', '已失效'] },
+  'public.integration': { cols: ['name:系统名称', 'type:对接方式', 'owner:负责人', 'date:最近同步', 'status:状态'], kpis: ['对接系统', '运行正常', '待处理', '同步成功率'], types: ['API 对接', '文件导入', '定时同步'], status: ['运行正常', '待配置', '同步异常', '已停用'] },
+  'public.platform': { cols: ['name:配置项', 'type:分类', 'owner:操作人', 'date:更新时间', 'status:状态'], kpis: ['配置项', '已启用', '待处理', '完成率'] }
+};
+
+function hrHash(s) {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function hrRng(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function hrPick(rng, arr) { return arr[Math.floor(rng() * arr.length) % arr.length]; }
+function hrFieldVal(f, rng, meta, i) {
+  const pad = n => String(n).padStart(2, '0');
+  switch (f) {
+    case 'name': {
+      const base = meta && meta._nb != null ? meta._nb : 0;
+      return HR_POOL.names[(base + (i || 0) * 3) % HR_POOL.names.length];
+    }
+    case 'dept': return hrPick(rng, HR_POOL.depts);
+    case 'pos': return hrPick(rng, HR_POOL.poss);
+    case 'date': return '2026-12-' + pad(1 + Math.floor(rng() * 28));
+    case 'date2': return '2026-12-' + pad(1 + Math.floor(rng() * 28)) + ' ' + pad(9 + Math.floor(rng() * 8)) + ':00';
+    case 'type': return hrPick(rng, (meta && meta.types) || HR_POOL.types);
+    case 'status': return hrPick(rng, (meta && meta.status) || ['已完成', '进行中', '待处理', '待审批']);
+    case 'owner': return hrPick(rng, HR_POOL.owners);
+    case 'num': return String(1 + Math.floor(rng() * 36));
+    case 'num2': return String(1 + Math.floor(rng() * 24));
+    case 'score': return String(68 + Math.floor(rng() * 31));
+    case 'level': return hrPick(rng, ['P5', 'P6', 'P7', 'M1', 'M2', 'A', 'B+']);
+    case 'channel': return hrPick(rng, HR_POOL.channels);
+    case 'amount': return '¥' + (6 + Math.floor(rng() * 18)) + 'K';
+    case 'course': return hrPick(rng, HR_POOL.courses);
+    case 'doc': return hrPick(rng, HR_POOL.docs);
+    case 'note': return hrPick(rng, HR_POOL.notes);
+    default: return '-';
+  }
+}
+function hrMeta(l1id, l2id) {
+  const key = l1id + '.' + l2id;
+  const def = HR_L1_DEFAULTS[l1id] || HR_L1_DEFAULTS.cockpit;
+  return Object.assign({}, def, HR_L2_META[key] || {});
+}
+function fpStatusClass(s) {
+  const t = String(s);
+  if (/未通过|驳回|异常|过期|逾期|淘汰|黑名单|失败|已拒绝|已取消|已停用|已废止/.test(t)) return 'wait';
+  if (/高风险/.test(t)) return 'wait';
+  if (/已完成|通过|已生效|已归档|已发放|已入职|达标|正常|有效|已启用|已处理|已接受|已转正|已确认|已落地|已发布|可立即接任|在任|充足|重点渠道|低风险/.test(t)) return 'done';
+  if (/进行中|审批中|处理中|跟进中|面试中|待复试|待审批|待确认|待复核|中风险|评审中|生成中|签署中|学习中|评估中|调整中|考察中|修订中|执行中|计划中/.test(t)) return 'doing';
+  if (/待|未|新|草稿|筹备中|储备|培养中|试点/.test(t)) return 'new';
+  return 'publish';
+}
+function fpEscape(v) { return escapeHtml(String(v == null ? '' : v)); }
+
+function renderFeaturePage(l3) {
+  const box = document.getElementById('moduleContent');
+  if (!box) return;
+  const l1 = hrL1(l3.l1id);
+  const l2 = hrL2(l3.l1id, l3.l2id);
+  const meta = hrMeta(l3.l1id, l3.l2id);
+  const cols = meta.cols.map(c => {
+    const p = String(c).split(':');
+    return { f: p[0], label: p[1] || HR_FIELD_LABEL[p[0]] || p[0] };
+  });
+  const rng = hrRng(hrHash(l3.key + '#rows'));
+  meta._nb = Math.floor(hrRng(hrHash(l3.key + '#nm'))() * HR_POOL.names.length);
+  const rows = [];
+  for (let i = 0; i < 7; i++) {
+    const r = {};
+    cols.forEach(c => { r[c.f] = hrFieldVal(c.f, rng, meta, i); });
+    rows.push(r);
+  }
+  const rk = hrRng(hrHash(l3.key + '#kpi'));
+  const n1 = 24 + Math.floor(rk() * 160);
+  const n2 = 2 + Math.floor(rk() * 12);
+  const n3 = Math.max(4, n1 - n2 - Math.floor(rk() * 8));
+  const rate = 72 + Math.floor(rk() * 24);
+  const kl = meta.kpis || ['累计记录', '待处理', '本月完成', '完成率'];
+  const kpis = [
+    { label: kl[0], val: String(n1), unit: '条', ico: 'chart', cls: 'blue', tint: '#3B82F6' },
+    { label: kl[1], val: String(n2), unit: '项', ico: 'clock', cls: 'orange', tint: '#F97316' },
+    { label: kl[2], val: String(n3), unit: '条', ico: 'check', cls: 'green', tint: '#10B981' },
+    { label: kl[3], val: rate + '%', unit: '', ico: 'trend', cls: 'purple', tint: '#8B5CF6' }
+  ];
+  const kpiHtml = `<div class="ds-kpis fp-kpis">${kpis.map(k => `<div class="ds-kpi" style="--tint:${k.tint};cursor:default">
+      <div class="ds-kpi-h"><span class="ds-kpi-chip" style="background:${wbDeep(k.cls)}">${wbIco(k.ico, 18)}</span><span class="ds-kpi-label">${escapeHtml(k.label)}</span></div>
+      <div class="ds-kpi-val">${k.val}${k.unit ? `<span>${k.unit}</span>` : ''}</div>
+      <div class="ds-kpi-sub"><span class="ds-muted">场景示例 · 接入真实数据后自动更新</span></div>
+    </div>`).join('')}</div>`;
+  const head = cols.map(c => `<th>${escapeHtml(c.label)}</th>`).join('');
+  const tbody = rows.map(r => `<tr>${cols.map(c => c.f === 'status'
+    ? `<td><span class="wb-status ${fpStatusClass(r[c.f])}">${fpEscape(r[c.f])}</span></td>`
+    : `<td>${fpEscape(r[c.f])}</td>`).join('')}</tr>`).join('');
+  const steps = (meta.steps || HR_L1_DEFAULTS[l3.l1id].steps).map((s, i) => `<li><b>${i + 1}</b><span>${escapeHtml(s)}</span></li>`).join('');
+  const sibs = l2.l3.map(s => `<button class="${s.idx === l3.idx ? 'on' : ''}" onclick="hrNavTo('${l3.l1id}','${l3.l2id}','${s.idx}')">${escapeHtml(s.name)}</button>`).join('');
+  const desc = `围绕「${l2.name}」场景，提供${l3.name}的记录管理、状态跟踪与数据留痕。`;
+  box.innerHTML = `<div class="fp-page">
+    <div class="fp-head">
+      <div class="fp-head-l">
+        <span class="fp-ico" style="background:${wbDeep(l2.cls || l1.cls)}">${wbIco(l2.ico || l1.ico, 22)}</span>
+        <div>
+          <div class="fp-path"><b>${escapeHtml(l1.name)}</b> / ${escapeHtml(l2.name)}</div>
+          <h2>${escapeHtml(l3.name)}</h2>
+          <p>${escapeHtml(desc)}</p>
+        </div>
+      </div>
+      <div class="fp-head-r">
+        <span class="fp-tag">场景示例</span>
+        <button class="ds-btn" onclick="showToast('场景示例：接入业务数据后可新增「${escapeHtml(l3.name)}」记录')">＋ 新建</button>
+        <button class="ds-btn ds-btn-pri" onclick="fpExport()">导出当前列表</button>
+      </div>
+    </div>
+    ${kpiHtml}
+    <div class="fp-grid">
+      <section class="fp-card">
+        <div class="fp-ch">
+          <div class="fp-title"><span class="ds-ico" style="background:${wbDeep(l2.cls || 'blue')}">${wbIco('file', 14)}</span>${escapeHtml(l3.name)}列表</div>
+          <div class="fp-tools">
+            <div class="fp-search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input id="fpSearch" placeholder="搜索当前列表..." oninput="fpFilter(this.value)"></div>
+          </div>
+        </div>
+        <table class="fp-table" id="fpTable"><thead><tr>${head}</tr></thead><tbody id="fpTbody">${tbody}</tbody></table>
+        <div class="fp-foot"><span>共 ${rows.length} 条记录 · 场景示例数据，接入后显示真实记录</span><span>第 1 / 1 页</span></div>
+      </section>
+      <aside class="fp-side">
+        <section class="fp-card">
+          <div class="fp-ch"><div class="fp-title"><span class="ds-ico" style="background:${wbDeep('indigo')}">${wbIco('approve', 14)}</span>处理流程</div></div>
+          <ol class="fp-steps">${steps}</ol>
+        </section>
+        <section class="fp-card">
+          <div class="fp-ch"><div class="fp-title"><span class="ds-ico" style="background:${wbDeep('teal')}">${wbIco('help', 14)}</span>口径与说明</div></div>
+          <p class="fp-note">${escapeHtml(meta.note || '当前为场景示例：接入业务数据与审批流后，本页将展示真实记录、审批状态与统计口径。数据口径与「数据报表 / 指标体系」保持一致。')}</p>
+          <div class="fp-sib"><span>${escapeHtml(l2.name)} · 同模块功能</span><div class="fp-sib-list">${sibs}</div></div>
+        </section>
+      </aside>
+    </div>
+  </div>`;
+}
+function fpFilter(v) {
+  const kw = String(v || '').trim().toLowerCase();
+  const body = document.getElementById('fpTbody');
+  if (!body) return;
+  Array.from(body.children).forEach(tr => {
+    tr.style.display = (!kw || tr.textContent.toLowerCase().includes(kw)) ? '' : 'none';
+  });
+}
+function fpExport() {
+  const table = document.getElementById('fpTable');
+  if (!table) return;
+  const rows = [];
+  Array.from(table.querySelectorAll('tr')).forEach(tr => {
+    if (tr.style.display === 'none') return;
+    rows.push(Array.from(tr.children).map(td => '"' + td.textContent.replace(/"/g, '""') + '"').join(','));
+  });
+  try {
+    const blob = new Blob(['\ufeff' + rows.join('\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '模块列表示例.csv';
+    a.click();
+    showToast('已导出当前列表（场景示例数据）');
+  } catch (e) { showToast('导出失败：' + e.message); }
 }
 
 document.getElementById('mobileTabs').addEventListener('click', e => {
@@ -5420,7 +5978,10 @@ const WB_ICONS = {
   calendar:'<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
   bell:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
   file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
-  help:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>'
+  help:'<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+  link:'<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+  award:'<circle cx="12" cy="8" r="6"/><path d="M8.21 13.89L7 23l5-3 5 3-1.21-9.12"/>',
+  layers:'<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>'
 };
 function wbIco(name, size) {
   return `<svg width="${size || 18}" height="${size || 18}" viewBox="0 0 24 24" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${WB_ICONS[name] || WB_ICONS.file}</svg>`;
@@ -5992,11 +6553,12 @@ async function render() {
     const todayItems = getTodayItems(todos, interviews, hires, positions, contracts);
     renderCalendar(todos, interviews, todayItems);
     renderTeamOverview(positions, interviews, todos, hires, users);
-    if (currentTab !== 7) {
-      const sb = document.querySelector(`.sidebar-item[data-nav="${wbNavGroupOf(currentTab)}"]`);
-      wbCrumb(sb ? sb.textContent.trim() : '工作台');
+    wbCrumbPath();
+    if (HR_OVERVIEW_TAB[currentTab]) {
+      renderModuleOverview(HR_OVERVIEW_TAB[currentTab]);
+      wbFitModule();
+      return;
     }
-
     switch(currentTab) {
       case 0: await renderBoard(positions, boardHistory, interviews, currentProgress); break;
       case 1: await renderInterviews(interviews, positions); break;
@@ -6006,7 +6568,10 @@ async function render() {
       case 5: renderContracts(contracts); break;
       case 6: await renderRecruitAI(); break;
       case 7: await renderDashboard(_dashCtx); break;
-      default: renderScenePage(currentTab, _dashCtx); break;
+      default:
+        if (HR_ITEM_BY_TAB[currentTab] && HR_ITEM_BY_TAB[currentTab].tab >= 100) renderFeaturePage(HR_ITEM_BY_TAB[currentTab]);
+        else renderScenePage(currentTab, _dashCtx);
+        break;
     }
     wbFitModule();
   } catch(e) {
